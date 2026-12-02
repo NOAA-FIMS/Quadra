@@ -1,0 +1,2 @@
+parameter,fixed_value,objective,soft_bounds,data_and_other_penalties,nuisance_gradient_norm,accepted,evaluations
+Size_DblN_descend_se_F02_LL.JP.2(2),0,837.21983417719321,0.026645422388881564,837.19318875480428,9.3380943859755175e-06,1,6

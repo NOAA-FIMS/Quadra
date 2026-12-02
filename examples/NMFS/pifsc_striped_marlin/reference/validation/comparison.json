@@ -1,0 +1,40 @@
+{
+  "biology": {
+    "comparisons": 1760,
+    "max_absolute_error": 0.0004998933401907379,
+    "max_tolerance_fraction": 0.87210298732043,
+    "worst_context": "('2', '3'):SD_Beg"
+  },
+  "length_selectivity": {
+    "comparisons": 5296,
+    "max_absolute_error": 4.998129685684916e-07,
+    "max_tolerance_fraction": 0.8445025504106133,
+    "worst_context": "16:175.5"
+  },
+  "age_selectivity": {
+    "comparisons": 704,
+    "max_absolute_error": 4.977056763388887e-07,
+    "max_tolerance_fraction": 0.775565321433977,
+    "worst_context": "('2', '2', '2')"
+  },
+  "population": {
+    "comparisons": 9159,
+    "max_absolute_error": 0.046321473539137514,
+    "max_tolerance_fraction": 0.8652610134423447,
+    "worst_context": "('1979', '4'):F:_2"
+  },
+  "numbers": {
+    "comparisons": 6248,
+    "max_absolute_error": 0.00049907791270698,
+    "max_tolerance_fraction": 0.8736887309069817,
+    "worst_context": "('1995', '1', 'M'):0"
+  },
+  "likelihood": {
+    "comparisons": 9,
+    "max_absolute_error": 0.00013727029272558866,
+    "max_tolerance_fraction": 0.7223334377330066,
+    "worst_context": "Age_comp"
+  },
+  "passed": true,
+  "failures": 0
+}

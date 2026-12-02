@@ -1,0 +1,18 @@
+{
+  "fit_sha256": "761c8309ae08bf2ff919b7faaef6cd1e41fa1a2f4165d63acc04d33dcf15c7fc",
+  "covariance_sha256": "999a2456b08e48200b7904d03305c1e7ec2b5449881968351bee9c96edd7b064",
+  "grids": [
+    [
+      "fleet3_positive",
+      "Size_DblN_end_logit_F03_LL.JP.3(3)",
+      [
+        2,
+        4,
+        6.7,
+        8
+      ]
+    ]
+  ],
+  "nuisance_gradient_tolerance": 0.0001,
+  "all_points_converged": true
+}

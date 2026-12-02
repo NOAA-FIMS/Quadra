@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "seed": 17,
+      "gradient_chain_error_norm": 7.280308380087592e-16
+    },
+    {
+      "seed": 41,
+      "gradient_chain_error_norm": 3.219892627577872e-14
+    },
+    {
+      "seed": 93,
+      "gradient_chain_error_norm": 1.485875115192954e-14
+    }
+  ],
+  "covariance_sha256": "4f270e6ff88654a99fc7a2253dfbe40ea392faea7a62503ef827fc54e14e6bae"
+}

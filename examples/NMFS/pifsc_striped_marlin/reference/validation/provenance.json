@@ -1,0 +1,38 @@
+{
+  "source_commit": "7817e307ab0ceb6471c2aa2e8ffa470586f8af22",
+  "source_model": "12-CAAL-old-growth-SD",
+  "ss3_algorithm_source_commit": "3a2526570d65fea511abb813c00cabfd53f7e345",
+  "quadra_repository_head": "b6b59ead8e0323f93a61049545b646eb7eeac674",
+  "commands": [
+    "make test",
+    "make fit"
+  ],
+  "fit_start": "explicitly mapped saved SS3 parameters; joint penalized likelihood",
+  "gradient_check": {
+    "coordinates": 223,
+    "perturbation": "0.002*sin(i+1) in bounded-logit coordinates",
+    "centered_step": 1e-06,
+    "max_tolerance_fraction": 0.012007755851744295
+  },
+  "code_sha256": {
+    "Makefile": "688586ce997a7f1d2e48a13d8ee770e3bab90128f257d4066f470f468f60b08b",
+    "include/marlin/biology.hpp": "bb8d40d9f06a6859b51a93104e715f7e10b30f438a09e697fce7e9a744c968b3",
+    "include/marlin/data.hpp": "35116ded59b322a388d3dc4d4f6601a9bcd6822713e26bc7009f60214b2eebcb",
+    "include/marlin/input.hpp": "de939f83861362496aa972bd5f07f2f64bb2d61a9f18afc8c0a34ca906dd6e08",
+    "include/marlin/likelihood.hpp": "0009ca09a407eb539450960f6b23aa08ec2dc3618c885d999142edd953cd9bad",
+    "include/marlin/model.hpp": "d8ab469b4a91f12f855d94c75254f0ed04b58cccc898831c4d76942f457e6fea",
+    "include/marlin/population.hpp": "232fbcfd82e3f7c4853ef58f342dd77778b6476618a03f5fd550966a9b7e836a",
+    "scripts/compare.py": "e0f73943fdf480ba985b47d227815018cbaad2f0a2d85263dcf37bb65551d37d",
+    "scripts/intake.py": "5097144501aad1320f5323fcf5a9ee6f12f4e6aa41a69f425bbc64c15e662108",
+    "scripts/prepare_model.py": "ad541570b3dd191f24611bcdfb4e1243b8be864dc9ef692d980f1aae34cb1f69",
+    "scripts/record_validation.py": "8158a42f458026b0467ca963aadc222c68d67b7fd4d42ff1189e6b86f31e39be",
+    "scripts/test_intake.py": "15e7b5c6b490224dc394a34a4d4028d5c61be2d5cf7f1f14e50604b2d06b367a",
+    "src/audit_biology.cpp": "194368ded5bbd684b9e25c9804f4211142929e607aa7eeaeb19e12a5fe1cc54a",
+    "src/audit_likelihood.cpp": "9382c507e946a44032b66a9c1a9ca8a5924fed576a092ae7528fa41786a6f3c2",
+    "src/audit_population.cpp": "b8092cdd545c93017ce70755753fde431702727b095e6dcfce80547780140b30",
+    "src/striped_marlin.cpp": "d7622fd0259c5532c51023ca37c3614a008332d99fa546f7c78ed481971f7f5d",
+    "tests/test_input.cpp": "ee0eca8cdbf80f85e99a53f6adbc2d1d0b8e54cebafe51947d71b77609cea9fa"
+  },
+  "model_input_sha256": "ad3d87fce93de7866c05b11f01f680f30a58baf8c20390de6b1882069931e3d2",
+  "source_manifest_sha256": "9c27eda36c579b1fb9b2b811fffc13a5f744a316337848aaea04526cb8f00aaa"
+}

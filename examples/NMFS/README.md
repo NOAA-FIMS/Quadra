@@ -18,6 +18,7 @@ examples so that the repository clearly distinguishes between:
 | AFSC Walleye Pollock | `./examples/NMFS/afsc_walleye_pollock/run_walleye_pollock_example.sh` | Compact assessment and scaling diagnostics |
 | SEFSC Red Snapper | `./examples/NMFS/sefsc_red_snapper/run_red_snapper_quadra_fit.sh` | Laplace fit and TMB comparison |
 | PIFSC Opakapaka | `./examples/NMFS/pifsc_opakapaka/run_opakapaka_projection.sh` | Fit, uncertainty, and projections |
+| PIFSC Striped Marlin | `make -C examples/NMFS/pifsc_striped_marlin fetch test` | Seasonal SS3 reproduction, joint Quadra fit, and derivative checks |
 | PIFSC Spatial Tuna | `make -C examples/NMFS/pifsc_spatial_tuna test-fast` | End-to-end spatial assessment |
 
 ## Prerequisites and conventions
@@ -123,3 +124,17 @@ and [release contract](pifsc_swordfish/docs/RELEASE_READINESS.md). Original supp
 source files remain local and excluded from git; derived comparison summaries
 are retained for review. Independent scientific review and hosted CI execution
 remain separate from the recorded local acceptance results.
+
+### PIFSC Southwest Pacific Striped Marlin
+
+Path: [pifsc_striped_marlin](pifsc_striped_marlin/README.md)
+
+Pinned public inputs from the 2025 SWPO meeting, seasonal single-sex dynamics,
+CPUE, length/weight and conditional age-at-length likelihoods, and a converged
+joint Quadra fit. Includes source hashes, 23,176 SS3 comparisons, and checks of
+all 223 independent automatic derivatives. The extension workflow adds full local covariance, three local alternate
+starts, source-configured reference points, and five deterministic projection
+scenarios with local parameter intervals. A later profile search and numerical
+polish found a lower preferred fit, with fresh covariance and recruitment
+process projections. Combined predictive bands use a local parameter approximation;
+wider starts and full nonlinear parameter/process propagation remain future work.

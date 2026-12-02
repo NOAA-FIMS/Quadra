@@ -1,0 +1,41 @@
+{
+  "fit_sha256": "9cbdd0fee33c03b38ef5395ca555452d8a739d1fd9801bf5a29178e1894b0c53",
+  "covariance_sha256": "999a2456b08e48200b7904d03305c1e7ec2b5449881968351bee9c96edd7b064",
+  "grids": [
+    [
+      "fleet3_endpoint",
+      "Size_DblN_end_logit_F03_LL.JP.3(3)",
+      [
+        -900,
+        -500,
+        -100,
+        -10,
+        0
+      ]
+    ],
+    [
+      "survey_top",
+      "Size_DblN_top_logit_S01_INDEX.1-4(16)",
+      [
+        -3,
+        -2,
+        -1.75,
+        -1,
+        0
+      ]
+    ],
+    [
+      "fleet2_descending",
+      "Size_DblN_descend_se_F02_LL.JP.2(2)",
+      [
+        -4,
+        -2.9,
+        -2,
+        0,
+        2
+      ]
+    ]
+  ],
+  "nuisance_gradient_tolerance": 0.0001,
+  "all_points_converged": true
+}

@@ -1,0 +1,34 @@
+{
+  "status": "intake_only_not_a_quadra_fit",
+  "source_commit": "7817e307ab0ceb6471c2aa2e8ffa470586f8af22",
+  "source_model": "12-CAAL-old-growth-SD",
+  "ss3_version": "3.30.23.1",
+  "dimensions": {
+    "start_year": 1952,
+    "end_year": 2022,
+    "nseasons": 4,
+    "nsexes": 1,
+    "max_age": 10,
+    "nareas": 1
+  },
+  "counts": {
+    "fleets": 16,
+    "catches": 4320,
+    "indices": 44,
+    "length_compositions": 460,
+    "age_compositions": 75
+  },
+  "weight_compositions": 296,
+  "excluded_length_rows": 311,
+  "benchmark": {
+    "objective": 837.225,
+    "terminal_ssb": 1087.54,
+    "active_parameters": 224,
+    "warnings": 191,
+    "saved_parameter_objective": 837.224995665933,
+    "saved_parameter_max_gradient": 0.000103101912161708,
+    "report_iterations": 1,
+    "report_hessian_requested": false,
+    "initialization_conflict": "starter selects control values; report says SS.PAR"
+  }
+}

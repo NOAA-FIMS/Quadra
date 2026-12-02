@@ -1,0 +1,85 @@
+{
+  "repository": "https://github.com/N-DucharmeBarth-NOAA/2025-swpo-mls-meeting",
+  "commit": "7817e307ab0ceb6471c2aa2e8ffa470586f8af22",
+  "model": "12-CAAL-old-growth-SD",
+  "files": {
+    "Report.sso": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/Report.sso",
+      "bytes": 9669899,
+      "sha256": "027719b61e45b4b37bd0f96fba0d541757f39fb198c9b9e9db46ffecac918dc4",
+      "git_blob_sha1": "2c630e6912e2c6a45ff08dbdede353cc0f6f9a75"
+    },
+    "bio_age.csv": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/bio_age.csv",
+      "bytes": 3487,
+      "sha256": "027abb610e9a9f423ab487af8e84b13e7459b1d7e0fb1498fae5f31cbf23c0fa",
+      "git_blob_sha1": "748ae580cdf4b6e6c3f2e4d9b10c6ab7e6922bf0"
+    },
+    "control.ss": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/control.ss",
+      "bytes": 23855,
+      "sha256": "ef730925e062891b843ceb373217008b709ec6a3debfb280b68154cc7a61544e",
+      "git_blob_sha1": "46adf54efaef346c9482ca1acd82f6a12502062f"
+    },
+    "data.ss": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/data.ss",
+      "bytes": 759317,
+      "sha256": "7501e7c210aea34d0f9d75e4ea59c655143cbf1c0f88cfea9cf762e7ed3cba8f",
+      "git_blob_sha1": "3b009bdfec014e468a742472d6adb04be73b3ab2"
+    },
+    "executable.txt": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/executable.txt",
+      "bytes": 23,
+      "sha256": "2679c08adaa86d602d79f294a05f851896bdee58f93ba6ea8afb4bb9ea20ddea",
+      "git_blob_sha1": "e098689da4ae0c94e62b0292657d8829e1298a21"
+    },
+    "forecast.ss": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/forecast.ss",
+      "bytes": 6572,
+      "sha256": "17f185d3b6399db8a45da473211df562cd62364d9ed4d1a10196b2a7380535be",
+      "git_blob_sha1": "2094ae20c69bb7d9de07dcbc0c5aeee53ff48d06"
+    },
+    "lik_tbl.csv": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/lik_tbl.csv",
+      "bytes": 611,
+      "sha256": "c71412ced9796e2c0a89164a009d7b12f8719380a039b74167449f66e1a45f78",
+      "git_blob_sha1": "3090802f04ade21b95aa0739db9a9e537de9da8b"
+    },
+    "rec.csv": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/rec.csv",
+      "bytes": 2999,
+      "sha256": "195c3825aeee45974155993db62b277822e31ff6ed7931c657d879d53e026287",
+      "git_blob_sha1": "05cfbfafb5ed94bb14e9e3d5e79e076e3226d966"
+    },
+    "ss3.par": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/ss3.par",
+      "bytes": 85838,
+      "sha256": "5f48958fd8987a0799f79ae253b97b41a1daf3691255fd05ee0f368d6daae826",
+      "git_blob_sha1": "6fbb9e96537435a74a258c069467e7ad8371854c"
+    },
+    "ssb.csv": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/ssb.csv",
+      "bytes": 3001,
+      "sha256": "a88d7bff1699bb08db32af2e18cf7036e0b19d4b0299a303d8624e32b800f435",
+      "git_blob_sha1": "69850641061c2fd390b9438fed1e0db86f318c5a"
+    },
+    "starter.ss": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/starter.ss",
+      "bytes": 3261,
+      "sha256": "d9ecd926c96cc00f57c821d305fe8978ed3158e1574a9c5eb280bf2ea6c1d351",
+      "git_blob_sha1": "5d22126271aac15a4647591a5b361f1cc6951af1"
+    },
+    "summary.csv": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/summary.csv",
+      "bytes": 1129,
+      "sha256": "ddd8e51913f26509f760c836f4c7d09726500210d65d7d3f73430157b05b254c",
+      "git_blob_sha1": "37d57d1da364f749fc788eeacf361b90f85f36c0"
+    },
+    "warning.sso": {
+      "path": "models/stock-synthesis/12-CAAL-old-growth-SD/warning.sso",
+      "bytes": 31010,
+      "sha256": "d345f9bd87a3cbe7639cf23cd3f4b51d941073672107a5901c173722ae03b9d7",
+      "git_blob_sha1": "a1ecfe183a9fd4533ac570bda343d5bcccc20bfc"
+    }
+  }
+}

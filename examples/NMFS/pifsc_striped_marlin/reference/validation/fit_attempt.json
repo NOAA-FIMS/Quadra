@@ -1,0 +1,7 @@
+{
+  "converged": true,
+  "objective": 837.2249942273168,
+  "gradient_norm": 7.997211578890475e-05,
+  "iterations": 32,
+  "independent_parameters": 223
+}

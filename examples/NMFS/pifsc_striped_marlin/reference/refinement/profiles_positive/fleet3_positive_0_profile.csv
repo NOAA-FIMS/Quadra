@@ -1,0 +1,2 @@
+parameter,fixed_value,objective,soft_bounds,data_and_other_penalties,nuisance_gradient_norm,accepted,evaluations
+Size_DblN_end_logit_F03_LL.JP.3(3),2,837.16111674143281,0.036361855402301205,837.12475488603047,3.5043473880828752e-05,1,5

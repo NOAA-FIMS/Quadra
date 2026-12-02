@@ -1,0 +1,11 @@
+{
+  "study_completed": true,
+  "all_converged": false,
+  "all_agree_with_reference": false,
+  "best_stationary_seed": 41,
+  "best_stationary_objective": 837.2215271677261,
+  "maximum_derived_change_in_reference_se": 0.009305659292708698,
+  "reference_fit_preserved": true,
+  "optimizer_history": 100,
+  "maximum_iterations": 1200
+}

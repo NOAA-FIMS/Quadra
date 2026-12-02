@@ -4,6 +4,10 @@ A Quadra C++ implementation of the 2023 PIFSC/ISC North Pacific swordfish
 assessment, with seasonal two-sex population dynamics, SS3 comparison checks,
 likelihood fitting, management reference points and local uncertainty.
 
+Striped marlin has a separate [assessment workspace](../pifsc_striped_marlin/README.md)
+using public 2025 SWPO model inputs, with independent SS3 comparisons and a
+converged joint Quadra fit.
+
 ## Build and run
 
 Run from this case directory. Building requires a C++17 compiler and the Quadra

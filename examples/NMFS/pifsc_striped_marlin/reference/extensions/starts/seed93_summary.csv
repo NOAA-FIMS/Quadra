@@ -1,0 +1,2 @@
+seed,start_objective,final_objective,scaled_gradient_norm,original_gradient_norm,iterations,accepted,agrees_with_reference,objective_difference
+93,837.5787079325886,837.21778573108213,0.00010589353475001566,0.0010920268149442116,203,0,0,-0.0072084962350800197

@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "comparisons": [
+    {
+      "quantity": "SSB_unfished",
+      "quadra": 11373.001023848416,
+      "ss3_printed": 11373.0,
+      "relative_tolerance": 6e-06,
+      "passed": true
+    },
+    {
+      "quantity": "SSB_Btgt",
+      "quadra": 3411.900307154526,
+      "ss3_printed": 3411.9,
+      "relative_tolerance": 6e-06,
+      "passed": true
+    },
+    {
+      "quantity": "SPR_Btgt",
+      "quadra": 0.3437500000000001,
+      "ss3_printed": 0.34375,
+      "relative_tolerance": 6e-06,
+      "passed": true
+    },
+    {
+      "quantity": "annF_Btgt",
+      "quadra": 0.55069161995226,
+      "ss3_printed": 0.550692,
+      "relative_tolerance": 6e-06,
+      "passed": true
+    },
+    {
+      "quantity": "Dead_Catch_Btgt",
+      "quadra": 1854.8737330625734,
+      "ss3_printed": 1854.87,
+      "relative_tolerance": 6e-06,
+      "passed": true
+    },
+    {
+      "quantity": "SSB_SPR",
+      "quadra": 2881.160259374933,
+      "ss3_printed": 2881.16,
+      "relative_tolerance": 6e-06,
+      "passed": true
+    },
+    {
+      "quantity": "annF_SPR",
+      "quadra": 0.649326032784395,
+      "ss3_printed": 0.649326,
+      "relative_tolerance": 6e-06,
+      "passed": true
+    },
+    {
+      "quantity": "Dead_Catch_SPR",
+      "quadra": 1896.04575399569,
+      "ss3_printed": 1896.05,
+      "relative_tolerance": 6e-06,
+      "passed": true
+    },
+    {
+      "quantity": "SSB_MSY",
+      "quadra": 2514.713299409873,
+      "ss3_printed": 2514.7,
+      "relative_tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "quantity": "SPR_MSY",
+      "quadra": 0.2697930190767719,
+      "ss3_printed": 0.269792,
+      "relative_tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "quantity": "annF_MSY",
+      "quadra": 0.7315642118664964,
+      "ss3_printed": 0.731568,
+      "relative_tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "quantity": "Dead_Catch_MSY",
+      "quadra": 1905.614386728538,
+      "ss3_printed": 1905.61,
+      "relative_tolerance": 1e-05,
+      "passed": true
+    },
+    {
+      "quantity": "SSB_2023",
+      "quadra": 1586.4002796961915,
+      "ss3_printed": 1586.4,
+      "relative_tolerance": 6e-06,
+      "passed": true
+    },
+    {
+      "quantity": "ForeCatch_2023",
+      "quadra": 1391.994399428318,
+      "ss3_printed": 1391.99,
+      "relative_tolerance": 6e-06,
+      "passed": true
+    }
+  ],
+  "benchmark_mixture_years": [
+    2012,
+    2021
+  ],
+  "future_deviations": 0,
+  "msy_note": "independent converged yield derivative root vs SS3 finite Newton search"
+}

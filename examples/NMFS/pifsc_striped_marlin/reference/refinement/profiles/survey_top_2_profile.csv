@@ -1,0 +1,2 @@
+parameter,fixed_value,objective,soft_bounds,data_and_other_penalties,nuisance_gradient_norm,accepted,evaluations
+Size_DblN_top_logit_S01_INDEX.1-4(16),-1.75,837.21778602434483,0.026732700399252574,837.19105332394554,1.7368348123114319e-06,1,1

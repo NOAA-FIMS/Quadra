@@ -1,0 +1,11 @@
+{
+  "fit": "build/refinement/preferred_fit/parameters.csv",
+  "fit_sha256": "bd67ac3fa103ceb4232e45fa016fe25881a24f73195d34b2e41c17e129bbe6a5",
+  "steps": [
+    1e-06,
+    5e-07
+  ],
+  "coordinates_sha256": "54d7d37f50bec77d8cbd4f20b5450420328474c880cb74f02301051a54a865aa",
+  "worker_sha256": "addada5b769b449b9563a5a0803095b2d5f68beda6b522ef0685973a3aa39971",
+  "model_input_sha256": "ad3d87fce93de7866c05b11f01f680f30a58baf8c20390de6b1882069931e3d2"
+}

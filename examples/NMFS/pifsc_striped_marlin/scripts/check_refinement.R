@@ -1,0 +1,17 @@
+# Independent direct solve versus the eigendecomposition covariance and C++ delta propagation.
+args <- commandArgs(TRUE)
+stopifnot(length(args)==2)
+b <- args[1]; u <- args[2]
+read <- function(path) as.matrix(read.csv(path,row.names=1,check.names=FALSE))
+h <- read(file.path(b,"hessian_fine.csv")); cv <- read(file.path(b,"covariance.csv"))
+d <- 1/sqrt(diag(h)); s <- h*outer(d,d)
+independent <- solve((s+t(s))/2)*outer(d,d)
+cov_error <- max(abs(sqrt(diag(independent)/diag(cv))-1))
+j <- read(file.path(u,"jacobian_fine.csv"))
+reported <- read.csv(file.path(u,"local_uncertainty.csv"))
+stopifnot(identical(rownames(j),rownames(cv)),identical(colnames(j),reported$quantity))
+se <- sqrt(pmax(0,colSums(j*(independent%*%j))))
+derived_error <- max(abs(se-reported$se)/pmax(1e-8,se))
+stopifnot(cov_error<1e-5,derived_error<1e-5)
+text <- sprintf('{"passed":true,"covariance_se_relative_error":%.17g,"derived_se_relative_error":%.17g}',cov_error,derived_error)
+writeLines(text,file.path(u,"independent_R_check.json"));cat(text,"\n")
