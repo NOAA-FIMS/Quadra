@@ -1,7 +1,7 @@
 #include "core/autodiff/model_gradient.hpp"
 #include "extensions/fit_io.hpp"
-#include "uku/model.hpp"
 #include "extensions/point_io.hpp"
+#include "uku/model.hpp"
 #include <fstream>
 #include <iomanip>
 #include <iostream>
