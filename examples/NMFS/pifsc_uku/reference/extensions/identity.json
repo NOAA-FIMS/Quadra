@@ -1,0 +1,11 @@
+{
+  "fit": "reference/validation/fitted_parameters.csv",
+  "fit_sha256": "52bfcc87b744d4305785621af13a965e5d5990dbf1b8887c603ad88aad281553",
+  "steps": [
+    1e-06,
+    5e-07
+  ],
+  "coordinates_sha256": null,
+  "worker_sha256": "baefe378a7d2daf615415a6af5ef865b38d3150ed1efd5d6bb66dc00b10e20e6",
+  "model_input_sha256": "d3157dff48a8e9cf526436d46ea604b2ab7e8f6c8a1762f2f56b8b02a3b3eed0"
+}

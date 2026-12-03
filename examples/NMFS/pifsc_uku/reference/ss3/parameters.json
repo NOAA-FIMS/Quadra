@@ -1,0 +1,3970 @@
+[
+  {
+    "name": "NatM_uniform_Fem_GP_1",
+    "value": 0.101,
+    "phase": -2,
+    "lower": 0.001,
+    "upper": 2.0,
+    "initial": 0.101
+  },
+  {
+    "name": "L_at_Amin_Fem_GP_1",
+    "value": 51.6,
+    "phase": -4,
+    "lower": 0.0,
+    "upper": 60.0,
+    "initial": 51.6
+  },
+  {
+    "name": "L_at_Amax_Fem_GP_1",
+    "value": 76.5,
+    "phase": -2,
+    "lower": 40.0,
+    "upper": 120.0,
+    "initial": 76.5
+  },
+  {
+    "name": "VonBert_K_Fem_GP_1",
+    "value": 0.136,
+    "phase": -4,
+    "lower": 0.05,
+    "upper": 0.4,
+    "initial": 0.136
+  },
+  {
+    "name": "CV_young_Fem_GP_1",
+    "value": 0.12,
+    "phase": -3,
+    "lower": 0.01,
+    "upper": 0.5,
+    "initial": 0.12
+  },
+  {
+    "name": "CV_old_Fem_GP_1",
+    "value": 0.12,
+    "phase": -3,
+    "lower": 0.01,
+    "upper": 0.5,
+    "initial": 0.12
+  },
+  {
+    "name": "Wtlen_1_Fem_GP_1",
+    "value": 1.18e-05,
+    "phase": -3,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 1.18e-05
+  },
+  {
+    "name": "Wtlen_2_Fem_GP_1",
+    "value": 3.043,
+    "phase": -3,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 3.043
+  },
+  {
+    "name": "Mat50%_Fem_GP_1",
+    "value": 44.8,
+    "phase": -3,
+    "lower": 30.0,
+    "upper": 50.0,
+    "initial": 44.8
+  },
+  {
+    "name": "Mat_slope_Fem_GP_1",
+    "value": -3.44,
+    "phase": -3,
+    "lower": -6.0,
+    "upper": 0.0,
+    "initial": -3.44
+  },
+  {
+    "name": "Eggs/kg_inter_Fem_GP_1",
+    "value": 1.0,
+    "phase": -3,
+    "lower": 0.0,
+    "upper": 3.0,
+    "initial": 1.0
+  },
+  {
+    "name": "Eggs/kg_slope_wt_Fem_GP_1",
+    "value": 0.0,
+    "phase": -3,
+    "lower": 0.0,
+    "upper": 3.0,
+    "initial": 0.0
+  },
+  {
+    "name": "CohortGrowDev",
+    "value": 1.0,
+    "phase": -1,
+    "lower": 0.1,
+    "upper": 10.0,
+    "initial": 1.0
+  },
+  {
+    "name": "FracFemale_GP_1",
+    "value": 0.5,
+    "phase": -99,
+    "lower": 0.0001,
+    "upper": 0.9999,
+    "initial": 0.5
+  },
+  {
+    "name": "SR_LN(R0)",
+    "value": 4.50476341877,
+    "phase": 1,
+    "lower": 4.0,
+    "upper": 5.0,
+    "initial": 4.5
+  },
+  {
+    "name": "SR_BH_steep",
+    "value": 0.81,
+    "phase": -4,
+    "lower": 0.2,
+    "upper": 1.0,
+    "initial": 0.81
+  },
+  {
+    "name": "SR_sigmaR",
+    "value": 0.39,
+    "phase": -3,
+    "lower": 0.0,
+    "upper": 2.0,
+    "initial": 0.39
+  },
+  {
+    "name": "SR_regime",
+    "value": 0.0,
+    "phase": -1,
+    "lower": -5.0,
+    "upper": 5.0,
+    "initial": 0.0
+  },
+  {
+    "name": "SR_autocorr",
+    "value": 0.0,
+    "phase": -1,
+    "lower": 0.0,
+    "upper": 0.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Early_InitAge_10",
+    "value": -0.0305014270065,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Early_InitAge_9",
+    "value": -0.0258516971564,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Early_InitAge_8",
+    "value": -0.0174009428832,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Early_InitAge_7",
+    "value": -0.00392609496511,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Early_InitAge_6",
+    "value": 0.0172869779738,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Early_InitAge_5",
+    "value": 0.0517264535211,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Early_InitAge_4",
+    "value": 0.108365101956,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Early_InitAge_3",
+    "value": 0.194448600912,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Early_InitAge_2",
+    "value": 0.193787005436,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Early_InitAge_1",
+    "value": -0.043708928578,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1948",
+    "value": -0.0152659139644,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1949",
+    "value": -0.0982316932515,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1950",
+    "value": -0.0762545505279,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1951",
+    "value": -0.124956102563,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1952",
+    "value": -0.245076200212,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1953",
+    "value": -0.293140177883,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1954",
+    "value": -0.401365353916,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1955",
+    "value": -0.410374123979,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1956",
+    "value": -0.346857847536,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1957",
+    "value": -0.400526135475,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1958",
+    "value": -0.388632779252,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1959",
+    "value": -0.332896447338,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1960",
+    "value": -0.318796361504,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1961",
+    "value": -0.306319815121,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1962",
+    "value": -0.334442765701,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1963",
+    "value": -0.242843897329,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1964",
+    "value": -0.133935386606,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1965",
+    "value": -0.16606734092,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1966",
+    "value": -0.221674085316,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1967",
+    "value": -0.0499520318378,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1968",
+    "value": 0.0191760648027,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1969",
+    "value": 0.0269033982552,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1970",
+    "value": 0.364835531544,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1971",
+    "value": 0.269984267887,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1972",
+    "value": -0.10370225251,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1973",
+    "value": -0.243889694964,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1974",
+    "value": -0.00381653490594,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1975",
+    "value": 0.23040102671,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1976",
+    "value": -0.0661212981512,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1977",
+    "value": -0.13231224213,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1978",
+    "value": 0.042235421186,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1979",
+    "value": -0.10570261048,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1980",
+    "value": 0.0706052036314,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1981",
+    "value": -0.114155982558,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1982",
+    "value": 0.441083106376,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1983",
+    "value": 0.193299623378,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1984",
+    "value": 0.0455417834038,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1985",
+    "value": -0.315331820666,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1986",
+    "value": -0.279429705457,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1987",
+    "value": -0.000955395794377,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1988",
+    "value": 0.649016609696,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1989",
+    "value": -0.229816869705,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1990",
+    "value": -0.10838961778,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1991",
+    "value": -0.0851554181989,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1992",
+    "value": -0.146599487426,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1993",
+    "value": -0.240162346739,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1994",
+    "value": -0.0586812663843,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1995",
+    "value": 0.223965115241,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1996",
+    "value": 0.0826145947212,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1997",
+    "value": -0.0631217122967,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1998",
+    "value": -0.0605957996301,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_1999",
+    "value": -0.167606076651,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2000",
+    "value": -0.163173036976,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2001",
+    "value": -0.104020369727,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2002",
+    "value": 0.336363965535,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2003",
+    "value": 0.692006518463,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2004",
+    "value": 0.388660794171,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2005",
+    "value": 0.18681974937,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2006",
+    "value": -0.000334987727425,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2007",
+    "value": -0.0158683315247,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2008",
+    "value": 0.2881357747,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2009",
+    "value": 0.229545793333,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2010",
+    "value": 0.380610672696,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2011",
+    "value": 0.408570629549,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2012",
+    "value": 0.231845822159,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2013",
+    "value": 0.811419531325,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2014",
+    "value": 0.518495737462,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2015",
+    "value": 0.152074516193,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2016",
+    "value": 0.275268540588,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2017",
+    "value": 0.225580185738,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2018",
+    "value": 0.123558202657,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2019",
+    "value": -0.0284283123389,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2020",
+    "value": -0.0641768673835,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2021",
+    "value": -0.0721909215154,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Main_RecrDev_2022",
+    "value": -0.027270210921,
+    "phase": 2,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "Late_RecrDev_2023",
+    "value": -1.7763568394e-15,
+    "phase": 5,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "ForeRecr_2024",
+    "value": 0.0,
+    "phase": 5,
+    "lower": -10.0,
+    "upper": 10.0,
+    "initial": 0.0
+  },
+  {
+    "name": "InitF_seas_1_flt_1Com_DSH_Old",
+    "value": 0.112787410633,
+    "phase": 1,
+    "lower": 0.01,
+    "upper": 0.3,
+    "initial": 0.11
+  },
+  {
+    "name": "F_fleet_1_YR_1948_s_1",
+    "value": 0.035827818561,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1949_s_1",
+    "value": 0.0279012466926,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1950_s_1",
+    "value": 0.018494961845,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1951_s_1",
+    "value": 0.0125847332148,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1952_s_1",
+    "value": 0.0190302574238,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1953_s_1",
+    "value": 0.0169306661245,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1954_s_1",
+    "value": 0.012239922705,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1955_s_1",
+    "value": 0.0105222339532,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1956_s_1",
+    "value": 0.0142605016849,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1957_s_1",
+    "value": 0.0281927384878,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1958_s_1",
+    "value": 0.0222765439766,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1959_s_1",
+    "value": 0.0144771254208,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1960_s_1",
+    "value": 0.0138288694214,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1961_s_1",
+    "value": 0.0129026312867,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1962_s_1",
+    "value": 0.0194933112638,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1963_s_1",
+    "value": 0.0212180129048,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1964_s_1",
+    "value": 0.0351431888113,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1965_s_1",
+    "value": 0.019983017185,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1966_s_1",
+    "value": 0.023899501031,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1967_s_1",
+    "value": 0.0241081779323,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1968_s_1",
+    "value": 0.0206719957259,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1969_s_1",
+    "value": 0.0240001055348,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1970_s_1",
+    "value": 0.0199832533544,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1971_s_1",
+    "value": 0.0202777883961,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1972_s_1",
+    "value": 0.0196246854744,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1973_s_1",
+    "value": 0.0265173907851,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1974_s_1",
+    "value": 0.0302331325661,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1975_s_1",
+    "value": 0.0229521933704,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1976_s_1",
+    "value": 0.0204938642804,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1977_s_1",
+    "value": 0.0215541667393,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1978_s_1",
+    "value": 0.0240489182476,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1979_s_1",
+    "value": 0.0313293269632,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1980_s_1",
+    "value": 0.0280902562266,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1981_s_1",
+    "value": 0.0328412636341,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1982_s_1",
+    "value": 0.0401708953211,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1983_s_1",
+    "value": 0.0528705146288,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1984_s_1",
+    "value": 0.0592440195322,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1985_s_1",
+    "value": 0.0204824696694,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1986_s_1",
+    "value": 0.0341989995267,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1987_s_1",
+    "value": 0.019823362347,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1988_s_1",
+    "value": 0.142737247117,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1989_s_1",
+    "value": 0.0983599134501,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1990_s_1",
+    "value": 0.0435607003991,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1991_s_1",
+    "value": 0.0344255093757,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1992_s_1",
+    "value": 0.0338971500304,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1993_s_1",
+    "value": 0.0303529581518,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1994_s_1",
+    "value": 0.0289655935494,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1995_s_1",
+    "value": 0.026489380793,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1996_s_1",
+    "value": 0.0210005391689,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1997_s_1",
+    "value": 0.024363965879,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1998_s_1",
+    "value": 0.0221779937655,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_1999_s_1",
+    "value": 0.0373491362219,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2000_s_1",
+    "value": 0.0337201305199,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2001_s_1",
+    "value": 0.0194034129699,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2002_s_1",
+    "value": 0.0214986800653,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2003_s_1",
+    "value": 0.0160265203297,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2004_s_1",
+    "value": 0.0287922621651,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2005_s_1",
+    "value": 0.0215334319054,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2006_s_1",
+    "value": 0.017257269954,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2007_s_1",
+    "value": 0.0191336008096,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2008_s_1",
+    "value": 0.0250707629066,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2009_s_1",
+    "value": 0.0254079441199,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2010_s_1",
+    "value": 0.030906258053,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2011_s_1",
+    "value": 0.0279642812944,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2012_s_1",
+    "value": 0.0274847800976,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2013_s_1",
+    "value": 0.0271252352915,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2014_s_1",
+    "value": 0.0195496654026,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2015_s_1",
+    "value": 0.0215771803764,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2016_s_1",
+    "value": 0.0227322295977,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2017_s_1",
+    "value": 0.0253040971015,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2018_s_1",
+    "value": 0.00979659810284,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2019_s_1",
+    "value": 0.0134647714577,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2020_s_1",
+    "value": 0.00715186498178,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2021_s_1",
+    "value": 0.0102477881472,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2022_s_1",
+    "value": 0.00955856916567,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_1_YR_2023_s_1",
+    "value": 0.0082354326018,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1948_s_1",
+    "value": 0.00295977835426,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1949_s_1",
+    "value": 0.00225193130996,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1950_s_1",
+    "value": 0.00181164481355,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1951_s_1",
+    "value": 0.00214046913022,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1952_s_1",
+    "value": 0.00232988658016,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1953_s_1",
+    "value": 0.00557962493651,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1954_s_1",
+    "value": 0.0060853980039,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1955_s_1",
+    "value": 0.00745455493665,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1956_s_1",
+    "value": 0.00746878416184,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1957_s_1",
+    "value": 0.00372752886206,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1958_s_1",
+    "value": 0.00229176544592,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1959_s_1",
+    "value": 0.00125158782306,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1960_s_1",
+    "value": 0.00157514546759,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1961_s_1",
+    "value": 0.00195319896444,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1962_s_1",
+    "value": 0.00238689843056,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1963_s_1",
+    "value": 0.00220214216961,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1964_s_1",
+    "value": 0.000347387001169,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1965_s_1",
+    "value": 0.000176948758811,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1966_s_1",
+    "value": 8.51678242664e-06,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1967_s_1",
+    "value": 0.000285733135346,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1968_s_1",
+    "value": 2.48767543798e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1969_s_1",
+    "value": 1.21058286424e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1970_s_1",
+    "value": 5.48466515027e-06,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1971_s_1",
+    "value": 7.09257476328e-06,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1972_s_1",
+    "value": 1.17479801276e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1973_s_1",
+    "value": 3.73059188539e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1974_s_1",
+    "value": 6.06716368456e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1975_s_1",
+    "value": 0.000519103911404,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1976_s_1",
+    "value": 0.00221563269547,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1977_s_1",
+    "value": 0.00245202000042,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1978_s_1",
+    "value": 0.00567789000244,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1979_s_1",
+    "value": 0.00128467418296,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1980_s_1",
+    "value": 0.000391177575894,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1981_s_1",
+    "value": 0.000190673767715,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1982_s_1",
+    "value": 0.000224567115996,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1983_s_1",
+    "value": 0.000456499700968,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1984_s_1",
+    "value": 8.61301967867e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1985_s_1",
+    "value": 0.000183508592846,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1986_s_1",
+    "value": 0.0030599421477,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1987_s_1",
+    "value": 0.00209893839756,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1988_s_1",
+    "value": 0.00377887342981,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1989_s_1",
+    "value": 0.00114587865667,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1990_s_1",
+    "value": 0.00174825757849,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1991_s_1",
+    "value": 0.0042453852735,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1992_s_1",
+    "value": 0.00571828990681,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1993_s_1",
+    "value": 0.00187684317931,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1994_s_1",
+    "value": 0.00448957434074,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1995_s_1",
+    "value": 0.0019380822387,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1996_s_1",
+    "value": 0.00348298067363,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1997_s_1",
+    "value": 0.00700302611396,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1998_s_1",
+    "value": 0.00548607663902,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_1999_s_1",
+    "value": 0.00455103288168,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2000_s_1",
+    "value": 0.00507351669254,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2001_s_1",
+    "value": 0.00607961813227,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2002_s_1",
+    "value": 0.00384318791483,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2003_s_1",
+    "value": 0.00257573487505,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2004_s_1",
+    "value": 0.00304612548622,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2005_s_1",
+    "value": 0.00194597770945,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2006_s_1",
+    "value": 0.00321466491982,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2007_s_1",
+    "value": 0.00365545810332,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2008_s_1",
+    "value": 0.00397323413799,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2009_s_1",
+    "value": 0.00318038873965,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2010_s_1",
+    "value": 0.00500743631286,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2011_s_1",
+    "value": 0.00521342832976,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2012_s_1",
+    "value": 0.00558634911438,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2013_s_1",
+    "value": 0.00522357575356,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2014_s_1",
+    "value": 0.0032542272837,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2015_s_1",
+    "value": 0.00318404025253,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2016_s_1",
+    "value": 0.00272869869592,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2017_s_1",
+    "value": 0.00390396977499,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2018_s_1",
+    "value": 0.00385762456469,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2019_s_1",
+    "value": 0.00363277258695,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2020_s_1",
+    "value": 0.00176253898512,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2021_s_1",
+    "value": 0.00110604756833,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2022_s_1",
+    "value": 0.00157032296913,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_3_YR_2023_s_1",
+    "value": 0.00086664605092,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1948_s_1",
+    "value": 2.9067895648e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1949_s_1",
+    "value": 0.000171951067899,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1950_s_1",
+    "value": 1.57882143359e-06,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1951_s_1",
+    "value": 1.16291015151e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1952_s_1",
+    "value": 1.64575581121e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1955_s_1",
+    "value": 5.56833003396e-06,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1956_s_1",
+    "value": 2.96245280595e-06,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1957_s_1",
+    "value": 3.02548202424e-06,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1962_s_1",
+    "value": 1.54196419673e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1963_s_1",
+    "value": 1.37170138337e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1967_s_1",
+    "value": 2.9131854985e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1968_s_1",
+    "value": 2.08063877662e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1969_s_1",
+    "value": 4.48186686697e-06,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1971_s_1",
+    "value": 1.24772381267e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1972_s_1",
+    "value": 9.45927712146e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1973_s_1",
+    "value": 7.64408075746e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1974_s_1",
+    "value": 0.00011926425532,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1975_s_1",
+    "value": 0.000385547212729,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1976_s_1",
+    "value": 0.000467430312478,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1977_s_1",
+    "value": 0.000611807889185,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1978_s_1",
+    "value": 0.000116920588719,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1979_s_1",
+    "value": 0.000315522419037,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1980_s_1",
+    "value": 0.000524152757508,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1981_s_1",
+    "value": 0.000233557360946,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1982_s_1",
+    "value": 0.000485116880742,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1983_s_1",
+    "value": 0.00108114365297,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1984_s_1",
+    "value": 0.000421192420818,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1985_s_1",
+    "value": 9.7036350674e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1986_s_1",
+    "value": 0.000543702138111,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1987_s_1",
+    "value": 0.000531684045511,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1988_s_1",
+    "value": 0.00223921583825,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1989_s_1",
+    "value": 0.00148294480692,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1990_s_1",
+    "value": 0.00267736445473,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1991_s_1",
+    "value": 0.00241339455161,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1992_s_1",
+    "value": 0.000840105706247,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1993_s_1",
+    "value": 0.000594894742114,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1994_s_1",
+    "value": 0.00031277325721,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1995_s_1",
+    "value": 0.000705246090712,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1996_s_1",
+    "value": 0.0007994757483,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1997_s_1",
+    "value": 0.000591227824811,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1998_s_1",
+    "value": 0.000452312938104,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_1999_s_1",
+    "value": 0.000537515874862,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2000_s_1",
+    "value": 0.000733559632168,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2001_s_1",
+    "value": 0.00139467366618,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2002_s_1",
+    "value": 0.000575619213473,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2003_s_1",
+    "value": 0.00235681559855,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2004_s_1",
+    "value": 0.00350401458826,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2005_s_1",
+    "value": 0.0038090194983,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2006_s_1",
+    "value": 0.00269030537305,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2007_s_1",
+    "value": 0.00296604537938,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2008_s_1",
+    "value": 0.00429739854209,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2009_s_1",
+    "value": 0.0018079391845,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2010_s_1",
+    "value": 0.0029603789415,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2011_s_1",
+    "value": 0.00198848971691,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2012_s_1",
+    "value": 0.00330278621126,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2013_s_1",
+    "value": 0.00365922481767,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2014_s_1",
+    "value": 0.00358513616907,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2015_s_1",
+    "value": 0.00243658982999,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2016_s_1",
+    "value": 0.00379357927907,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2017_s_1",
+    "value": 0.00383325234323,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2018_s_1",
+    "value": 0.00227188706675,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2019_s_1",
+    "value": 0.00187755277331,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2020_s_1",
+    "value": 0.00110088519981,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2021_s_1",
+    "value": 0.00173026090386,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2022_s_1",
+    "value": 0.00102766812255,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_4_YR_2023_s_1",
+    "value": 0.000959491137736,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1948_s_1",
+    "value": 0.000874583762261,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1949_s_1",
+    "value": 0.000672908576713,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1950_s_1",
+    "value": 0.000416370111012,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1951_s_1",
+    "value": 0.000577711928956,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1952_s_1",
+    "value": 0.000379684704263,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1953_s_1",
+    "value": 0.000605579267387,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1954_s_1",
+    "value": 0.000876195367139,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1955_s_1",
+    "value": 0.00482688801589,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1956_s_1",
+    "value": 0.000459818670981,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1957_s_1",
+    "value": 0.000333511717148,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1958_s_1",
+    "value": 0.000350977417577,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1959_s_1",
+    "value": 0.00039981325903,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1960_s_1",
+    "value": 0.000683740137785,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1961_s_1",
+    "value": 0.000331077624993,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1962_s_1",
+    "value": 0.00144058487689,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1963_s_1",
+    "value": 0.000621235990604,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1964_s_1",
+    "value": 0.000224721706646,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1965_s_1",
+    "value": 0.000170271287625,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1966_s_1",
+    "value": 0.000105088776444,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1967_s_1",
+    "value": 9.68596466953e-05,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1968_s_1",
+    "value": 0.000283300362923,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1969_s_1",
+    "value": 0.000464485341755,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1970_s_1",
+    "value": 0.000189212193344,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1971_s_1",
+    "value": 0.000227477393263,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1972_s_1",
+    "value": 0.000149086514039,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1973_s_1",
+    "value": 0.000126857942439,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1974_s_1",
+    "value": 0.000129530060144,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1975_s_1",
+    "value": 0.000204987740584,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1976_s_1",
+    "value": 0.000507626206774,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1977_s_1",
+    "value": 0.00113014514552,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1978_s_1",
+    "value": 0.00118417641727,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1979_s_1",
+    "value": 0.000824342845733,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1980_s_1",
+    "value": 0.000586134768108,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1981_s_1",
+    "value": 0.000974511252678,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1982_s_1",
+    "value": 0.000705198261564,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1983_s_1",
+    "value": 0.00140313691912,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1984_s_1",
+    "value": 0.000662323636561,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1985_s_1",
+    "value": 0.000242235648368,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1986_s_1",
+    "value": 0.00407691830393,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1987_s_1",
+    "value": 0.000636545236852,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1988_s_1",
+    "value": 0.00286106319507,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1989_s_1",
+    "value": 0.000595726726297,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1990_s_1",
+    "value": 0.000844752689283,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1991_s_1",
+    "value": 0.00103642308546,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1992_s_1",
+    "value": 0.000824034668259,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1993_s_1",
+    "value": 0.000961965026818,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1994_s_1",
+    "value": 0.000682306395496,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1995_s_1",
+    "value": 0.000543948851959,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1996_s_1",
+    "value": 0.000756797331229,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1997_s_1",
+    "value": 0.000553673869953,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1998_s_1",
+    "value": 0.000737298566904,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_1999_s_1",
+    "value": 0.00078032274261,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2000_s_1",
+    "value": 0.000553104748672,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2001_s_1",
+    "value": 0.000518576425196,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2002_s_1",
+    "value": 0.00122510598346,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2003_s_1",
+    "value": 0.000940411697874,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2004_s_1",
+    "value": 0.00130429552675,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2005_s_1",
+    "value": 0.00152096100032,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2006_s_1",
+    "value": 0.00151868664689,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2007_s_1",
+    "value": 0.00117965840762,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2008_s_1",
+    "value": 0.00112721260965,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2009_s_1",
+    "value": 0.00153963656521,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2010_s_1",
+    "value": 0.00319932382435,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2011_s_1",
+    "value": 0.00230378297433,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2012_s_1",
+    "value": 0.00302215707516,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2013_s_1",
+    "value": 0.00384369460601,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2014_s_1",
+    "value": 0.00421785829512,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2015_s_1",
+    "value": 0.00398523096976,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2016_s_1",
+    "value": 0.00472243235665,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2017_s_1",
+    "value": 0.0032815530508,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2018_s_1",
+    "value": 0.00328016867264,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2019_s_1",
+    "value": 0.00379606633228,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2020_s_1",
+    "value": 0.00192240809187,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2021_s_1",
+    "value": 0.00216057056501,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2022_s_1",
+    "value": 0.00142780170467,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_5_YR_2023_s_1",
+    "value": 0.00170081406813,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1948_s_1",
+    "value": 0.0205045322624,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1949_s_1",
+    "value": 0.019887667601,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1950_s_1",
+    "value": 0.0192534472905,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1951_s_1",
+    "value": 0.0191577325491,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1952_s_1",
+    "value": 0.0186951710782,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1953_s_1",
+    "value": 0.0183020686936,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1954_s_1",
+    "value": 0.0183228515131,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1955_s_1",
+    "value": 0.0199221115252,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1956_s_1",
+    "value": 0.0211632134116,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1957_s_1",
+    "value": 0.022963816827,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1958_s_1",
+    "value": 0.0252720194064,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1959_s_1",
+    "value": 0.0270295631362,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1960_s_1",
+    "value": 0.0279851964934,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1961_s_1",
+    "value": 0.0287304606939,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1962_s_1",
+    "value": 0.030270095721,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1963_s_1",
+    "value": 0.0312016072831,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1964_s_1",
+    "value": 0.0336210870888,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1965_s_1",
+    "value": 0.0349444425934,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1966_s_1",
+    "value": 0.0356735578972,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1967_s_1",
+    "value": 0.0362718614505,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1968_s_1",
+    "value": 0.0369319514701,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1969_s_1",
+    "value": 0.0378245085107,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1970_s_1",
+    "value": 0.0382374910643,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1971_s_1",
+    "value": 0.0387226905776,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1972_s_1",
+    "value": 0.0382880632132,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1973_s_1",
+    "value": 0.0381545646938,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1974_s_1",
+    "value": 0.0399197283189,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1975_s_1",
+    "value": 0.0432111936633,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1976_s_1",
+    "value": 0.0450292814754,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1977_s_1",
+    "value": 0.0435166433373,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1978_s_1",
+    "value": 0.0445099323293,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1979_s_1",
+    "value": 0.0498192219056,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1980_s_1",
+    "value": 0.0528899589284,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1981_s_1",
+    "value": 0.053841271619,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1982_s_1",
+    "value": 0.0539126941599,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1983_s_1",
+    "value": 0.0555343945301,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1984_s_1",
+    "value": 0.0526949251703,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1985_s_1",
+    "value": 0.0479060120074,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1986_s_1",
+    "value": 0.0459793387771,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1987_s_1",
+    "value": 0.0465148342602,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1988_s_1",
+    "value": 0.0532931984826,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1989_s_1",
+    "value": 0.065084672705,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1990_s_1",
+    "value": 0.0622440205473,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1991_s_1",
+    "value": 0.0596263881254,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1992_s_1",
+    "value": 0.0604142412409,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1993_s_1",
+    "value": 0.0620085553613,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1994_s_1",
+    "value": 0.0635056559393,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1995_s_1",
+    "value": 0.0636124252485,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1996_s_1",
+    "value": 0.061994190012,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1997_s_1",
+    "value": 0.0592402255111,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1998_s_1",
+    "value": 0.056545711228,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_1999_s_1",
+    "value": 0.0557515586413,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2000_s_1",
+    "value": 0.0589009648694,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2001_s_1",
+    "value": 0.0613877169817,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2002_s_1",
+    "value": 0.0623498607609,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2003_s_1",
+    "value": 0.0489793787842,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2004_s_1",
+    "value": 0.0567908536435,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2005_s_1",
+    "value": 0.067311158568,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2006_s_1",
+    "value": 0.0414949763263,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2007_s_1",
+    "value": 0.0272799051609,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2008_s_1",
+    "value": 0.0190315573408,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2009_s_1",
+    "value": 0.0223197923267,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2010_s_1",
+    "value": 0.0348891958749,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2011_s_1",
+    "value": 0.0463334811098,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2012_s_1",
+    "value": 0.0613591515295,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2013_s_1",
+    "value": 0.0263528114152,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2014_s_1",
+    "value": 0.0419238771354,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2015_s_1",
+    "value": 0.0312146014268,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2016_s_1",
+    "value": 0.0261180874663,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2017_s_1",
+    "value": 0.024997286854,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2018_s_1",
+    "value": 0.037281493651,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2019_s_1",
+    "value": 0.0145833767043,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2020_s_1",
+    "value": 0.0413450691958,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2021_s_1",
+    "value": 0.034052000481,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2022_s_1",
+    "value": 0.0534007577721,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "F_fleet_6_YR_2023_s_1",
+    "value": 0.0405973393335,
+    "phase": 4,
+    "lower": 0.0,
+    "upper": 4.0,
+    "initial": 0.05
+  },
+  {
+    "name": "LnQ_base_Com_DSH_Old(1)",
+    "value": -4.86942022106,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": -2.0,
+    "initial": -5.0
+  },
+  {
+    "name": "LnQ_base_Com_DSH_Recent(2)",
+    "value": -6.94766574049,
+    "phase": 1,
+    "lower": -15.0,
+    "upper": -2.0,
+    "initial": -7.0
+  },
+  {
+    "name": "LnQ_base_Com_ISH(3)",
+    "value": -7.02619236068,
+    "phase": 1,
+    "lower": -10.0,
+    "upper": -2.0,
+    "initial": -7.0
+  },
+  {
+    "name": "LnQ_base_Com_Trol(4)",
+    "value": -9.87883597462,
+    "phase": 1,
+    "lower": -15.0,
+    "upper": -2.0,
+    "initial": -10.0
+  },
+  {
+    "name": "LnQ_base_Divers(7)",
+    "value": -9.05635821873,
+    "phase": 1,
+    "lower": -15.0,
+    "upper": -2.0,
+    "initial": -9.0
+  },
+  {
+    "name": "Size_inflection_Com_DSH_Old(1)",
+    "value": 53.311422607,
+    "phase": 2,
+    "lower": 40.0,
+    "upper": 80.0,
+    "initial": 53.4
+  },
+  {
+    "name": "Size_95%width_Com_DSH_Old(1)",
+    "value": 20.3092917134,
+    "phase": 3,
+    "lower": 5.0,
+    "upper": 40.0,
+    "initial": 20.4
+  },
+  {
+    "name": "SizeSel_P1_Com_DSH_Recent(2)",
+    "value": -1.0,
+    "phase": -99,
+    "lower": -1.0,
+    "upper": -1.0,
+    "initial": -1.0
+  },
+  {
+    "name": "SizeSel_P2_Com_DSH_Recent(2)",
+    "value": -1.0,
+    "phase": -99,
+    "lower": -1.0,
+    "upper": -1.0,
+    "initial": -1.0
+  },
+  {
+    "name": "Size_inflection_Com_ISH(3)",
+    "value": 34.9,
+    "phase": -2,
+    "lower": 5.0,
+    "upper": 90.0,
+    "initial": 34.9
+  },
+  {
+    "name": "Size_95%width_Com_ISH(3)",
+    "value": 9.9,
+    "phase": -3,
+    "lower": 5.0,
+    "upper": 90.0,
+    "initial": 9.9
+  },
+  {
+    "name": "Size_inflection_Com_Trol(4)",
+    "value": 47.1,
+    "phase": -2,
+    "lower": 5.0,
+    "upper": 90.0,
+    "initial": 47.1
+  },
+  {
+    "name": "Size_95%width_Com_Trol(4)",
+    "value": 13.6,
+    "phase": -3,
+    "lower": 5.0,
+    "upper": 90.0,
+    "initial": 13.6
+  },
+  {
+    "name": "Size_inflection_Com_Other(5)",
+    "value": 35.0,
+    "phase": -2,
+    "lower": 5.0,
+    "upper": 90.0,
+    "initial": 35.0
+  },
+  {
+    "name": "Size_95%width_Com_Other(5)",
+    "value": 13.5,
+    "phase": -3,
+    "lower": 5.0,
+    "upper": 90.0,
+    "initial": 13.5
+  },
+  {
+    "name": "Size_inflection_Rec(6)",
+    "value": 36.3,
+    "phase": -2,
+    "lower": 5.0,
+    "upper": 90.0,
+    "initial": 36.3
+  },
+  {
+    "name": "Size_95%width_Rec(6)",
+    "value": 14.4,
+    "phase": -3,
+    "lower": 5.0,
+    "upper": 90.0,
+    "initial": 14.4
+  },
+  {
+    "name": "SizeSel_P1_Divers(7)",
+    "value": -1.0,
+    "phase": -99,
+    "lower": -1.0,
+    "upper": -1.0,
+    "initial": -1.0
+  },
+  {
+    "name": "SizeSel_P2_Divers(7)",
+    "value": -1.0,
+    "phase": -99,
+    "lower": -1.0,
+    "upper": -1.0,
+    "initial": -1.0
+  }
+]

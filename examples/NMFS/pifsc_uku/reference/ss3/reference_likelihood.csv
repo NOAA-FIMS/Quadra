@@ -1,0 +1,13 @@
+component,value
+TOTAL,359.196
+Catch,5.34611
+Equil_catch,3.40422
+Survey,-147.386
+SizeFreq,500.688
+Recruitment,-2.85651
+InitEQ_Regime,0
+Forecast_Recruitment,1.03729e-29
+Parm_priors,0
+Parm_softbounds,0.000134378
+Parm_devs,0
+Crash_Pen,0

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "comparisons": 12733,
+  "counts": {
+    "likelihood": 8,
+    "annual": 1292,
+    "biology": 165,
+    "indices": 125,
+    "weight_predictions": 2432,
+    "weight_likelihood": 76,
+    "weight_transition": 3616,
+    "numbers": 5016,
+    "initialization": 3
+  },
+  "worst_tolerance_fraction": {
+    "likelihood": 0.13559612194338208,
+    "annual": 0.7536908029924638,
+    "biology": 0.39144548356815023,
+    "indices": 0.7601013754885189,
+    "weight_predictions": 0.8031658277124738,
+    "weight_likelihood": 0.673228875564172,
+    "weight_transition": 0.35351907898338414,
+    "numbers": 0.7959791903497124,
+    "initialization": 0.37833450324857637
+  },
+  "failures": []
+}

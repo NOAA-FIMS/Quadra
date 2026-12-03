@@ -1,0 +1,23 @@
+{
+  "status": "inputs_verified",
+  "source_commit": "f74e43be135f950eb3620e17c77012cf7cc4bda4",
+  "model": "01_SS final/01_base",
+  "years": [
+    1948,
+    2023
+  ],
+  "ages": [
+    0,
+    32
+  ],
+  "seasons": 1,
+  "areas": 1,
+  "sexes": 1,
+  "counts": {
+    "fleets": 7,
+    "catches": 385,
+    "indices": 125,
+    "weights": 76
+  },
+  "initialization_note": "Upstream starter selects ss.par, which is absent; reference replay explicitly starts from control values."
+}

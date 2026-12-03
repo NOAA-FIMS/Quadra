@@ -1,0 +1,14 @@
+reference,quantity,expected
+unfished,ssb,1495.49
+unfished,recruitment,90.4469
+Btgt40,ssb,598.197
+Btgt40,spr,0.435185
+Btgt40,annual_f,0.0851407
+Btgt40,yield,103.414
+SPR30,ssb,383.435
+SPR30,annual_f,0.14171
+SPR30,yield,110.552
+MSY,ssb,394.394
+MSY,spr,0.306899
+MSY,annual_f,0.137829
+MSY,yield,110.579

@@ -1,0 +1,1 @@
+{"accepted":true,"draws":20000,"sigmaR":0.39000000000000001,"maximum_split_quantile_change":0.018879580168099055,"maximum_parameter_sd_error":0.0082562482082042532,"mean_recruitment_multiplier":1.0002011159645077,"process_seed":20261203,"parameter_seed":20261204,"combined_method":"first_order_log_parameter_effect_plus_nonlinear_process_no_interactions"}

@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "reference": "unfished",
+      "quantity": "ssb",
+      "expected": "1495.49",
+      "actual": 1495.4930814500344,
+      "tolerance": 0.00897295,
+      "error": 0.0030814500344149565
+    },
+    {
+      "reference": "unfished",
+      "quantity": "recruitment",
+      "expected": "90.4469",
+      "actual": 90.4469434683456,
+      "tolerance": 0.0005426914,
+      "error": 4.346834559498802e-05
+    },
+    {
+      "reference": "Btgt40",
+      "quantity": "ssb",
+      "expected": "598.197",
+      "actual": 598.1972325800139,
+      "tolerance": 0.003589192,
+      "error": 0.00023258001385784155
+    },
+    {
+      "reference": "Btgt40",
+      "quantity": "spr",
+      "expected": "0.435185",
+      "actual": 0.4351851851851852,
+      "tolerance": 2.62111e-06,
+      "error": 1.8518518518639837e-07
+    },
+    {
+      "reference": "Btgt40",
+      "quantity": "annual_f",
+      "expected": "0.0851407",
+      "actual": 0.08514068729513612,
+      "tolerance": 5.208442e-07,
+      "error": 1.2704863883161721e-08
+    },
+    {
+      "reference": "Btgt40",
+      "quantity": "yield",
+      "expected": "103.414",
+      "actual": 103.41403537612557,
+      "tolerance": 0.0006204940000000001,
+      "error": 3.537612556669956e-05
+    },
+    {
+      "reference": "SPR30",
+      "quantity": "ssb",
+      "expected": "383.435",
+      "actual": 383.4346195717794,
+      "tolerance": 0.00230062,
+      "error": 0.00038042822058059755
+    },
+    {
+      "reference": "SPR30",
+      "quantity": "annual_f",
+      "expected": "0.14171",
+      "actual": 0.14170994361772649,
+      "tolerance": 8.6026e-07,
+      "error": 5.638227351667524e-08
+    },
+    {
+      "reference": "SPR30",
+      "quantity": "yield",
+      "expected": "110.552",
+      "actual": 110.55192781128947,
+      "tolerance": 0.0006633220000000002,
+      "error": 7.218871053282783e-05
+    },
+    {
+      "reference": "MSY",
+      "quantity": "ssb",
+      "expected": "394.394",
+      "actual": 394.397793738687,
+      "tolerance": 0.00788789,
+      "error": 0.0037937386870225964
+    },
+    {
+      "reference": "MSY",
+      "quantity": "spr",
+      "expected": "0.306899",
+      "actual": 0.30690091589598056,
+      "tolerance": 6.14798e-06,
+      "error": 1.9158959805865017e-06
+    },
+    {
+      "reference": "MSY",
+      "quantity": "annual_f",
+      "expected": "0.137829",
+      "actual": 0.13782739365854,
+      "tolerance": 2.76658e-06,
+      "error": 1.60634146001426e-06
+    },
+    {
+      "reference": "MSY",
+      "quantity": "yield",
+      "expected": "110.579",
+      "actual": 110.5791363770057,
+      "tolerance": 0.00221159,
+      "error": 0.00013637700570257039
+    },
+    {
+      "quantity": "ForeCatch_2024",
+      "expected": 106.559,
+      "actual": 106.55863163370083,
+      "tolerance": 0.001
+    }
+  ],
+  "failures": [],
+  "MSY_note": "Independent converged yield maximum; 2e-5 relative tolerance for SS3 finite-iteration MSY output."
+}

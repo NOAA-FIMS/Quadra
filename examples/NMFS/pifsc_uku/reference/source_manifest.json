@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/noaa-pifsc/2024_Hawaii_Uku",
+  "commit": "f74e43be135f950eb3620e17c77012cf7cc4bda4",
+  "model": "01_SS final/01_base",
+  "files": [
+    {
+      "path": "01_SS final/01_base/data.ss",
+      "local": "data.ss",
+      "bytes": 44141,
+      "sha256": "85e7bc9afe903e33ac1e9a209112a033376ef3014ce4345612df2b64fbfacf07",
+      "git_blob": "b6917bd97f63b23ad922607614c391e9ad6ae5d0"
+    },
+    {
+      "path": "01_SS final/01_base/control.ss",
+      "local": "control.ss",
+      "bytes": 11414,
+      "sha256": "b0ac3f772006b6edb627d9958a7281a111e29252831aa6918d5197cf412db360",
+      "git_blob": "f6e2abe8b37e0e4a4699415b1ba9475b4595dbb5"
+    },
+    {
+      "path": "01_SS final/01_base/starter.ss",
+      "local": "starter.ss",
+      "bytes": 1832,
+      "sha256": "f555037fe03630d069db1ab2841f2fb3f864c48d067fbf30c676f2e7ffa93901",
+      "git_blob": "56256d7bfb55091fe64cd5e4cfeae039081e01c2"
+    },
+    {
+      "path": "01_SS final/01_base/forecast.ss",
+      "local": "forecast.ss",
+      "bytes": 3469,
+      "sha256": "6e6e68bb2314f63925eee59aa24820ed516d3a445b8cbcf795ed05411f9eaed4",
+      "git_blob": "047a55fd75831c56677dafe16058fa7cd1406e6b"
+    }
+  ]
+}

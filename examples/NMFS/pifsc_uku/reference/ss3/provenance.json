@@ -1,0 +1,41 @@
+{
+  "ss3_version": "3.30.19.01",
+  "executable_sha256": "5b15ecbb3f9e294e029811f037e206f1cb9c89d5d7b83aa378624bbac885c60a",
+  "source_commit": "f74e43be135f950eb3620e17c77012cf7cc4bda4",
+  "objective": 359.196157522743,
+  "maximum_gradient_component": 0.00495838566064869,
+  "active_parameters_reported": 466,
+  "ss3_gradient_criterion_passed": false,
+  "hessian_requested": false,
+  "command": [
+    "SS3",
+    "-nohess"
+  ],
+  "starter_override": "init_values_src changed from 1 to 0; no ss.par supplied upstream",
+  "working_inputs": {
+    "data.ss": "85e7bc9afe903e33ac1e9a209112a033376ef3014ce4345612df2b64fbfacf07",
+    "control.ss": "b0ac3f772006b6edb627d9958a7281a111e29252831aa6918d5197cf412db360",
+    "starter.ss": "b0ab06cf1c9ac16c29f96859e10fcf782ac349fa19591064fca62d74342ecf34",
+    "forecast.ss": "6e6e68bb2314f63925eee59aa24820ed516d3a445b8cbcf795ed05411f9eaed4"
+  },
+  "source_outputs": {
+    "ss.par": "399782ecc99835696792c1c998e5232c529445c79ffcfa16a377df50844e7015",
+    "Report.sso": "f956ba119d98afa36527d337c18f04e13c9fd43c5f4cf6296c24bf32b80a48fa",
+    "CompReport.sso": "87483808f8800899c5e95f414add0fefd6dc2f446b0ed614101c3f4f1d36b6d7",
+    "warning.sso": "195ce5491cf7bcf2c03859686d74e894542bd8627e47fc5be6fcb7c2f144a979",
+    "ss3_run.log": "32f70d499e598e6dd3f2b8ec7e935cdbfb75247472f53dfd3094c1688aee7b65"
+  },
+  "artifacts": {
+    "parameters.json": "aa57dc31f742b5167a0130241307a05371a6bd3a81dfe0bbcfcb2c96b98a6d65",
+    "reference_annual.csv": "9a51ad800224c44eaaacd731554d12f1a92d4c87b37fe6c3ce9f5b4abb60104e",
+    "reference_biology.csv": "49221c255c880960cad9b2ee48089709fe7a02ace735e93452f391548b761588",
+    "reference_indices.csv": "8fcd5987a32957c839dc011bf5960c834fd8b6b758c61268714a616097bfc94e",
+    "reference_length_biology.csv": "1f7066f4e03bdcdd0d7365e065e2af9b93824f4da45bb97f150e5efb1b08b026",
+    "reference_likelihood.csv": "5ae780e7f12cd377c018ee9a109ad1b591baffdc85a128cd1cf52a911003bb05",
+    "reference_numbers.csv": "a4a63a541ba7b57984c1aae83519720c773ad2bb5a0a256945c80ec57797d056",
+    "reference_transition.csv": "e2cba0f7e0b31fe4e78751fad6672769101a50f3efe9e5b158c23248e209dc88",
+    "reference_weight_fits.csv": "f1f507bef6d6fb2452a02c022a2689d62e04164341ad5443950fd0de098e7af1",
+    "reference_weights.csv": "3c0b012ee66e89f419e2fe0a896ab7916c9d11d2b2a55c9b2c529ac646a1f3be",
+    "ss.par": "399782ecc99835696792c1c998e5232c529445c79ffcfa16a377df50844e7015"
+  }
+}
