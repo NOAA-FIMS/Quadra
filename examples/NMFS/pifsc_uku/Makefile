@@ -37,6 +37,11 @@ record-validation: test fit
 plot-history:
 	Rscript scripts/plot_history.R
 
+.PHONY: pifsc_uku test-native-cli
+pifsc_uku: build/uku
+test-native-cli: prepare-model build/uku
+	$(PYTHON) $(ROOT)/utilities/test_ss3_converters.py uku
+
 build/curvature_worker: src/curvature_worker.cpp include/extensions/fit_io.hpp include/extensions/point_io.hpp
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) -MMD -MP -Iinclude -I$(ROOT) -I$(ROOT)/external/eigen $< -o $@

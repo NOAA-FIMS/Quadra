@@ -1,0 +1,30 @@
+{
+  "implementation": {
+    "examples/NMFS/pifsc_uku/Makefile": "307a741f8b2f72ec698a781b8b2f97ba72b2cd1acc60e84d8dd28d197ca1f4c8",
+    "examples/NMFS/pifsc_uku/include/extensions/fit_io.hpp": "56e2a1f2b36597064a3eda73b31c6983dade9ed5a940eb430a583a57a4036182",
+    "examples/NMFS/pifsc_uku/include/extensions/management.hpp": "a96a0816e31dbaa6ef5aa929c813cd57c752b6a0a9dabeb2dd37757ec68bbb5d",
+    "examples/NMFS/pifsc_uku/include/extensions/point_io.hpp": "bebb48855a7625d4066c02f0cc81e509ceb4c4d8cdb17a618d0798071f474e8f",
+    "examples/NMFS/pifsc_uku/include/uku/data.hpp": "f263ca37cf9fce25c13245952c8e4ef11e85dc02162fe1157c061211071ac814",
+    "examples/NMFS/pifsc_uku/include/uku/model.hpp": "2d7dac4f772cf76885437dd75a87cf1a67b343945f045972bc81d0607368ecd6",
+    "examples/NMFS/pifsc_uku/include/uku/parameter_names.hpp": "5996ba835b418b19af719fed14744165e7241a5b3cf60716a146010e38e9c01b",
+    "examples/NMFS/pifsc_uku/include/uku/ss3_conversion.hpp": "a3c5bed05eab7c775cc018439189703264f07efb531c15333dedcc5d1eae2574",
+    "examples/NMFS/pifsc_uku/src/uku.cpp": "321cdfb663ff4bebe2fe09fb935ffcc8febe4b783d95aacd04e8d3104501fa80",
+    "utilities/assessment_cli.hpp": "30887b9232793c2dd810faf931c7872e1713735b1dd9296e140c53f05c67f324",
+    "utilities/record_ss3_conversion_checks.py": "97d28fab603275813ce6b665a185c6bfc1930fdf46aeade83011dcd7819dd108",
+    "utilities/ss3_reader.hpp": "c080d0de2b91cd0e04c1c8c2f1b786bb02e1c91b6f800c79f86a4acabb3f8db4",
+    "utilities/test_ss3_converters.py": "0cceeeac55c92ce4ceab1ba330ea0f4df841077a1f8f7c1494d587bc185c47f7",
+    "utilities/third_party/picosha2.h": "9025b54f913004bb43029fb9c077d95a4b3e7df14b7d2678ce3d1b0c0b6f58e6"
+  },
+  "inputs": {
+    "examples/NMFS/pifsc_uku/data/raw/data.ss": "85e7bc9afe903e33ac1e9a209112a033376ef3014ce4345612df2b64fbfacf07",
+    "examples/NMFS/pifsc_uku/data/raw/control.ss": "b0ac3f772006b6edb627d9958a7281a111e29252831aa6918d5197cf412db360",
+    "examples/NMFS/pifsc_uku/reference/ss3/ss.par": "399782ecc99835696792c1c998e5232c529445c79ffcfa16a377df50844e7015"
+  },
+  "executable_sha256": "296db9a1edda17766979a1aea1c730d485bbcd0e092cdc9fb517e521b74f7218",
+  "artifacts": {
+    "README.md": "d0c9ac9efd88f7e4b0923ee786538ea7ed1d0d6c9b19f2a7d7134f3d6c58eb27",
+    "validation.json": "ab50ecd9d5de1aa0e1baf9f450c4d1902cdf770c5fcc14ee371ff74ebf695ddd"
+  },
+  "regression_result_sha256": "5fd034b1cb95010ca1f6ec03fcf01ef5b47c45449805b0c93bd28b20b315dbde",
+  "gradient_result_sha256": "43ef8638fc7fdc59b84a7e8842224bc9fd3a006b7aaf99bdc080b382ec0bf850"
+}

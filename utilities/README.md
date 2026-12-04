@@ -40,3 +40,42 @@ Use new output paths for each run. See the case's
 The former Python launcher in this directory has been removed. Independent
 Python conversion logic lives in the case's `tests/support/` for parity testing;
 research, SS3 comparison and release/reporting tools remain under `scripts/`.
+
+## Striped marlin and Hawaiʻi uku
+
+Both ports now include standalone C++ converters with the same CLI flags as
+swordfish. Each accepts its supported SS3 data/control layout and an optional
+saved parameter file, and produces self-contained native input plus a SHA-256
+provenance sidecar. Conversion and execution do not require Python or reports.
+
+| Port | Build target | Executable | Native format |
+| --- | --- | --- | --- |
+| SWPO striped marlin | `make -C examples/NMFS/pifsc_striped_marlin pifsc_striped_marlin` | `build/striped_marlin` | MARLIN_INPUT_V1 text |
+| Hawaiʻi uku | `make -C examples/NMFS/pifsc_uku pifsc_uku` | `build/uku` | UKU1 text |
+
+```bash
+/path/to/executable --convert-ss3 \
+  --data /path/to/data.ss --control /path/to/control.ss \
+  --parameters /path/to/ss.par --output /path/to/model.native
+/path/to/executable --input /path/to/model.native \
+  --output /path/to/evaluation --mode evaluate
+```
+
+Omit `--parameters` for literal control starts and zero deviations; these do
+not include SS3's preliminary catch-based F initialization or phased fitting.
+Use a saved checkpoint for the validated reproduction path. Native run mode
+defaults to `fit`; `gradient` and `evaluate` are also available. Outputs are
+protected against replacement. A fit must pass a fresh gradient check before
+parameter CSVs are published.
+
+These are model-specific converters, not universal importers. Current model
+years, fleets, dimensions and implemented likelihood/control options are
+validated explicitly. Reports and archived reference outputs remain separate
+comparison fixtures for the benchmark workflows. Details:
+
+- [Striped-marlin native guide](../examples/NMFS/pifsc_striped_marlin/NATIVE_INPUT.md)
+- [Uku native guide](../examples/NMFS/pifsc_uku/NATIVE_INPUT.md)
+
+`ss3_reader.hpp` and `assessment_cli.hpp` provide the shared C++ reader, saved
+block validation, hashes and CLI execution. `test_ss3_converters.py` is the
+independent Python test/oracle harness, not a production conversion dependency.

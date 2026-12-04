@@ -2,12 +2,27 @@
 #include "core/optimizer.hpp"
 #include "marlin/input.hpp"
 #include "marlin/model.hpp"
+#include "marlin/ss3_conversion.hpp"
+#include "utilities/assessment_cli.hpp"
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 DECLARE_ADGRAPH();
 int main(int argc, char **argv) {
   try {
+    if (argc > 1 && std::string(argv[1]).rfind("-", 0) == 0 &&
+        std::string(argv[1]) != "--evaluate" &&
+        std::string(argv[1]) != "--gradient" &&
+        std::string(argv[1]) != "--test-gradient" &&
+        std::string(argv[1]) != "--fit")
+      return ss3::native_main<marlin::Model>(
+          argc, argv, "pifsc_striped_marlin", "MARLIN_INPUT_V1",
+          marlin::convert_ss3,
+          [](const std::string &p) { return marlin::imported_data(p); },
+          marlin::native_text, marlin::validate_native,
+          [](const marlin::Model &m, std::vector<double> &p) {
+            p[2507] = marlin::Likelihood<double>(m.data, p).log_q;
+          });
     const std::string mode = argc > 1 ? argv[1] : "--evaluate";
     if (mode != "--evaluate" && mode != "--gradient" &&
         mode != "--test-gradient" && mode != "--fit")

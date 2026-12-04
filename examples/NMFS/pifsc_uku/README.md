@@ -14,7 +14,25 @@ four SS3 inputs. The scientific specification is the
 The public repository is archived. Its pre-processing scripts are not executed
 by this example; the already aggregated, public SS3 model inputs are used directly.
 
-## Run
+## Native conversion and execution
+
+Build and convert directly in C++, without Python or SS3 reports:
+
+```bash
+make -C examples/NMFS/pifsc_uku pifsc_uku
+examples/NMFS/pifsc_uku/build/uku --convert-ss3 \
+  --data /path/to/data.ss --control /path/to/control.ss \
+  --parameters /path/to/ss.par --output /path/to/uku.native
+examples/NMFS/pifsc_uku/build/uku --input /path/to/uku.native \
+  --output /path/to/evaluation --mode evaluate
+```
+
+The `.par` is optional; omitting it uses literal control starts and zero
+recruitment deviations. The converter supports the implemented uku layout and
+rejects unsupported settings. See [NATIVE_INPUT.md](NATIVE_INPUT.md) for fitting,
+provenance, format, initialization and validation details.
+
+## Run the benchmark workflow
 
 From the Quadra repository root:
 

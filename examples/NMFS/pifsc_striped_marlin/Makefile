@@ -44,7 +44,8 @@ audit-likelihood: prepare-model build/audit_likelihood
 	./build/audit_likelihood
 
 .PHONY: evaluate gradient test-gradient fit
-build/striped_marlin: src/striped_marlin.cpp include/marlin/model.hpp include/marlin/likelihood.hpp include/marlin/population.hpp include/marlin/biology.hpp include/marlin/input.hpp build/model_input.txt
+build/striped_marlin: src/striped_marlin.cpp include/marlin/model.hpp include/marlin/likelihood.hpp include/marlin/population.hpp include/marlin/biology.hpp include/marlin/input.hpp
+	mkdir -p build
 	$(CXX) $(CXXFLAGS) $(DEPFLAGS) -Iinclude -I$(ROOT) -I$(ROOT)/external/eigen $< -o $@
 evaluate: prepare-model build/striped_marlin
 	./build/striped_marlin --evaluate
@@ -137,6 +138,11 @@ build/forecast_uncertainty: src/forecast_uncertainty.cpp include/marlin/fit_io.h
 
 build/refine_release: src/refine_fit.cpp include/refinement/point_io.hpp build/model_input.txt
 	$(CXX) $(CXXFLAGS) $(DEPFLAGS) -Iinclude -I$(ROOT) -I$(ROOT)/external/eigen $< -o $@
+
+.PHONY: pifsc_striped_marlin test-native-cli
+pifsc_striped_marlin: build/striped_marlin
+test-native-cli: prepare-model build/striped_marlin
+	$(PYTHON) $(ROOT)/utilities/test_ss3_converters.py marlin
 
 .PHONY: preferred-assessment test-refinement
 preferred-assessment: prepare-model build/curvature_worker build/refine_fit build/forecast_uncertainty

@@ -1,6 +1,8 @@
 #include "core/autodiff/model_gradient.hpp"
 #include "core/optimizer.hpp"
 #include "uku/model.hpp"
+#include "uku/ss3_conversion.hpp"
+#include "utilities/assessment_cli.hpp"
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
@@ -85,6 +87,12 @@ void reports(const uku::Model &model, const std::vector<double> &x,
 }
 int main(int argc, char **argv) {
   try {
+    if (argc > 1 && std::string(argv[1]).rfind("-", 0) == 0)
+      return ss3::native_main<uku::Model>(
+          argc, argv, "pifsc_uku", "UKU1", uku::convert_ss3,
+          [](const std::string &p) { return uku::load(p); }, uku::native_text,
+          uku::validate_native,
+          [](const uku::Model &, std::vector<double> &) {});
     std::string mode = argc > 1 ? argv[1] : "evaluate",
                 path = argc > 2 ? argv[2] : "build/model_input.txt";
     uku::Model model(uku::load(path));

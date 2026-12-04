@@ -1,0 +1,34 @@
+{
+  "implementation": {
+    "examples/NMFS/pifsc_striped_marlin/Makefile": "3d82bc4522d715df538a6d03c0c076afaa5f39caf3b7bc223100dc51159a09c8",
+    "examples/NMFS/pifsc_striped_marlin/include/marlin/biology.hpp": "bb8d40d9f06a6859b51a93104e715f7e10b30f438a09e697fce7e9a744c968b3",
+    "examples/NMFS/pifsc_striped_marlin/include/marlin/data.hpp": "35116ded59b322a388d3dc4d4f6601a9bcd6822713e26bc7009f60214b2eebcb",
+    "examples/NMFS/pifsc_striped_marlin/include/marlin/fit_io.hpp": "15a736c4cf076a13dad4260cae218cb01f9d318d1de659727b285e38886a1d13",
+    "examples/NMFS/pifsc_striped_marlin/include/marlin/input.hpp": "de939f83861362496aa972bd5f07f2f64bb2d61a9f18afc8c0a34ca906dd6e08",
+    "examples/NMFS/pifsc_striped_marlin/include/marlin/likelihood.hpp": "0009ca09a407eb539450960f6b23aa08ec2dc3618c885d999142edd953cd9bad",
+    "examples/NMFS/pifsc_striped_marlin/include/marlin/management.hpp": "9834a5462e875f0bc03c39f619645a81b8ff4a6a525221b99677cdf8dcc617d8",
+    "examples/NMFS/pifsc_striped_marlin/include/marlin/model.hpp": "d8ab469b4a91f12f855d94c75254f0ed04b58cccc898831c4d76942f457e6fea",
+    "examples/NMFS/pifsc_striped_marlin/include/marlin/parameter_names.hpp": "1fb029991ce3b2c5dec5642b041b976757c087637691e8e39ba5ac0b89d303c8",
+    "examples/NMFS/pifsc_striped_marlin/include/marlin/population.hpp": "232fbcfd82e3f7c4853ef58f342dd77778b6476618a03f5fd550966a9b7e836a",
+    "examples/NMFS/pifsc_striped_marlin/include/marlin/ss3_conversion.hpp": "b968857a90d8dc6673420fee23c396936c39b789037f084eb6e7ea0aeced9211",
+    "examples/NMFS/pifsc_striped_marlin/include/refinement/point_io.hpp": "3757561eade352fbed2963830aa761d3e2acfc37fd191e6f89d400f8ef77b6cc",
+    "examples/NMFS/pifsc_striped_marlin/src/striped_marlin.cpp": "f12d1e6666a773782931e1c8413df710eb87fdeaf4b88655e16ebbc7cdb20f54",
+    "utilities/assessment_cli.hpp": "30887b9232793c2dd810faf931c7872e1713735b1dd9296e140c53f05c67f324",
+    "utilities/record_ss3_conversion_checks.py": "97d28fab603275813ce6b665a185c6bfc1930fdf46aeade83011dcd7819dd108",
+    "utilities/ss3_reader.hpp": "c080d0de2b91cd0e04c1c8c2f1b786bb02e1c91b6f800c79f86a4acabb3f8db4",
+    "utilities/test_ss3_converters.py": "0cceeeac55c92ce4ceab1ba330ea0f4df841077a1f8f7c1494d587bc185c47f7",
+    "utilities/third_party/picosha2.h": "9025b54f913004bb43029fb9c077d95a4b3e7df14b7d2678ce3d1b0c0b6f58e6"
+  },
+  "inputs": {
+    "examples/NMFS/pifsc_striped_marlin/data/raw/data.ss": "7501e7c210aea34d0f9d75e4ea59c655143cbf1c0f88cfea9cf762e7ed3cba8f",
+    "examples/NMFS/pifsc_striped_marlin/data/raw/control.ss": "ef730925e062891b843ceb373217008b709ec6a3debfb280b68154cc7a61544e",
+    "examples/NMFS/pifsc_striped_marlin/data/raw/ss3.par": "5f48958fd8987a0799f79ae253b97b41a1daf3691255fd05ee0f368d6daae826"
+  },
+  "executable_sha256": "3ca36cf98236adc7a34183d58b44b06754814b96548af3b90e10c703e4110289",
+  "artifacts": {
+    "README.md": "7a734309d4a926b6bfda484f4a33a380f7a04c77303177a675b7ade9dc3b6104",
+    "validation.json": "6bbe97383a4f265d9accd672481cb22c4a641edad36a78458190b9d485ebb285"
+  },
+  "regression_result_sha256": "c9b7575aa7dd3bffce911f734ced8f43cfa21f704c58e0f8f70097b529a98eb8",
+  "gradient_result_sha256": "69ec3a10b59d49be918a0d412f7461a18a6c3f44f8c86e137c0962456394f7ff"
+}

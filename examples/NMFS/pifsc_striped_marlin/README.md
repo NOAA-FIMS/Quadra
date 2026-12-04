@@ -15,7 +15,23 @@ The repository also contains many later alternatives. Source selection follows
 the [meeting instructions](https://n-ducharmebarth-noaa.github.io/2025-swpo-mls-meeting/assets/instructions.html)
 and its `code/12-CAAL-old-growth-SD.r` workflow.
 
-## Run the example
+## Native conversion and execution
+
+```bash
+make -C examples/NMFS/pifsc_striped_marlin pifsc_striped_marlin
+examples/NMFS/pifsc_striped_marlin/build/striped_marlin --convert-ss3 \
+  --data /path/to/data.ss --control /path/to/control.ss \
+  --parameters /path/to/ss3.par --output /path/to/marlin.native
+examples/NMFS/pifsc_striped_marlin/build/striped_marlin \
+  --input /path/to/marlin.native --output /path/to/evaluation --mode evaluate
+```
+
+Conversion and native execution use only the C++ executable and explicitly
+named inputs. Python, SS3 reports and benchmark fixtures are not runtime
+requirements. Saved parameters are optional; see [NATIVE_INPUT.md](NATIVE_INPUT.md)
+for supported settings, literal-control starts, fitting and source provenance.
+
+## Run the benchmark workflow
 
 From the Quadra repository root:
 
