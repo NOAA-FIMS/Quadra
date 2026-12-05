@@ -1,0 +1,46 @@
+{
+  "repository": "https://github.com/N-DucharmeBarth-NOAA/2024-npo-sma-taf",
+  "commit": "1b5613894237cc2f005ab48db9774841f4549f2d",
+  "files": [
+    {
+      "path": "src/bspm_F_est.stan",
+      "sha256": "c0e38d1cc0c10fa6b4eecd8bb6d3496efdac0d2222103933e9f9983058fd9703"
+    },
+    {
+      "path": "r_code/01_data.R",
+      "sha256": "8039baa1acc8e4c434572db6855ccf8e2757ea8fa1148739cc81d3dba7651c5a"
+    },
+    {
+      "path": "r_code/02a_model.R",
+      "sha256": "f32e2ffd986e351de6bd0a6baf02ffd9d708a786bb21133e5fa62111ceb38d32"
+    },
+    {
+      "path": "input_data/0020-ASPMchgMX.catch.csv",
+      "sha256": "e20f2e1a93278662e4d0d80866ad55788077a54c149441ce34af2fdde6e268c7"
+    },
+    {
+      "path": "input_data/0020-ASPMchgMX.cpue.csv",
+      "sha256": "d3f78ddf3b3f869cb6f6241d66079c7624b58b0b87a3caee74f60b2759f39174"
+    },
+    {
+      "path": "input_data/IATTC_CN_LL.csv",
+      "sha256": "1aecd9dc84cec2a528919d2bc2556f854a9f81bb9068fce2dc892452104fa7c4"
+    },
+    {
+      "path": "input_data/rmax_pars.csv",
+      "sha256": "66d8d6e52e28700b2240e54e87bbccbcf7b974d9977c94063f8177b77a1fbbdb"
+    },
+    {
+      "path": "input_data/shape_pars.csv",
+      "sha256": "f38e42daa322cc4d026ad4bc3b935ddaaa0aab30f65fe563a1999fa0055a87a2"
+    },
+    {
+      "path": "input_data/init_dep_pars.csv",
+      "sha256": "38f7fd59e1c50488a3c682c00d3730860885e0306800d573c7aaa06597830456"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
+    }
+  ]
+}

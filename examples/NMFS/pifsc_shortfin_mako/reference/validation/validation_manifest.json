@@ -1,0 +1,32 @@
+{
+  "scope": "Three evaluator vectors; five stationary unconstrained posterior modes; independent Stan BFGS and local curvature. No posterior-sampling validation.",
+  "source_sha256": {
+    "include/model.hpp": "737be5c36760f868c107f40428e36d6d92f7361e04a06d93f2c1161e0af3da0c",
+    "src/mako.cpp": "9ed889675fe22291030f2f340f948c53b991783335f52a4a2a77f38648767a77",
+    "src/fit.cpp": "08967b7beef4d7fa2a5aef0d06d66cf2894226a83b44c478e88b063a63a8221d",
+    "scripts/prepare.R": "e0633c92c41fbea63abb52f8485313c0db2dacc2ff3904d08a173c6c129287c5",
+    "scripts/check_stan.R": "09a2c608056572dcd34ae3999e04b1a7f3e97b594029f78b73f0fd51c6a5500a",
+    "scripts/check_fit.R": "a4a70212a66b250376ffa5309175f5bc4616a68dc0e7e916e1cb6fef0b86814c",
+    "scripts/record_validation.py": "722c62c243e6a69763c301ffedd3fe7f7bee9b3e837d63f6155bd836d9dfd45d",
+    "build/model_input.txt": "710b2d025f754fc4abc40885a4ba97d3872c10c7ffb63e14613c65c9f01110cf",
+    "reference/source_manifest.json": "7f76abb37ff4d732fe24d22d8112fc9494cb155bac6f5d741ffeef7b628a76bd"
+  },
+  "artifact_sha256": {
+    "stan_comparison.csv": "9c5908f4eccdcf45559c908e5345f9c7905193719f14834f81ae8827b42169b9",
+    "index_columns.csv": "10eaa8ef60ef6e5c1cc1ccacea415679b7c380aab8272b9fba1a89a8bc472206",
+    "stan_gradient_check_1.csv": "89c0e7f2a999f514392f61216e6aca7e4717d6604e60c3ef0a9107a4d243ab40",
+    "stan_gradient_check_2.csv": "089b47aca0a36c6316bdd76dbb1954fad5f58de491ab1c859919f55059e03c11",
+    "stan_gradient_check_3.csv": "423ec07dd0cd489f04385629a5a105b5d46194f6b55345da24feaaa2fe171647",
+    "fit/starts.csv": "b82b26684b1765e244f54ec8077af3382ec8574cd6941b62a48cb571d3f91522",
+    "fit/stan_comparison.csv": "457465bedc1c5cfc242481a133d32d713052fb190194e32f72961997dc6dec82",
+    "fit/stan_bfgs_parameters.csv": "11358fc84146423a8b07e3133a1162b6aa4b2c23623450481e357a8e34a99fae",
+    "fit/stan_bfgs_summary.csv": "040d83952bb4d41e556d727e1d4348d8992b120a9849613e95f49923197fe698",
+    "fit/hessian_eigenvalues.csv": "347f36c74a03aa06588d66a165afff49fbe42b3403bda1e8ebb8858907535602",
+    "fit/parameters_0.csv": "76b19a1aa2559e118ef71ef30df1e98610e52ee1f58438bf271e9a0865c11d68",
+    "fit/parameters_1.csv": "f165738133e840efb51e43d43b8aee749df1d9e22664274204e75ed0c8f6c2e3",
+    "fit/parameters_2.csv": "dc27a400bb04874213ca293ccebcd945f3680d10491e4382b7258ea2115537a6",
+    "fit/parameters_3.csv": "11343ba1b0c40924349184ad343ec7b65bb61cd8cc45f32f3717ad15672cff36",
+    "fit/parameters_4.csv": "f216d0b7f9b698fe409296865492198d6caf7a3d8d5c4c925157afbb7e0aa8b6"
+  },
+  "R": "R version 4.4.3 (2025-02-28) ; rstan  2.32.7"
+}

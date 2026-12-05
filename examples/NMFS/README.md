@@ -1,8 +1,8 @@
 # NMFS Assessment Examples
 
-This directory contains synthetic fisheries stock-assessment examples
-implemented with Quadra. They demonstrate assessment-shaped workflows; none is
-an official NMFS assessment or management product.
+This directory contains synthetic fisheries examples and ports of public stock-assessment
+models implemented with Quadra. Each example documents its source and validation
+scope; none is an official NMFS assessment or management product.
 
 These examples are application-oriented and are separated from smaller framework
 examples so that the repository clearly distinguishes between:
@@ -152,3 +152,8 @@ override are documented. Extensions add full covariance, three local start check
 validated reference points and recruitment-process projections with local
 parameter uncertainty. Full nonlinear parameter/process propagation remains
 future work.
+
+The [2024 North Pacific shortfin mako](pifsc_shortfin_mako/README.md) example ports
+the representative public Stan surplus-production model, checks its derivatives,
+and validates fitting and five-chain posterior sampling against the original Stan
+implementation.

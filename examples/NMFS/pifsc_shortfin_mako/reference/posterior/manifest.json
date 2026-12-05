@@ -1,0 +1,64 @@
+{
+  "scope": "Representative 2024 scenario only: five chains per engine, 2000 warmup and 2000 retained draws per chain; conditional posterior-predictive checks. Not the full assessment ensemble or a forecast.",
+  "initialization": {
+    "quadra_seed": 321,
+    "stan_seed": 97531,
+    "unconstrained_jitter_sd": 0.3,
+    "center": "build/fit/parameters_0.csv"
+  },
+  "gates": {
+    "max_rhat": 1.01,
+    "min_bulk_ess": 500,
+    "min_tail_ess": 500,
+    "min_bfmi": 0.3,
+    "max_divergences": 0,
+    "max_depth_hits": 0,
+    "max_mean_difference_combined_mcse": 5,
+    "max_relative_sd_difference": 0.15
+  },
+  "source_sha256": {
+    "src/sample.cpp": "6203f34b5cc690f56526456faf1f3a5ac5923583a5a719bb8a8d4c11626b1513",
+    "include/model.hpp": "737be5c36760f868c107f40428e36d6d92f7361e04a06d93f2c1161e0af3da0c",
+    "scripts/sample_stan.R": "0508ac059788bb40e8d7aa0c308d14f2d95e86df6c6888335c4142c1c2d80542",
+    "scripts/compare_posterior.R": "e157e5d19dfba9e928c7c94a1e7abe91cb27012fa72be240574e635bb7997073",
+    "scripts/record_posterior.py": "9ba7195afb462e53bdf74c25305a49b140e85cc84837581a3a6d0e761c9e20f1",
+    "reference/source_manifest.json": "7f76abb37ff4d732fe24d22d8112fc9494cb155bac6f5d741ffeef7b628a76bd",
+    "build/model_input.txt": "710b2d025f754fc4abc40885a4ba97d3872c10c7ffb63e14613c65c9f01110cf",
+    "build/fit/parameters_0.csv": "76b19a1aa2559e118ef71ef30df1e98610e52ee1f58438bf271e9a0865c11d68"
+  },
+  "framework_sha256": {
+    "core/sampling/nuts.hpp": "af77509cb3d9f28b35b2a172ce2bba21aa4f2968b400e38c51d50417d0b44228",
+    "core/sampling/multi_chain.hpp": "5ad5a3789419f5b4c27fff22a77575e56deacbe947205e8a8fbf476db8ff84c3",
+    "core/sampling/workflow.hpp": "02cb3a60a2afcbbe060ebcdae4dbac522e2483bf4d4dc94d9cd54b834743ab0f",
+    "core/sampling/serialization.hpp": "f5194926112e8d27eff7406c7a86c872c2bb7331f19b1b326475bf6e3065a0d7",
+    "core/had_quadra.hpp": "ca7ae0f666f5d4dfb358dec922e5f0a3e8e70db93cac4840d26f07b8f70b86bb"
+  },
+  "artifact_sha256": {
+    "quadra_summary.csv": "3cf7b0b9c3ff867b6fd10aca081c08efb862c426552e956dd6ce1e71b4c1dce1",
+    "stan_summary.csv": "a1aae5596a6b7af09afd22761bc5cffe880278c2bc8ce4ed27a03f24c031c7ea",
+    "health.csv": "fbf686de6bc9c7955710bc959af0df519b5acb675b315cb01db274f3b8b271ec",
+    "comparison.csv": "c731ae09a3568d6843689440c674d81aebfd412801e0030b7e56a39a151ff74d",
+    "validation.csv": "cd2f1dbf35fafd531670ba44d4d300c8d542f92045187cfd2122dd7e53352c54",
+    "target_replay.csv": "4c9011559503a49fce444d249ecbfe4d185ebe61b457ea4e5e1e8b9ec59c50df",
+    "predictive_summary.csv": "2b9b155564b104271dba553a32ba6b242d317058711a24174adc4099ee811bf1",
+    "posterior_predictive.png": "8523214d2467ac8ab049726c1c747d1cc029c5a686459a6a1b773e822be91246",
+    "parameter_posteriors.png": "26bc13e5fca0e6546d866adbd70484f2298c5555283cc1a76aee149250612368",
+    "quadra/parameter_diagnostics.csv": "6adb0b9b76da18514abc5b8012ec8d68fe9d1b0f52f08a2c84c109afb6b7a949",
+    "quadra/chain_diagnostics.csv": "c467509b93ef406d77b2c0bf087560d36b64a37ddca632660c5f44edfa2f135e",
+    "quadra/nuts_summary.csv": "e890d43a02e2fc77bfb21476dd1a5ac355c266df939d046543fc7b6384674640",
+    "quadra/settings.csv": "2599130e6f9c1dde861765cb19e18e765f2a018bef83bf279c0752345656bcba",
+    "quadra/initial_states.csv": "bb3daee59deff1a791191e5598aa67aa391fa94002e24e5d292c1ee265aa8370",
+    "stan/settings.csv": "d135b8d6b21c5b62fc1dfc46ad8f985d8d735ca5a026ff073a30485a97d38d5e",
+    "attempts/posterior_pilot/settings.csv": "730bc4045598272416a083c45ca7d965eaf746c3fa2600bc241087b3cfff3986",
+    "attempts/posterior_pilot/nuts_summary.csv": "c853dc600c1b060c4cb50bf18946287508fdcd74eb7f9e77693595688158ff16",
+    "attempts/posterior_pilot/chain_diagnostics.csv": "d62d5b8518e8341db4cc665b5b6bec380600f8ec921a1f9a6605dc4034a8cfec",
+    "attempts/posterior_comparison_099/health.csv": "b8d906e0440ef0c7cf938206c0bd7349049f93e7fecd2bd75aecc71a94d0c54e",
+    "attempts/stan_posterior_099/settings.csv": "d54ab67a933be0fa30c4784bfecda924ce63ab93b1239aadb1e430d008a190ea"
+  },
+  "raw_artifacts_sha256": {
+    "posterior/draws.csv": "3a8d808169a39f217af1a32ab34ab61aa371b5e77997b817e00d574e930c868c",
+    "stan_posterior/fit.rds": "fcebee2abe7cfd20e8069e8ca2a24bb73846fc1fb39e51db7ff7a5714378252e"
+  },
+  "raw_artifacts_policy": "Raw draws and fitted Stan object remain ignored under build; regenerate with make posterior-check.",
+  "R": "R version 4.4.3 (2025-02-28) ; rstan  2.32.7 ; posterior  1.6.1"
+}

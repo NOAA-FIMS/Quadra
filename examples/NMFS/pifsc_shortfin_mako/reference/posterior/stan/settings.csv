@@ -1,0 +1,2 @@
+"chains","warmup","samples","seed","target_acceptance","max_tree_depth","metric"
+5,2000,2000,86421,0.995,15,"dense_e"

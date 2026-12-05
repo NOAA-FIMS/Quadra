@@ -1,0 +1,8 @@
+"column","fleet","active"
+1,"S1:US-DE-LL-all",FALSE
+2,"S2:US-DE-LL-core",FALSE
+3,"S3:Juvenile-Survey-LL",FALSE
+4,"S4:TW-LA-LL-N",FALSE
+5,"S5:JP-OF-DW-SH-LL-M3",TRUE
+6,"S6:JP-OF-DW-SH-LL-M5",FALSE
+7,"S7:JP-OF-DW-DE-LL-M7",FALSE
