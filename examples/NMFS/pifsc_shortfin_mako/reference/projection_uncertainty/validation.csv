@@ -1,0 +1,2 @@
+"terminal_replicates","process_replicates","seed","kernel_forecasts","max_kernel_error","max_anova_error","max_probability_difference_mcse","passed"
+16,16,20261206,400000,5.92474923508881e-14,9.83755621199698e-15,1.76476800178497,TRUE

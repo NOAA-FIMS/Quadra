@@ -156,4 +156,7 @@ future work.
 The [2024 North Pacific shortfin mako](pifsc_shortfin_mako/README.md) example ports
 the representative public Stan surplus-production model, checks its derivatives,
 and validates fitting and five-chain posterior sampling against the original Stan
-implementation.
+implementation. Source-convention reference quantities and assessment-vintage
+projections are independently checked against the upstream postprocessor.
+Nested forward simulations quantify probability precision and separate posterior,
+terminal-catch and future-process uncertainty.

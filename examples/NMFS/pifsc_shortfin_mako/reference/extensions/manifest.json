@@ -1,0 +1,41 @@
+{
+  "scope": "Source-convention reference quantities and 2023-2027 assessment-vintage catch-policy projections for one posterior scenario; not current stock advice.",
+  "projection_seed": 20261205,
+  "process_model": "Independent normal innovations with mean-one lognormal multipliers; shared across catch policies and paired across engines.",
+  "terminal_bridge": "2022 catch drawn lognormally around unused observed terminal catch; used to propagate fitted 2022 population into 2023 for every policy.",
+  "source_replay": "32 Stan posterior draws; four policy multipliers and rejection of a 1000x stress case; source helper RNG is intercepted to inject identical native innovations.",
+  "source_sha256": {
+    "src/extensions.cpp": "bf96d96fda78cb9fbde697c1a3f52eb8f7cf6a20f0c5ae6444070da53c587c95",
+    "include/source_quantities.hpp": "78e382392da08c8669c53c7fe98fe8a70d7178951ba34c83ddde65031525d0f0",
+    "include/model.hpp": "737be5c36760f868c107f40428e36d6d92f7361e04a06d93f2c1161e0af3da0c",
+    "scripts/run_extensions.R": "8dcd339220211a8bb470fc0b1b7abbda7114d11f4d251aef7468852d8f384333",
+    "scripts/record_extensions.py": "a09a466f44618fd2e0381e17ee89b8a54556876e76ffc33886705c0ce97f923c",
+    "scripts/check_sources.py": "bcb852e75e4e5e36e4f32efff4a18d2904269a426c661462f9c00476f4297eac",
+    "reference/extensions_source_manifest.json": "5bde55a4e5ddccf2def698144663aed3b766d4a4c5af239ca5ec98fdaf21d8f8",
+    "reference/posterior/manifest.json": "cb1af662062beec3662741ec3881f73705030bc3c5fe0859e5eb7503cee54c45",
+    "build/model_input.txt": "710b2d025f754fc4abc40885a4ba97d3872c10c7ffb63e14613c65c9f01110cf"
+  },
+  "artifact_sha256": {
+    "quadra_reference_summary.csv": "6a7dfa16e93ad1b7e60ca3f3826a7c493cf2090d37d99095f9d52e98c056eaec",
+    "stan_reference_summary.csv": "65fb46d3554141627964f8701bc31e70aad354fc861f9bc5a7dc0cb97b28ee40",
+    "reference_comparison.csv": "db0d61454e2dfba1047a42560e075628f6722e5c728d530e99069e624db2917a",
+    "projection_comparison.csv": "a311ebf44963e01dd45af443bab61747ea4c11b64edadea8ae8effbf514f112b",
+    "forecast_source_replay.csv": "7a08421719a59fe1525b09ac0ee1d43a8bee5edd2d8b0e761e584b6b0fbb37b8",
+    "reference_source_replay.csv": "c4d4fb984394412de9ae5bfb944a9a56310340ba4078f2acf5883d179c1f2349",
+    "oracle_innovations.csv": "67ecd8525c3af9be34575cfcbe15709abfe6af242028c0d3e8ea1d78aa56d9e8",
+    "oracle_coordinates.csv": "0b8706add40b0cc8c5555dbb735c8c130500924df1bc42af40d4c7eecac28c20",
+    "oracle_source_draws.csv": "7ad88229b234440666f3a7eacddb785591fd807cf9137ae92959af9003b9670b",
+    "projection_summary.csv": "926068bfb075566a31b96bbddbad0895d09eef75af0240ffece2663f76e30661",
+    "validation.csv": "5aba2d209c2bead43c289fea2793c6154412e836ef472f2b5ec7d9c1ee914acf",
+    "stress_rejection.txt": "b0946b41caf5fac85212df4654b97a76c606484982f138a371e5f0f1c3659154",
+    "projections.png": "dcadceba0c091c3e338eb2b2b7c88d0ed2320577445f69e3eb907429c6cfd480"
+  },
+  "raw_artifact_sha256": {
+    "quadra/reference_draws.csv": "d4e4f234f20375c8e2ac511448cbad2c0db81794d023a94982ee86e1a8a30fc9",
+    "quadra/projection_draws.csv": "116f9ad23717a5026c453b4d83c1359dcf68837d89d1e435e7bbd8b306f38da8",
+    "quadra/innovations.csv": "575bad63e8486f8e6362f4e69f5abdcd801a61eb069e31dc58cd5e1eecdc3b1b",
+    "stan/reference_draws.csv": "f8f98ebb435f497d3c4c0fa6c80974394a5202327eba2a8cb31bdee82585b60b",
+    "stan/projection_draws.csv": "e668ea99f8a78e319f18eb11786468f97efd6a1e675a4624d75c2ec6924272f1",
+    "stan/innovations.csv": "52a4ad6121db7c099328ab6cc2e2f7061673038fdb86a9da956cce595e18cb71"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/N-DucharmeBarth-NOAA/2024-npo-sma-taf",
+  "commit": "1b5613894237cc2f005ab48db9774841f4549f2d",
+  "files": [
+    {
+      "path": "r_code/helper_fns/ssp_derived_quants.r",
+      "sha256": "7753bdce93829331c6af296ebead46319923a9822acffd6b6938c40aeea41b3e"
+    },
+    {
+      "path": "r_code/helper_fns/ssp_forecast.r",
+      "sha256": "cbd70f3a272954f4103c16f045501e9a8b20c4bc4438e5ce6a2cd08ebe56969c"
+    }
+  ]
+}

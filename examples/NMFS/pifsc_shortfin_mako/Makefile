@@ -43,3 +43,20 @@ posterior-check: sample sample-stan
 	Rscript scripts/compare_posterior.R
 record-posterior: posterior-check
 	python3 scripts/record_posterior.py
+
+build/management: src/extensions.cpp include/source_quantities.hpp include/model.hpp
+	mkdir -p build
+	$(CXX) -O2 -std=c++17 -Iinclude -I$(ROOT) -I$(ROOT)/external/eigen $< -o $@
+.PHONY: extensions
+extensions: build/management
+	Rscript scripts/run_extensions.R
+.PHONY: record-extensions
+record-extensions: extensions
+	python3 scripts/record_extensions.py
+
+.PHONY: projection-uncertainty
+projection-uncertainty:
+	Rscript scripts/projection_uncertainty.R
+.PHONY: record-projection-uncertainty
+record-projection-uncertainty: projection-uncertainty
+	python3 scripts/record_projection_uncertainty.py

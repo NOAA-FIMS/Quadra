@@ -1,0 +1,2 @@
+"reference_max_relative_error","forecast_max_relative_error","oracle_draws","forecast_cases","stress_rejected","source_stress_invalid_states","passed"
+7.03343682615585e-15,1.65504732595755e-14,32,640,TRUE,4,TRUE

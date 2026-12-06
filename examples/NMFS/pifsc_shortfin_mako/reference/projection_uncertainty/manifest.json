@@ -1,0 +1,39 @@
+{
+  "scope": "Assessment-vintage source-convention forecasts for the representative scenario only.",
+  "nested_design": {
+    "posterior_draws_per_engine": 10000,
+    "terminal_catch_replicates": 16,
+    "process_replicates_per_terminal_catch": 16,
+    "seed": 20261206
+  },
+  "variance_method": "Nested law of total variance; finite inner-replication noise subtracted from between-terminal-catch and between-posterior estimates. Exact pooled-sample ANOVA identity checked separately.",
+  "probability_error": "Chain-aware mean MCSE; 1.96-MCSE numerical error bars, clipped to [0,1]. Not credible intervals for stock status. Discrete event means use mean ESS and Rhat; quantile tail ESS is not meaningful for binary draws.",
+  "gates": {
+    "max_rhat": 1.01,
+    "min_mean_ess": 500,
+    "max_nested_probability_mcse": 0.01,
+    "max_probability_difference_combined_mcse": 5,
+    "max_kernel_relative_error": 1e-10,
+    "max_anova_relative_error": 1e-10
+  },
+  "source_sha256": {
+    "scripts/projection_uncertainty.R": "7ca7374e92376648ba2b3663a3b90b348acb6d19f610e9461e4177e54c461a5a",
+    "scripts/check_extensions.py": "30ad28b2fc9b56d95b7cb88f559030bc09806c43d7641267e8c5e729de27eed4",
+    "scripts/record_projection_uncertainty.py": "cf7dd9a2c75761a8faafec2ce86f3120b74aef81de9c37774411cfdce87bf800",
+    "scripts/check_sources.py": "bcb852e75e4e5e36e4f32efff4a18d2904269a426c661462f9c00476f4297eac",
+    "reference/extensions/manifest.json": "8f4c36859f0a537805c0aed1f4ef4fd0c9a942373eca7d40dd22264640c2b66b",
+    "build/model_input.txt": "710b2d025f754fc4abc40885a4ba97d3872c10c7ffb63e14613c65c9f01110cf"
+  },
+  "artifact_sha256": {
+    "validation.csv": "a9ad94b725ad2ccb7ecbf6a3734e2461cc1e71effd4b638f3ef9559235fbacec",
+    "kernel_replay.csv": "2089c4790564377adef3882b20ac8169ae6306c64400cb9abd3069495d46c1a0",
+    "probabilities.csv": "aa98c2a0610dcdd3af52238409ba0ce158281cf9b282e0bd6abe9894fb25663f",
+    "variance_components.csv": "4eb12f0fcb7e8efde353ebe927cd503744611550cc8253d669ad15d8a9d8dfe2",
+    "fixed_future_summary.csv": "072e8b609ea45c3d3af11bf68432915f5c21d49ec403194b4854ba9dee950213",
+    "probability_comparison.csv": "4435ef17e2fe19f724a45d019136643c272f469121d58a391344b51df965ed7a",
+    "single_nested_comparison.csv": "4abc9d99317962e384eb94a741e8ea5c3a3520100d08789f1bd5199e35d5eb8f",
+    "uncertainty_components.png": "53c93fca136f810f0f3e792a7ebec142a50d648d7c11330205e0208d07745d15",
+    "risk_probabilities.png": "7221d3be62cdb3302b27e9d99bbf8b77de11be7c349bcdf4ee91eabf6627868f"
+  },
+  "R": "R version 4.4.3 (2025-02-28) ; posterior  1.6.1"
+}
