@@ -1,0 +1,2 @@
+"chains","retained_draws_per_chain","parameters","max_rhat","min_bulk_ess","min_tail_ess","passed"
+3,10000,313,1.01568639391561,125.921564444002,191.045583430375,FALSE

@@ -1,0 +1,40 @@
+{
+  "scope": "Original generated JABBA/JAGS model only. Native evaluator and fit checks are recorded separately.",
+  "model_sha256": "cb06372f0c92cd9eee55debb36c76ef51c8fd8d2e363586a69dec2689cb2d178",
+  "source_sha256": {
+    "reference/source_manifest.json": "ee27c27110c59a39e69e7411b187f2d35962feebfbe68a29db337c8d2d4d4678",
+    "scripts/prepare.R": "acc6829009d141af188efa500c7889803b1b6c0f62cee8133d9dd87c5f5c4fb1",
+    "scripts/prepare_reference.R": "f5e80b4e8bcaf5236f05cf097a63262d0de5ffad7771d0a9809a23796e2d0bca",
+    "scripts/summarize_reference.R": "bdc50502cc0cb1d796e9c82dac7072c0d0780cb55e32e1a8e73736bcc74271bb",
+    "scripts/record_reference.py": "9c3c7dcf9cc9f0355f3c400e21fec004478c4e350912e71b934077bf08c0d5b5",
+    "scripts/build_runtime.py": "d2c4bef7ca7097d8f832eedeb1bf7298543d8153ad2b26747f162f607e3e7c97"
+  },
+  "raw_artifacts_sha256": {
+    "codaindex.txt": "307e5a1df7441bf331b43329a1e982e1e7ad2907d9b0c83c00106e704f3e774d",
+    "codachain1.txt": "25cba9e73cd490e4b60ee3d5b43b1bbff5872475ea2b44271e19601afbbebbfb",
+    "codachain2.txt": "a081c17b4542a4bafde77390553cf515010050de33efa8dd687db7c190aeb5ea",
+    "codachain3.txt": "05e7a5430ee0923b2c429f68a844aa1671fef6d089602504cda5fb2d5a161e09",
+    "draws.rds": "f4784a090e348082683c604d2852be7e3c3ce8c0a8dfe95094f1397bbd39e397",
+    "data.R": "b6e084231c6f2462d2c3751235c6ee92581e53d245d89f5e076101bd2071dcc7"
+  },
+  "artifact_sha256": {
+    "summary.csv": "00b3b2c90c355e3a7b158f8536c5ca011bbfd4efb5a807c4aaf2624f5670e20a",
+    "init3.R": "92ac04cc645abeb4964aa1fba982157e699a317e8362714346c82b2b0e9af5c9",
+    "summary_inputs.csv": "ac2a16007a49f405fb3d2c3a7098b026be2003a082ecb09781f417b22e5b9c9e",
+    "trace.png": "54e0e3fe334ba488406140db2c40159f27b7ab8b2eea05bff53297f5f6ea13ff",
+    "runtime_manifest.json": "ff766901b450556db54d29f38cac942cefe705f1c1e87487a83bd2b6ec961e23",
+    "init1.R": "91372d57cae8ca6122f9c68b3666fb4d7a0de93bbeaa43b32a9252d795011157",
+    "init2.R": "56b8ccd43784ff7c6934c4a71afc60f6b85ef6e4c8ffcd12300341dbf6943f5c",
+    "health.csv": "90b620ab3a6ac98fca7c081725a6bc1b211f9518080d034bfb6fb4d4f2e3aeb1",
+    "run.cmd": "448073bfcc24d750eeecb83a1de4bb7927e72c917ca13509a1beb043419aae3c",
+    "settings.csv": "ed85bec43d3c6ba63fd166c5b37e10f6143237b79a280e4f37596c72e0b5e9df",
+    "attempts/jags_pilot/summary.csv": "1fdf8f2fdd74b00c782ab733ee3a5836249ab66fedab03e75fc92c7fe1cc584b",
+    "attempts/jags_pilot/health.csv": "6be6c9ef6e86b2047cb128eaf79410eec5efe5f3a8dfa0279a4fe7081127b9a3",
+    "attempts/jags_pilot/run.cmd": "b26d02054b2101e80e3a94242a80945342d0c210ee07102a102dc11145090889",
+    "attempts/jags_pilot/settings.csv": "0afb08e676cf52316143b8aeeadb84d90fc177cca0c1978a9476c0629fd6a1d0",
+    "attempts/jags_original_schedule/summary.csv": "43a396c6ca6ee8a71c42d23fb012a9904c187c0212f7710dfe95c2c6624f4f01",
+    "attempts/jags_original_schedule/health.csv": "6eac8d6ba84e9334abdf3a3631778fbb6de079baf80693e313f9b60183350e49",
+    "attempts/jags_original_schedule/run.cmd": "06c8f6601d02c74ec4f4971ad119c801e8a5fa7d7db2f5186a2b8710c3b5c100",
+    "attempts/jags_original_schedule/settings.csv": "3261ccec76bb574ad8310ec68bfa6069bf6944c2116ad10fe36c2ff560ba7773"
+  }
+}

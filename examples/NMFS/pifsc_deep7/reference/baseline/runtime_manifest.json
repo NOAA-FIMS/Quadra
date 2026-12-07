@@ -1,0 +1,22 @@
+{
+  "version": "4.3.2",
+  "source_url": "https://downloads.sourceforge.net/project/mcmc-jags/JAGS/4.x/Source/JAGS-4.3.2.tar.gz",
+  "source_sha256": "871f556af403a7c2ce6a0f02f15cf85a572763e093d26658ebac55c4ab472fc8",
+  "configure": "--prefix=<example>/build/tools-src/JAGS-4.3.2/../../tools CC=/usr/bin/clang CXX=/usr/bin/clang++ '--with-blas=-framework Accelerate' '--with-lapack=-framework Accelerate' --enable-ltdl-convenience",
+  "runtime_probe": "Welcome to JAGS 4.3.2 on Sun Dec  6 02:23:24 2026\nJAGS is free software and comes with ABSOLUTELY NO WARRANTY\nLoading module: basemod: ok\nLoading module: bugs: ok\n. ",
+  "fortran_symbol_convention": "lower case, underscore, no extra underscore",
+  "excluded_optional_module": "glm",
+  "default_loaded_modules": [
+    "basemod",
+    "bugs"
+  ],
+  "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+  "runtime_sha256": {
+    "bin/jags": "8038a8e3236de4b17ee74fdc820010a163f508b252784376bcf3f80ed28c7064",
+    "libexec/jags-terminal": "cfeb717974d675cc433e1cb9597a734f1072bfa7b11e15280258f22b9bec21c6",
+    "lib/libjags.4.dylib": "5a4acee5b348c22115862d6de02398873b92402fc9b64a64bb0b547739e8bb01",
+    "lib/JAGS/modules-4/basemod.so": "342590c93d79da57b1f47e44547bb38c83cbbee489cf83bcd99831bf58280306",
+    "lib/JAGS/modules-4/bugs.so": "c4a8870d186e115a04a53180a635012cc2a267b24ea48d880b211d021edb7284"
+  },
+  "path_note": "Project-root paths normalized to <example> for portability."
+}

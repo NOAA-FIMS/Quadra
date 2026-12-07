@@ -160,3 +160,9 @@ implementation. Source-convention reference quantities and assessment-vintage
 projections are independently checked against the upstream postprocessor.
 Nested forward simulations quantify probability precision and separate posterior,
 terminal-catch and future-process uncertainty.
+
+The [2024 Hawaii Deep 7](pifsc_deep7/README.md) example establishes public input
+preparation, a converged original JABBA/JAGS reference, and native Quadra likelihood
+and five-start mode fitting checks. Five-chain native NUTS sampling passes
+convergence checks and comparison of 313 posterior quantities against the
+accepted JAGS reference.

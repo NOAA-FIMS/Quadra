@@ -1,0 +1,15 @@
+{
+  "stage": "Original public base-case input reproduction; native implementation validated separately.",
+  "source_sha256": {
+    "reference/source_manifest.json": "ee27c27110c59a39e69e7411b187f2d35962feebfbe68a29db337c8d2d4d4678",
+    "scripts/intake.py": "762e885bbba874296a03f592c6232bfbb9c532d0ee9d275372b724ff3d7ccbe2",
+    "scripts/prepare.R": "acc6829009d141af188efa500c7889803b1b6c0f62cee8133d9dd87c5f5c4fb1"
+  },
+  "generated_model_sha256": "cb06372f0c92cd9eee55debb36c76ef51c8fd8d2e363586a69dec2689cb2d178",
+  "jbinput_sha256": "d3b8796779c447359abb4dcc9d16ba0e8c68dc48387fb46bf65232210eed5de0",
+  "artifact_sha256": {
+    "priors.csv": "5f8e8ad0ed22302536574c1b94e22edf807da7995c1e8fd8e256b2ee5475b1a2",
+    "intake_summary.csv": "a194baa4fbd1d9afa5cc754e0594d27a454ab290491e8f81fd4e3dd1f0cb7d8a",
+    "processed_inputs.csv": "9df30248541fbf18c3110bd787ab28e9574d8bf95294755418f1b24b06a79605"
+  }
+}

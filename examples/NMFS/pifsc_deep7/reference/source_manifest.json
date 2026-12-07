@@ -1,0 +1,74 @@
+{
+  "sources": [
+    {
+      "namespace": "assessment",
+      "repository": "https://github.com/noaa-pifsc/Deep7-2024-WPSAR",
+      "commit": "83a22491ee89c069cebbdc8adec76a1ba068b17f",
+      "files": [
+        {
+          "path": "Data/CPUE.csv",
+          "sha256": "de4b6bac7347e48e56ae6f9bc78ecbf5a93bf938e8110e413283f4811e3c2f25"
+        },
+        {
+          "path": "Data/SE.csv",
+          "sha256": "c0a074721ffa6113d2bb46cd607115ae7d46f862d6833113fa3d262b8d6b8fd4"
+        },
+        {
+          "path": "Data/Total_catch.csv",
+          "sha256": "25b8b60067214b757b116a4871fe8e3b29e2fa4e98322c0a0b142b639e10f9cc"
+        },
+        {
+          "path": "Data/JABBA_inputs.csv",
+          "sha256": "507d249da970e47f224fc661c86f4024256d76b90eec69b2f87fedf84f474326"
+        },
+        {
+          "path": "Scripts/run_jabba_general.R",
+          "sha256": "6df5185083bfc1498a62432a07b3e1473291b6d5559939d29eff2b33843cf108"
+        },
+        {
+          "path": "README.md",
+          "sha256": "6ab6148752ae8bda7659dce02d1ec5650a46552229a448b6e9b1df3fe5947634"
+        },
+        {
+          "path": "LICENSE.md",
+          "sha256": "102e7e5550ca1419bc544c472c1738d29acc0be67710ad81ef50bf469b965acd"
+        },
+        {
+          "path": ".devcontainer/devcontainer.json",
+          "sha256": "e2dfcba9630d0d6deceb66677a31b1f35ff4bf4ce3145c14f889f65535bd387d"
+        }
+      ]
+    },
+    {
+      "namespace": "jabba",
+      "repository": "https://github.com/PIFSCstockassessments/JABBA",
+      "commit": "750760eb2dc425db219e8479d900cfbb3b2f4a39",
+      "files": [
+        {
+          "path": "R/build_jabba.R",
+          "sha256": "fb92012992544d586466c6728773f33cdf3cf60f60dd212c40f2bd1acda7427a"
+        },
+        {
+          "path": "R/jabba2jags.R",
+          "sha256": "1de0965bddbe2e404410bc2c4cbcd925b508ec3af923abe9898db6d0c3bdf313"
+        },
+        {
+          "path": "R/jabba_utils.R",
+          "sha256": "edebb7a36d3cdeb2bec090b4d1285545232920c9a15ba537a39c31e683ffa5c3"
+        },
+        {
+          "path": "DESCRIPTION",
+          "sha256": "590afcab7f6450b21ffa3277407c63be53a03828628fbb24b1cb282d019f1ce4"
+        },
+        {
+          "path": "README.md",
+          "sha256": "7f060df66665b428e5f9ed346494780244ff5602fa79873c868eb0dc6db29c66"
+        },
+        {
+          "path": "R/fit_jabba.R",
+          "sha256": "c6de43722c83fd7e4e9cf9ad29242408bcd61e48a7705fc20a5fccc328223127"
+        }
+      ]
+    }
+  ]
+}

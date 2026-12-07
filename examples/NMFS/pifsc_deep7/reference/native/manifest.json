@@ -1,0 +1,40 @@
+{
+  "scope": "Native 159-coordinate unconstrained density and five-start joint mode fitting. Missing observations and posterior-predictive nodes are marginalized. No native posterior-sampling validation yet.",
+  "gates": {
+    "max_JAGS_density_residual": 1e-07,
+    "gradient_FD_tolerance": "3e-4*(1+abs(numerical))",
+    "max_fit_gradient_norm": 1e-05,
+    "max_fit_objective_spread": 1e-07
+  },
+  "gradient_checks": 1431,
+  "source_sha256": {
+    "include/model.hpp": "1769328bfdb513effa9c8fe4b438265f1036f9d92d39496ea191132ee1e0b9d4",
+    "src/deep7.cpp": "605315bdba8bcf5637be25e7b3aaf78f7b9a3bd0455534a56f400e52b855c8f6",
+    "src/fit.cpp": "d1b882f21ee79c23496a8c7f3844c87fdbb67068c4d52aba267841207e741431",
+    "scripts/prepare.R": "acc6829009d141af188efa500c7889803b1b6c0f62cee8133d9dd87c5f5c4fb1",
+    "scripts/prepare_reference.R": "f5e80b4e8bcaf5236f05cf097a63262d0de5ffad7771d0a9809a23796e2d0bca",
+    "scripts/check_native.R": "0191d7f11c22eda338b1395adfbb8687f140ab2e3304d567b416e3bbd5a84967",
+    "scripts/record_native.py": "7e97118e5aa08031377335b3929355f8d51d5969579800d8e776a08142f2e2e4",
+    "reference/source_manifest.json": "ee27c27110c59a39e69e7411b187f2d35962feebfbe68a29db337c8d2d4d4678",
+    "reference/baseline/manifest.json": "d345b600fd0652b8d1222f4cab43f3cd92239ab4313361629f59d356a68dd19e"
+  },
+  "generated_JAGS_model_sha256": "cb06372f0c92cd9eee55debb36c76ef51c8fd8d2e363586a69dec2689cb2d178",
+  "diagnostic_JAGS_model_sha256": "cc6ed1fdab3b62133dcc55f1ba1b2d908aa2e176434920150aac25fdc44d5f6a",
+  "artifact_sha256": {
+    "point_fit_4.csv": "26a7b0ca5eac29ec2ced8039a2b6fbf90dc9ae660e0614e9f57e695b3ab698af",
+    "point_fit_1.csv": "4ca50d985ee9e779d463af2fdcf6853e269041e3524ea9d5d4bbf4fd9e952717",
+    "point_fit_0.csv": "6c62462091f96ba6eabbb39c4a9ebe1d779dd29a9aec6356d59a7d755700730d",
+    "point_fit_2.csv": "d15555e45a8ae403e6424f7fdaaacda847c9527eb299904d4f8dc72449914829",
+    "point_fit_3.csv": "a49d5c8f2433cbb411f68f5917473279464a920c6f25e0d535953b7fd1a83a52",
+    "coordinate_map.csv": "4902ead34cc6f26a8af48d2ed71cd85d3c2936a4b1d47fb5127064e3584d6988",
+    "model_input.txt": "0b78b2a9d0941c7db15e888cc5846f5eb6b8b06574d1110b1a003c061ed670c0",
+    "point_0.csv": "f4938fb54976f9c5909c8c71f469e0b2b246144b5ba5d2a638a67f1bf4b40563",
+    "point_1.csv": "f11887a87e75a6de73ed4d8ee770cbe1b03e1f9427aca6bc7768a0f4f7643b16",
+    "point_3.csv": "f440112d5038ec6e3dc86e9347bdf6a4239267ff9c3347ac9a6a7b92886c0558",
+    "point_2.csv": "09413f41c32d3d842649783a4f6514a53b9b0245ea1bcb40ba713f928884c2f8",
+    "fit/starts.csv": "701b0110f1b7373287c0658d5a2d0677d4246ad7edf2bc80cf05c7bc30505717",
+    "fit_validation/comparison.csv": "1a614bbe429b5b13dc30ccbe50c4cfc7c1ae474eecab9cdea39305fcc881192b",
+    "native_validation/comparison.csv": "d7b4a7502a387afa17f07addb26511c15a5014af43a3e113707fcef1f96dc9d9",
+    "attempts/lbfgs_only.csv": "db6e54e4c89c932032b855c66c12de8ee09e8c03639befa32230317010d324ed"
+  }
+}

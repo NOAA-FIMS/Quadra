@@ -1,0 +1,27 @@
+{
+  "stage": "comparison",
+  "input_sha256": {
+    "build/posterior/draws.csv": "ed394626f2f49ac84dc7744ddf58f6f409dcea8e691b1321d8b2cbafc2a0143c",
+    "build/posterior/settings.csv": "3b891c9515dc7c20f1901392271ab03e2caaff883fb06125eacd21f62da5f3cb",
+    "reference/baseline/manifest.json": "d345b600fd0652b8d1222f4cab43f3cd92239ab4313361629f59d356a68dd19e",
+    "reference/native/manifest.json": "68f0b8e23b96d6bfed9382e71e647ab2ff11639a73750ee24259e1fa263bd4a6",
+    "scripts/posterior_snapshot.py": "fcbc77dcde4e8e2f9b48d62993a1a8d8275bf58ca86544ab7e093af882345459",
+    "src/sample.cpp": "277791a26e8d3a2420a7bd231e88870ba37755659bcec16a37ac0b37337e7839",
+    "include/model.hpp": "1769328bfdb513effa9c8fe4b438265f1036f9d92d39496ea191132ee1e0b9d4",
+    "build/posterior/chain_diagnostics.csv": "acce6911d511de8772064b2e0c8e7ca1a67dd3bfdc548876d4a6a984cdd26b45",
+    "build/posterior/parameter_diagnostics.csv": "407ad679a63e1f76d0bb88946376479c4cf432cd3880293a912db8adfe8ca2c6",
+    "build/posterior/nuts_summary.csv": "1b7a5b81ab2ce03c157443a374a505b83ddcb52a6655ee9093240bba0bc27577",
+    "build/posterior/initial_states.csv": "fa6b690a8dd2c1ab139a01ba0e0be1980e23c4fac98f504ea81a310111438379",
+    "reference/baseline/summary.csv": "00b3b2c90c355e3a7b158f8536c5ca011bbfd4efb5a807c4aaf2624f5670e20a",
+    "scripts/compare_posterior.R": "10678f53a6f9da334859ed113f9891b9ec0b3acba36060165cad2e8c16cf3b23"
+  },
+  "output_sha256": {
+    "build/posterior_comparison/validation.csv": "e9a27bfaf8a4d26ee6b372ae227ee8d0db4e20804111554d7a9024d3144b68b9",
+    "build/posterior_comparison/relative_trajectories.png": "ca4b8808a7140df56ab07f537a581eda7b28bfa40370635f867bf1ff3f9c619e",
+    "build/posterior_comparison/native_traces.png": "b4aedb966b496049dbc34fc0aae802169217ce9a3454e5b98ff0d6f2ac989123",
+    "build/posterior_comparison/comparison.csv": "a756afaae1f5c6eed0766f972d6d5352498500762c4738b9d5da18e399fbe08d",
+    "build/posterior_comparison/parameter_intervals.png": "e9e7818b78e093344588055166052b762effeb265396b05e208cccc6d1d2ec88",
+    "build/posterior_comparison/quadra_summary.csv": "05e3160ed769ccea8bed22e4335df9a5dcb11b3e03214e7a6f2194aee064c0d5",
+    "build/posterior_comparison/health.csv": "a3909e61aaf66089833f439f3d2445fbb8a5fd5cca1a218397a15e16d3308934"
+  }
+}

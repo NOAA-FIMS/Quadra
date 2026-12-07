@@ -1,0 +1,2 @@
+"chains","adaptation","burnin","sampling_iterations","thin","R_initialization_seed","JAGS_seeds"
+3,1000,100000,1000000,100,123,"1001/1002/1003"

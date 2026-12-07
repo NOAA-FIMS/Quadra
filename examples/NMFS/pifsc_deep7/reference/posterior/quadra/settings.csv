@@ -1,0 +1,2 @@
+chains,warmup,samples,seed,target_acceptance,max_tree_depth,reuse_ad_graph,dense_mass,initial_jitter
+5,4000,4000,99173,0.995,15,false,true,0.02
