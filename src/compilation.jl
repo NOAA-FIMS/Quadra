@@ -30,7 +30,7 @@ function build_library(source, cxx, flags, build, cache_dir)
                 joinpath(ROOT, "external", "had"),
                 joinpath(ROOT, "external", "LBFGSpp", "include"), build]
     shared = Sys.isapple() ? ["-dynamiclib", "-fPIC"] :
-             Sys.iswindows() ? ["-shared"] : ["-shared", "-fPIC"]
+             Sys.iswindows() ? ["-shared", "-static-libgcc", "-static-libstdc++"] : ["-shared", "-fPIC"]
     base = [compiler, "-std=c++17", "-O2", "-fvisibility=hidden",
             "-DEIGEN_MPL2_ONLY", shared...,
             ["-I" * p for p in includes]..., String.(flags)...]

@@ -15,7 +15,8 @@
 - Seven deterministic statistical examples with independent numerical checks,
   fitting demonstrations, and inverse-Hessian/delta-method uncertainty.
 - Compiler diagnostics, opt-in content-based native build caching, ABI checks,
-  isolated library loading, and temporary-directory cleanup on close.
+  isolated library loading, and temporary-directory cleanup on close. Windows
+  model DLLs statically link GCC/C++ runtimes to avoid Julia runtime conflicts.
 - Fresh-depot installation verification and Julia CI for Linux, macOS, and
   Windows on Julia 1.10 and current stable.
 - Registration and release instructions and a TagBot workflow.

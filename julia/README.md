@@ -38,7 +38,8 @@ post-registration instruction. There are no prebuilt native artifacts. A local
 C++17 compiler is required; the package ships its vendored native headers.
 On macOS, use the Xcode command-line tools. On Linux, use GCC or Clang. The
 Windows CI configuration uses MSYS2 UCRT64 GCC; put its `bin` directory on PATH
-so the compiler and runtime DLLs can be found. MSVC is not currently supported
+so the compiler and runtime DLLs can be found. The generated DLL statically links
+the GCC and C++ runtimes to avoid collisions with runtimes already loaded by Julia. MSVC is not currently supported
 by the compiler command builder. `CXX` must name one compiler executable;
 pass extra compiler arguments through `flags`.
 
