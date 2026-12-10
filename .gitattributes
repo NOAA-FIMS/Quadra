@@ -1,1 +1,4 @@
 core/had_quadra.hpp merge=ours
+
+# Preserve the FIMS license verbatim, including its Markdown hard line break.
+LICENSE whitespace=-blank-at-eol
