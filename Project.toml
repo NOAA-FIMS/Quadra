@@ -1,0 +1,19 @@
+name = "Quadra"
+uuid = "a6de9b82-84a7-49e5-99f8-e2df6a7c4f10"
+authors = ["Quadra contributors"]
+version = "0.1.0"
+
+[deps]
+Libdl = "8f399da3-3557-5675-b5ff-fb832c97cbdb"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+
+[compat]
+SHA = "0.7, 1"
+julia = "1.10"
+
+[extras]
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test", "LinearAlgebra"]

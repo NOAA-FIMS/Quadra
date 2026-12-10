@@ -1,0 +1,53 @@
+name: Julia package
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Julia ${{ matrix.julia }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        julia: ['1.10', '1']
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ matrix.julia }}
+      - name: Install Windows C++ compiler
+        id: msys2
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Add Windows compiler to PATH
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          MSYS2_ROOT: ${{ steps.msys2.outputs.msys2-location }}
+        run: |
+          $compilerBin = Join-Path $env:MSYS2_ROOT 'ucrt64\bin'
+          $compilerBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          ('CXX=' + (Join-Path $compilerBin 'g++.exe')) | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Check toolchain
+        run: |
+          julia --startup-file=no -e 'using InteractiveUtils; versioninfo()'
+          c++ --version
+      - name: Install from an isolated source copy and test
+        env:
+          JULIA_NUM_THREADS: '2'
+        run: julia --startup-file=no julia/check_install.jl

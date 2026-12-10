@@ -90,6 +90,24 @@ make
 
 ---
 
+# Julia package
+
+Quadra also provides an initial Julia package wrapping the C++ AD engine:
+
+```bash
+julia --project=. julia/examples/normal.jl
+julia --project=. julia/examples/run_all.jl
+```
+
+See [Quadra.jl usage and model interface](julia/README.md) for local installation,
+model compilation, data inputs, gradients, Hessians, and native Laplace evaluation.
+The [example suite](julia/examples/README.md) includes seven validated statistical
+models, fitting, uncertainty calculations, and state-space examples.
+See the [release preparation guide](julia/RELEASING.md) for installation checks,
+platform CI, and registration gates.
+
+---
+
 # Running Tests
 
 Run all tests:
@@ -298,3 +316,11 @@ Representative benchmark commands:
 Benchmark outputs are written under `benchmarks/`.
 
 <!-- QUADRA_BENCHMARKS_END -->
+
+## License and NOAA notice
+
+Quadra follows NOAA/FIMS licensing: GNU GPL version 3 or later for copyrightable
+first-party contributions. See [LICENSE](LICENSE), the
+[NOAA government-work and non-endorsement notice](NOAA_NOTICE.md), and
+[third-party notices](THIRD_PARTY_NOTICE.md). Existing dependency and reference
+material licenses remain in effect.

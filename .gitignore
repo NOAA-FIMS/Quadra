@@ -84,3 +84,7 @@ examples/NMFS/*/outputs/*.log
 tests/test_fixed_only_optimizer
 
 tests/test_third_order_comparisons
+
+# Julia package resolution and local preferences
+/Manifest.toml
+/LocalPreferences.toml
