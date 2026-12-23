@@ -9,6 +9,7 @@
 #include "../../../core/laplace/reusable_random_effect_tape.hpp"
 #include "../../../core/laplace/reusable_total_hdot_tape.hpp"
 #include "../../../core/laplace/sparse_huu_factorization.hpp"
+#include "../../../core/laplace/laplace_trace_adjoint.hpp"
 #include "../../../core/laplace/sparse_laplace_evaluation_result.hpp"
 #include "../../../core/laplace/third_order_dense_hdot.hpp"
 #include "../../../core/model/parameter_partition.hpp"
@@ -111,13 +112,17 @@ public:
                          partition_parameters(parameters), options) {}
 
   LaplaceObjectiveResult evaluate(const std::vector<double> &fixed) {
+    return evaluate(fixed, options_.compute_mixed_derivatives_m);
+  }
+
+  LaplaceObjectiveResult evaluate(const std::vector<double> &fixed,
+                                  bool compute_mixed) {
     using Clock = std::chrono::steady_clock;
     const auto total_start = Clock::now();
     const auto tape_start = total_start;
     if (!tape_) {
       tape_.reset(new laplace::ReusableRandomEffectTape<Model>(
-          *model_, fixed, random_, partition_,
-          options_.compute_mixed_derivatives_m));
+          *model_, fixed, random_, partition_, false));
     }
     const auto tape_end = Clock::now();
     const std::size_t rebuilds_before = tape_->rebuild_count();
@@ -128,8 +133,18 @@ public:
     const auto mode_start = Clock::now();
     RandomEffectNewtonResult newton =
         optimize_random_effects_newton_with_evaluator(
-            fixed, random_, partition_, options_.newton_m, evaluate_hessian);
+            fixed, random_, partition_, options_.newton_m, evaluate_hessian,
+            [&](const std::vector<double> &point) { return tape_->value(fixed, point); });
     const auto mode_end = Clock::now();
+    // Newton iterations need only random curvature. Compute the fixed/mixed
+    // block once at the final mode, rather than on every Hessian evaluation.
+    if (compute_mixed && newton.converged_m) {
+      auto mixed = tape_->evaluate_fixed_mixed(fixed, newton.u_hat_m);
+      ++mixed_evaluations_;
+      newton.gradient_fixed_m.assign(mixed.fixed_gradient_m.data(),
+                                     mixed.fixed_gradient_m.data()+mixed.fixed_gradient_m.size());
+      newton.mixed_hessian_m = std::move(mixed.mixed_hessian_m);
+    }
 
     LaplaceObjectiveResult result;
     result.fixed_m = fixed;
@@ -138,12 +153,15 @@ public:
     result.joint_objective_m = newton.objective_value_m;
     result.gradient_norm_random_m = newton.gradient_norm_m;
     result.newton_iterations_m = newton.iterations_m;
+    result.newton_hessian_evaluations_m = newton.hessian_evaluations_m;
+    result.newton_value_evaluations_m = newton.value_evaluations_m;
+    result.newton_rejected_value_trials_m = newton.rejected_value_trials_m;
     result.converged_m = newton.converged_m;
     result.message_m = newton.message_m;
-    result.hessian_random_m = newton.hessian_random_m;
+    result.hessian_random_m = std::move(newton.hessian_random_m);
     result.gradient_random_m = newton.gradient_random_m;
     result.gradient_fixed_joint_m = newton.gradient_fixed_m;
-    result.mixed_hessian_m = newton.mixed_hessian_m;
+    result.mixed_hessian_m = std::move(newton.mixed_hessian_m);
     result.reports_m = newton.reports_m;
     result.n_random_m = static_cast<int>(partition_.random_indices_m.size());
     result.tape_rebuilt_m = tape_->rebuild_count() != rebuilds_before;
@@ -192,8 +210,30 @@ public:
     result.total_ms_m =
         std::chrono::duration<double, std::milli>(Clock::now() - total_start)
             .count();
+    last_fixed_ = fixed;
+    last_mode_ = result.u_hat_m;
     return result;
   }
+
+  // Complete derivatives at an accepted mode without repeating Newton or
+  // logdet work. Revalidate the tape if another point has since been evaluated.
+  void complete_mixed(LaplaceObjectiveResult &result) {
+    if (!tape_ || result.fixed_m != last_fixed_ || result.u_hat_m != last_mode_) {
+      if (!tape_)
+        tape_.reset(new laplace::ReusableRandomEffectTape<Model>(
+            *model_, result.fixed_m, result.u_hat_m, partition_, false));
+      (void)tape_->evaluate(result.fixed_m, result.u_hat_m,
+                            options_.newton_m.hessian_drop_tol_m);
+    }
+    auto mixed = tape_->evaluate_fixed_mixed(result.fixed_m, result.u_hat_m);
+    ++mixed_evaluations_;
+    result.gradient_fixed_joint_m.assign(mixed.fixed_gradient_m.data(),
+        mixed.fixed_gradient_m.data() + mixed.fixed_gradient_m.size());
+    result.mixed_hessian_m = std::move(mixed.mixed_hessian_m);
+    last_fixed_ = result.fixed_m;
+    last_mode_ = result.u_hat_m;
+  }
+  std::size_t mixed_evaluation_count() const { return mixed_evaluations_; }
 
   void reset_random(std::vector<double> random) { random_ = std::move(random); }
   const std::vector<double> &random_mode() const { return random_; }
@@ -206,6 +246,8 @@ private:
   ParameterPartition partition_;
   LaplaceObjectiveOptions options_;
   std::vector<double> random_;
+  std::vector<double> last_fixed_, last_mode_;
+  std::size_t mixed_evaluations_ = 0;
   std::unique_ptr<laplace::ReusableRandomEffectTape<Model>> tape_;
   laplace::PersistentStructuredLaplaceRuntime structured_runtime_;
 };
@@ -239,7 +281,8 @@ public:
       : model_(&model), partition_(partition),
         objective_options_(objective_options), last_random_(discovery_random),
         stream_dense_hdot_trace_(engine_options.stream_dense_hdot_trace),
-        dense_hdot_bandwidth_(engine_options.dense_hdot_bandwidth) {
+        dense_hdot_bandwidth_(engine_options.dense_hdot_bandwidth),
+        sparse_trace_memory_cap_bytes_(engine_options.sparse_trace_memory_cap_bytes) {
     // Exact marginal gradients require the joint fixed gradient and H_u,theta
     // even when a caller disables them for ordinary value-only evaluations.
     objective_options_.compute_mixed_derivatives_m = true;
@@ -401,32 +444,86 @@ private:
       return result;
     }
 
+    if (result.objective.gradient_fixed_joint_m.size() != fixed.size() ||
+        result.objective.mixed_hessian_m.rows() != static_cast<int>(partition_.n_random()) ||
+        result.objective.mixed_hessian_m.cols() != static_cast<int>(fixed.size()))
+      objective_evaluator_->complete_mixed(result.objective);
+
     const std::vector<double> &joint_fixed =
         result.objective.gradient_fixed_joint_m;
     const Eigen::MatrixXd &mixed = result.objective.mixed_hessian_m;
-    auto cross_derivative = [&mixed](int fixed_index) {
-      return mixed.col(fixed_index).eval();
-    };
 
     const auto factorization_start = Clock::now();
-    laplace::SparseHuuFactorization factor(result.objective.hessian_random_m);
+    if (!gradient_factor_)
+      gradient_factor_.reset(new laplace::SparseHuuFactorization(
+          result.objective.hessian_random_m));
+    else
+      gradient_factor_->refactorize(result.objective.hessian_random_m);
+    auto &factor = *gradient_factor_;
     result.timings.factorization_ms = std::chrono::duration<double, std::milli>(
                                           Clock::now() - factorization_start)
                                           .count();
+    double sparse_trace_attempt_ms=0.;
+    // Reuse the sparse iteration workspace's existing reverse trace + adjoint
+    // implementation. Keep structured/dense paths and multiworker execution.
+    if(!dense_third_order_ && !factor.has_tridiagonal_selected_inverse() &&
+       hdot_tapes_.size()==1 && !active_directions_.empty() &&
+       sparse_trace_memory_cap_bytes_>0) {
+      const auto attempt_start=Clock::now();
+      try {
+        std::unique_ptr<laplace::TakahashiSelectedInverse> selected;
+        std::unique_ptr<laplace::SparseInverseColumnAccessor> streamed;
+        if(selected_trace_fits_budget(factor))
+          selected.reset(new laplace::TakahashiSelectedInverse(factor.selected_inverse()));
+        else
+          streamed.reset(new laplace::SparseInverseColumnAccessor(factor));
+        result.timings.trace_ms=std::chrono::duration<double,std::milli>(Clock::now()-attempt_start).count();
+        const auto hdot_start=Clock::now();
+        const auto &contraction=hdot_tapes_.front()->compute_trace_contraction_reused(
+            to_eigen(fixed),to_eigen(result.objective.u_hat_m),
+            [&selected,&streamed](int row,int col){
+              return selected ? selected->value(row,col) : streamed->value(row,col);
+            },
+            sparse_trace_memory_cap_bytes_);
+        result.timings.hdot_ms=std::chrono::duration<double,std::milli>(Clock::now()-hdot_start).count();
+        const auto sensitivity_start=Clock::now();
+        const Eigen::VectorXd logdet_gradient=laplace::logdet_gradient_from_trace_contraction(
+            contraction.input_gradient,static_cast<int>(fixed.size()),factor,
+            active_directions_,[&mixed](int j){return mixed.col(j);});
+        result.timings.mode_sensitivity_ms=std::chrono::duration<double,std::milli>(Clock::now()-sensitivity_start).count();
+        result.gradient=from_eigen(to_eigen(joint_fixed)+logdet_gradient);
+        const auto &timings=hdot_tapes_.front()->last_timings();
+        result.timings.hdot_validation_ms=timings.validation_ms;
+        result.timings.hdot_reverse_ms=timings.reverse_ms;
+        result.active_directions=active_directions_;
+        result.success=true;
+        last_random_=result.objective.u_hat_m;
+        result.timings.total_ms=std::chrono::duration<double,std::milli>(Clock::now()-total_start).count();
+        return result;
+      } catch(const std::length_error &) {
+        // Restricted reverse log cap: use exact directional Hdot below.
+      } catch(const std::out_of_range &) {
+        // Required trace entry outside selected fill: use exact fallback.
+      }
+      // Attribute an unsuccessful attempt to Hdot, including its selected setup.
+      sparse_trace_attempt_ms=std::chrono::duration<double,std::milli>(Clock::now()-attempt_start).count();
+      result.timings.trace_ms=0.;
+    }
     const auto sensitivity_start = Clock::now();
-    std::vector<Eigen::VectorXd> mode_directions(fixed.size());
+    mode_directions_.resize(fixed.size());
     for (int fixed_index : active_directions_) {
-      mode_directions[static_cast<std::size_t>(fixed_index)] =
-          (-factor.solve(Eigen::VectorXd(cross_derivative(fixed_index))))
-              .eval();
+      auto &direction = mode_directions_[static_cast<std::size_t>(fixed_index)];
+      direction.resize(mixed.rows());
+      factor.solve_into(mixed.col(fixed_index), direction, mode_solve_workspace_);
+      direction = -direction;
     }
     result.timings.mode_sensitivity_ms =
         std::chrono::duration<double, std::milli>(Clock::now() -
                                                   sensitivity_start)
             .count();
     auto u_direction =
-        [&mode_directions](int fixed_index) -> const Eigen::VectorXd & {
-      return mode_directions[static_cast<std::size_t>(fixed_index)];
+        [this](int fixed_index) -> const Eigen::VectorXd & {
+      return mode_directions_[static_cast<std::size_t>(fixed_index)];
     };
     const auto hdot_start = Clock::now();
     const Eigen::VectorXd fixed_eigen = to_eigen(fixed);
@@ -441,14 +538,14 @@ private:
       }
     }
     const bool dense_third_order = dense_third_order_;
-    std::vector<std::vector<double>> worker_trace_terms(hdot_tapes_.size());
+    std::vector<const std::vector<double> *> worker_trace_terms(hdot_tapes_.size(), nullptr);
     std::vector<std::vector<Eigen::SparseMatrix<double>>> worker_hdots(
         hdot_tapes_.size());
     std::vector<std::exception_ptr> worker_errors(hdot_tapes_.size());
     auto run_worker = [&](std::size_t worker) {
       try {
         if (direct_tridiagonal_trace) {
-          worker_trace_terms[worker] = hdot_tapes_[worker]->compute_trace_terms(
+          worker_trace_terms[worker] = &hdot_tapes_[worker]->compute_trace_terms_reused(
               fixed_eigen, random_eigen, u_direction,
               [&factor](int row, int col) {
                 return factor.tridiagonal_selected_inverse(row, col);
@@ -512,7 +609,7 @@ private:
         std::vector<double> total_direction(combined.size(), 0.0);
         total_direction[static_cast<std::size_t>(j)] = 1.0;
         const Eigen::VectorXd &direction =
-            mode_directions[static_cast<std::size_t>(j)];
+            mode_directions_[static_cast<std::size_t>(j)];
         for (int i = 0; i < direction.size(); ++i) {
           total_direction[fixed.size() + static_cast<std::size_t>(i)] =
               direction[i];
@@ -547,7 +644,7 @@ private:
     }
     result.timings.hdot_ms =
         std::chrono::duration<double, std::milli>(Clock::now() - hdot_start)
-            .count();
+            .count()+sparse_trace_attempt_ms;
     if (!dense_third_order) {
       for (const auto &tape : hdot_tapes_) {
         const auto &timings = tape->last_timings();
@@ -559,20 +656,45 @@ private:
     }
     Eigen::VectorXd exact_gradient = to_eigen(joint_fixed);
     const auto trace_start = Clock::now();
+    // Sparse traces need selected inverse entries, not an n-by-n matrix of
+    // inverse columns for every fixed direction. Build the fill-pattern inverse
+    // once; use exact column streaming for any Hdot entries outside that fill.
+    std::unique_ptr<laplace::TakahashiSelectedInverse> selected_trace_inverse;
+    std::vector<double> streamed_trace_terms;
+    bool zero_sparse_traces=false;
+    if (!active_directions_.empty() && !direct_tridiagonal_trace &&
+        !(dense_third_order && stream_dense_hdot_trace_)) {
+      zero_sparse_traces=std::all_of(active_directions_.begin(),active_directions_.end(),
+          [&](int j){return hdots[j].nonZeros()==0;});
+      if(!zero_sparse_traces) {
+        if(selected_trace_fits_budget(factor))
+          selected_trace_inverse.reset(new laplace::TakahashiSelectedInverse(factor.selected_inverse()));
+        bool covered=static_cast<bool>(selected_trace_inverse);
+        if(covered)
+          for(int j:active_directions_)
+            if(!selected_trace_inverse->supports(hdots[j])){covered=false;break;}
+        if(!covered) {
+          selected_trace_inverse.reset();
+          streamed_trace_terms=factor.traces_inverse_times_streaming(hdots,active_directions_);
+        }
+      }
+    }
     for (int j : active_directions_) {
       double trace_term = 0.0;
       if (direct_tridiagonal_trace) {
         for (std::size_t worker = 0; worker < hdot_tapes_.size(); ++worker) {
-          if (!worker_trace_terms[worker].empty()) {
+          if (worker_trace_terms[worker] != nullptr) {
             trace_term +=
-                worker_trace_terms[worker][static_cast<std::size_t>(j)];
+                (*worker_trace_terms[worker])[static_cast<std::size_t>(j)];
           }
         }
       } else if (dense_third_order && stream_dense_hdot_trace_) {
         trace_term = dense_trace_terms[static_cast<std::size_t>(j)];
       } else {
-        trace_term =
-            factor.trace_inverse_times(hdots[static_cast<std::size_t>(j)]);
+        const auto &hdot = hdots[static_cast<std::size_t>(j)];
+        trace_term = zero_sparse_traces ? 0.0 : streamed_trace_terms.empty()
+            ? selected_trace_inverse->trace_inverse_times(hdot)
+            : streamed_trace_terms[static_cast<std::size_t>(j)];
       }
       exact_gradient[j] += 0.5 * trace_term;
     }
@@ -613,9 +735,10 @@ public:
 
   LaplaceObjectiveResult
   evaluate_objective(const std::vector<double> &fixed,
-                     const std::vector<double> &random_initial) {
+                     const std::vector<double> &random_initial,
+                     bool compute_mixed = true) {
     objective_evaluator_->reset_random(random_initial);
-    LaplaceObjectiveResult result = objective_evaluator_->evaluate(fixed);
+    LaplaceObjectiveResult result = objective_evaluator_->evaluate(fixed, compute_mixed);
     if (result.converged_m) {
       last_random_ = result.u_hat_m;
     }
@@ -629,6 +752,20 @@ public:
       count += tape->rebuild_count();
     }
     return count;
+  }
+  std::size_t trace_workspace_bytes() const {
+    std::size_t bytes = 0;
+    for (const auto &tape : hdot_tapes_) bytes += tape->trace_workspace_bytes();
+    return bytes;
+  }
+  std::size_t mixed_evaluation_count() const {
+    return objective_evaluator_->mixed_evaluation_count();
+  }
+  std::size_t gradient_symbolic_analysis_count() const {
+    return gradient_factor_ ? gradient_factor_->symbolic_analysis_count() : 0;
+  }
+  std::size_t gradient_numeric_factorization_count() const {
+    return gradient_factor_ ? gradient_factor_->numeric_factorization_count() : 0;
   }
   std::size_t hdot_worker_count() const { return hdot_tapes_.size(); }
   bool uses_dense_third_order() const { return dense_third_order_; }
@@ -663,6 +800,9 @@ private:
   laplace::RandomHessianPattern pattern_;
   std::vector<int> active_directions_;
   std::unique_ptr<LaplaceEvaluator<Model>> objective_evaluator_;
+  std::unique_ptr<laplace::SparseHuuFactorization> gradient_factor_;
+  std::vector<Eigen::VectorXd> mode_directions_;
+  laplace::SparseHuuSolveWorkspace mode_solve_workspace_;
   std::vector<
       std::unique_ptr<laplace::ReusableTotalHdotTape<CombinedObjective>>>
       hdot_tapes_;
@@ -671,6 +811,15 @@ private:
   bool dense_third_order_ = false;
   bool stream_dense_hdot_trace_ = true;
   int dense_hdot_bandwidth_ = -1;
+  std::size_t sparse_trace_memory_cap_bytes_ = 64U*1024U*1024U;
+
+  static bool selected_trace_fits_budget(const laplace::SparseHuuFactorization &factor) {
+    const std::size_t n=static_cast<std::size_t>(factor.rows());
+    const std::size_t cap=64U*1024U*1024U;
+    // Preserve the existing conservative selected-fill strategy bound.
+    const std::size_t budget=n<=(cap/sizeof(double))/n ? n*n*sizeof(double) : cap;
+    return factor.selected_inverse_estimated_bytes()<=budget;
+  }
 
   static Eigen::VectorXd to_eigen(const std::vector<double> &values) {
     return Eigen::Map<const Eigen::VectorXd>(
@@ -855,11 +1004,13 @@ inline void print_gradient_table(const std::string &optimizer, int iteration,
 } // namespace detail
 
 // Optimize the exact Laplace marginal objective with a persistent evaluator.
-// Objective and gradient are always computed together, and every line-search
-// evaluation reuses the latent mode and both AD tapes owned by the evaluator.
-template <class Model>
+// Line searches compute marginal values; accepted points complete exact
+// gradients while retaining the mode, primal tape, and Hdot workspaces.
+// Evaluator may be the native exact evaluator or an adapter preserving its
+// evaluate/evaluate_objective/evaluate_from_objective contracts.
+template <class Evaluator>
 LaplaceOptimizerResult
-optimize_laplace(ExactLaplaceEvaluator<Model> &evaluator,
+optimize_laplace_runtime(Evaluator &evaluator,
                  const std::vector<double> &fixed_initial,
                  const LaplaceOptimizerOptions &options = {}) {
   if (fixed_initial.empty()) {
@@ -952,6 +1103,7 @@ optimize_laplace(ExactLaplaceEvaluator<Model> &evaluator,
     double line_search_ms = 0.0;
     std::vector<double> candidate_fixed;
     ExactLaplaceResult candidate;
+    bool candidate_has_gradient = false;
     LaplaceObjectiveResult candidate_objective;
     while (step_scale >= options.minimum_step_scale) {
       if (options.max_evaluations > 0 &&
@@ -962,7 +1114,7 @@ optimize_laplace(ExactLaplaceEvaluator<Model> &evaluator,
       }
       candidate_fixed = detail::add_scaled(fixed, direction, step_scale);
       candidate_objective = evaluator.evaluate_objective(
-          candidate_fixed, current.objective.u_hat_m);
+          candidate_fixed, current.objective.u_hat_m, false);
       ++result.objective_evaluations;
       ++line_search_evaluations;
       line_search_ms += candidate_objective.total_ms_m;
@@ -992,6 +1144,24 @@ optimize_laplace(ExactLaplaceEvaluator<Model> &evaluator,
         accepted = true;
         break;
       }
+      // Near the solution, objective rounding can hide a valid decrease.
+      // Require an independently evaluated gradient improvement in that case.
+      const double rounding = 32.0 * std::numeric_limits<double>::epsilon() *
+                              std::max(1.0, std::abs(current.objective.laplace_objective_m));
+      if (detail::finite(candidate_objective) &&
+          std::abs(candidate_objective.laplace_objective_m -
+                   current.objective.laplace_objective_m) <= rounding &&
+          (options.max_evaluations <= 0 ||
+           result.objective_evaluations + result.exact_evaluations < options.max_evaluations)) {
+        candidate = evaluator.evaluate_from_objective(candidate_objective);
+        ++result.exact_evaluations;
+        if (detail::finite(candidate) &&
+            detail::norm(candidate.gradient) < detail::norm(current.gradient)) {
+          candidate_has_gradient = true;
+          accepted = true;
+          break;
+        }
+      }
       step_scale *= 0.5;
     }
     if (!accepted) {
@@ -1008,8 +1178,10 @@ optimize_laplace(ExactLaplaceEvaluator<Model> &evaluator,
       break;
     }
 
-    candidate = evaluator.evaluate_from_objective(candidate_objective);
-    ++result.exact_evaluations;
+    if (!candidate_has_gradient) {
+      candidate = evaluator.evaluate_from_objective(candidate_objective);
+      ++result.exact_evaluations;
+    }
     if (!detail::finite(candidate)) {
       result.message =
           "Exact Laplace gradient failed at accepted line-search point.";
@@ -1070,6 +1242,16 @@ optimize_laplace(ExactLaplaceEvaluator<Model> &evaluator,
   }
   result.evaluation = std::move(current);
   return result;
+}
+
+// Preserve the established exact-evaluator overload while sharing its
+// optimizer loop with external runtime adapters.
+template <class Model>
+LaplaceOptimizerResult optimize_laplace(
+    ExactLaplaceEvaluator<Model> &evaluator,
+    const std::vector<double> &fixed_initial,
+    const LaplaceOptimizerOptions &options = {}) {
+  return optimize_laplace_runtime(evaluator, fixed_initial, options);
 }
 
 // Hybrid exact-objective optimizer. A single persistent evaluator uses a

@@ -681,6 +681,11 @@ inline bool PropagateMixedHessianFrozen(had::ADGraph &graph,
       }
     }
 
+    // Creating an edge can thaw shared storage. Restart through the general
+    // sweep before another shared slot is read from the now-cleared buffer.
+    if (graph.sharedSoTopology != topology)
+      return false;
+
     const had::Real adjoint = vertex.w;
     if (adjoint != had::Real(0.0)) {
       if (vertex.soW != had::Real(0.0)) {
@@ -695,6 +700,8 @@ inline bool PropagateMixedHessianFrozen(had::ADGraph &graph,
           AddOffDiagonalHessian(graph, e1.to, e2.to, create);
         }
       }
+      if (graph.sharedSoTopology != topology)
+        return false;
       vertex.w = had::Real(0.0);
       if (e1_active)
         graph.vertices[e1.to].w += adjoint * e1.w;

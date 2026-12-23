@@ -2,12 +2,15 @@ module QuadraExampleTools
 using Quadra
 using LinearAlgebra
 using Test
+include(joinpath(@__DIR__, "..", "cache.jl"))
+using .QuadraExampleCache
 
 export with_model, check_derivatives, fit_model, fit_objective, finite_gradient,
        finite_hessian, uncertainty, gaussian_nll, announce
 
 function with_model(f, name; nparameters, data)
-    model = compile_model(joinpath(@__DIR__, name * ".hpp"); nparameters, data)
+    model = compile_model(joinpath(@__DIR__, name * ".hpp"); nparameters, data,
+                          cache_dir=example_cache_dir())
     try
         return f(model)
     finally

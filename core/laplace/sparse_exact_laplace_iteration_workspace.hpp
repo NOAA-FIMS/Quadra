@@ -13,6 +13,7 @@
 
 #include "had_quadra_replay_reuse_lazy_implicit_hdot_provider.hpp"
 #include "sparse_huu_factorization.hpp"
+#include "laplace_trace_adjoint.hpp"
 
 namespace quadra {
 namespace laplace {
@@ -189,29 +190,9 @@ public:
             theta_, uhat_, [this](int row, int col) {
               return selected_inverse_->value(row, col);
             });
-        if (contraction.input_gradient.size() != theta_dim_ + random_dim_)
-          throw std::runtime_error(
-              "reverse Hessian trace contraction returned wrong length.");
-        const Eigen::VectorXd random_trace =
-            contraction.input_gradient.tail(random_dim_);
-        // For U = -H_uu^{-1} H_{u theta}, compute U' * random_trace
-        // without forming or storing every column of U. Since H_uu is
-        // symmetric, one solve gives
-        //
-        //   U' r = -H_{u theta}' H_uu^{-1} r.
-        //
-        // The dense direction matrix is still prepared below if the bounded
-        // direct contraction falls back to scalar directional Hdot.
-        const Eigen::VectorXd solved_random_trace = factor_.solve(random_trace);
-        for (int direction : active_directions_) {
-          const Eigen::VectorXd cross = cross_derivative_fn_(direction);
-          if (cross.size() != random_dim_)
-            throw std::runtime_error(
-                "cross derivative callback returned wrong length.");
-          cached_logdet_gradient_[direction] =
-              contraction.input_gradient[direction] -
-              cross.dot(solved_random_trace);
-        }
+        cached_logdet_gradient_ = logdet_gradient_from_trace_contraction(
+            contraction.input_gradient, theta_dim_, factor_, active_directions_,
+            cross_derivative_fn_);
         trace_terms_prepared_ = true;
         return;
       } catch (const std::length_error &) {

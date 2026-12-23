@@ -51,3 +51,15 @@ jobs:
         env:
           JULIA_NUM_THREADS: '2'
         run: julia --startup-file=no julia/check_install.jl
+      - name: Check native Laplace regressions
+        if: runner.os == 'Linux' && matrix.julia == '1.10'
+        run: |
+          make -B tests/test_sparse_trace_adjoint tests/test_trace_workspace_reuse tests/test_replayed_third_order tests/test_newton_primal_backtracking tests/test_sparse_factor_reuse tests/test_frozen_mixed_topology tests/test_stats_exact_laplace tests/test_stats_laplace_optimizer
+          ./tests/test_sparse_trace_adjoint
+          ./tests/test_trace_workspace_reuse
+          ./tests/test_replayed_third_order
+          ./tests/test_newton_primal_backtracking
+          ./tests/test_sparse_factor_reuse
+          ./tests/test_frozen_mixed_topology
+          ./tests/test_stats_exact_laplace
+          ./tests/test_stats_laplace_optimizer

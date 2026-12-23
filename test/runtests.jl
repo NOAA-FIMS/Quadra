@@ -31,6 +31,10 @@ using Test
         @test_throws ArgumentError evaluate(model, p; order=3)
         # Changing parameters must rebuild the native tape correctly.
         @test gradient(model, [1.1, 0.0]) ≈ [0.0, 5 - sum((1.1 .- y).^2)] atol=1e-12
+        fitted = fit(model, p; tolerance=1e-6)
+        @test fitted.converged
+        @test fitted.derivative_backend == :quadra_cpp
+        @test fitted.parameters ≈ [1.1, 0.5log(0.06)] atol=1e-6
         tasks = [Threads.@spawn gradient(model, p) for _ in 1:8]
         @test all(g -> g ≈ expected_g, fetch.(tasks))
     finally
@@ -138,6 +142,10 @@ end
         @test occursin("QUADRA_COMPILER_DIAGNOSTIC_FIXTURE", sprint(showerror, compilation_error))
     end
 end
+
+include("fit.jl")
+include("runtime.jl")
+include("nonlinear.jl")
 
 include(joinpath(@__DIR__, "..", "julia", "examples", "run_all.jl"))
 @testset "Example numerical helpers" begin

@@ -32,7 +32,7 @@ function build_library(source, cxx, flags, build, cache_dir)
     shared = Sys.isapple() ? ["-dynamiclib", "-fPIC"] :
              Sys.iswindows() ? ["-shared", "-static-libgcc", "-static-libstdc++"] : ["-shared", "-fPIC"]
     base = [compiler, "-std=c++17", "-O2", "-fvisibility=hidden",
-            "-DEIGEN_MPL2_ONLY", shared...,
+            "-DEIGEN_MPL2_ONLY", (Sys.iswindows() ? String[] : ["-pthread"])..., shared...,
             ["-I" * p for p in includes]..., String.(flags)...]
     bridge = joinpath(ROOT, "julia", "native", "bridge.cpp")
     log_path = joinpath(build, "compiler.log")

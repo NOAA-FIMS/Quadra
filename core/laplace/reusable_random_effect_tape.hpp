@@ -1,6 +1,7 @@
 #pragma once
 
 #include "random_effect_hessian.hpp"
+#include "topology_probe.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -35,6 +36,22 @@ public:
                                      const std::vector<double> &random,
                                      double drop_tol = 0.0) {
     return evaluate_impl(fixed, random, drop_tol, true);
+  }
+
+  // Scalar model evaluation is independent of the AD tape and its branch
+  // topology. Accepted candidates still pass through the guarded Hessian path.
+  double value(const std::vector<double> &fixed, const std::vector<double> &random) const {
+    if (fixed.size() != fixed_size_ || random.size() != random_size_)
+      throw std::invalid_argument("ReusableRandomEffectTape::value: dimensions changed");
+    return direct_value(fixed, random);
+  }
+
+  FixedGradientMixedHessianResult
+  evaluate_fixed_mixed(const std::vector<double> &fixed,
+                       const std::vector<double> &random) {
+    auto result = workspace_->EvaluateFixedGradientMixedHessian(fixed, random);
+    if (topology_probe_validated_) (void)workspace_->FreezeHessianTopology();
+    return result;
   }
 
   std::size_t rebuild_count() const { return rebuild_count_; }
@@ -82,25 +99,30 @@ private:
     const double direct = direct_value(fixed, random);
     const double scale =
         1.0 + std::max(std::abs(direct), std::abs(result.objective_value_m));
-    bool stale = std::abs(direct - result.objective_value_m) > 1e-11 * scale;
+    bool stale = (std::isfinite(direct) && !std::isfinite(result.objective_value_m)) ||
+                 std::abs(direct - result.objective_value_m) > 1e-11 * scale;
 
     if (allow_rebuild && !stale && !topology_probe_validated_) {
       std::vector<double> probe = random;
       for (std::size_t i = 0; i < probe.size(); ++i) {
-        probe[i] += 0.137 * static_cast<double>(i + 1) /
-                    static_cast<double>(probe.size() + 1);
+        probe[i] += topology_probe_offset(i);
       }
-      const auto replay_probe = workspace_->Evaluate(fixed, probe, drop_tol);
+      const double replay_probe = workspace_->EvaluateValue(fixed, probe);
       const double direct_probe = direct_value(fixed, probe);
       const double probe_scale =
           1.0 + std::max(std::abs(direct_probe),
-                         std::abs(replay_probe.objective_value_m));
-      stale = std::abs(direct_probe - replay_probe.objective_value_m) >
-              1e-11 * probe_scale;
+                         std::abs(replay_probe));
+      stale = (std::isfinite(direct_probe) && !std::isfinite(replay_probe)) ||
+              std::abs(direct_probe - replay_probe) > 1e-11 * probe_scale;
       topology_probe_validated_ = !stale;
-      result = workspace_->Evaluate(fixed, random, drop_tol);
-      if (topology_probe_validated_)
+      (void)workspace_->EvaluateValue(fixed, random);
+      if (topology_probe_validated_) {
+        // Freeze the union required by random and mixed sweeps. Freezing only
+        // random curvature can omit mixed creation edges and force a thaw.
+        if (compute_mixed_derivatives_)
+          (void)workspace_->EvaluateFixedGradientMixedHessian(fixed, random);
         (void)workspace_->FreezeHessianTopology();
+      }
     }
 
     if (allow_rebuild && stale) {

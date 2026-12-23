@@ -1,6 +1,7 @@
 #pragma once
 
 #include <Eigen/Dense>
+#include <cstddef>
 #include <utility>
 #include <vector>
 
@@ -33,6 +34,11 @@ struct ExactLaplaceGradientEngineOptions {
   // Negative retains the full dense Hdot. Nonnegative values keep only the
   // corresponding diagonal band and define an approximate gradient backend.
   int dense_hdot_bandwidth = -1;
+
+  // Restricted direct trace record-log cap for the public general-sparse path.
+  // Zero disables that route; exhaustion falls back to exact directional Hdot.
+  // This bounds current log use, not all retained workspace or factor memory.
+  std::size_t sparse_trace_memory_cap_bytes = 64U * 1024U * 1024U;
 };
 
 // Production-facing exact Laplace gradient engine.

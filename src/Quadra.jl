@@ -3,11 +3,10 @@ module Quadra
 using Libdl
 using SHA
 
-export CompiledModel, compile_model, value, gradient, hessian, evaluate, laplace
+export CompiledModel, compile_model, value, gradient, hessian, evaluate, laplace, fit, FitResult
+export LaplaceModel, value_gradient!, gradient!, random_mode, random_hessian, random_solve!, diagnostics, reset!, retape!
 
 const ROOT = normpath(joinpath(@__DIR__, ".."))
-# Serializes engine access and closing: Quadra's native tape uses global state.
-const ENGINE_LOCK = ReentrantLock()
 
 include("compilation.jl")
 
@@ -20,6 +19,8 @@ mutable struct CompiledModel
     evaluate_ptr::Ptr{Cvoid}
     error_ptr::Ptr{Cvoid}
     laplace_ptr::Ptr{Cvoid}
+    gate::ReentrantLock
+    dependents::Int
 end
 
 """
@@ -55,12 +56,13 @@ function compile_model(header::AbstractString; nparameters::Integer,
         library = build_library(source, cxx, flags, build, cache_dir)
         handle = Libdl.dlopen(library, Libdl.RTLD_NOW | Libdl.RTLD_LOCAL)
         abi_version = ccall(Libdl.dlsym(handle, :quadra_jl_abi_version), Cint, ())
-        abi_version == 1 || error("Unsupported Quadra native ABI version: $abi_version")
+        abi_version == 7 || error("Unsupported Quadra native ABI version: $abi_version")
         model = CompiledModel(library, Int(nparameters), model_data, handle,
                               Libdl.dlsym(handle, :quadra_jl_evaluate),
                               Libdl.dlsym(handle, :quadra_jl_error),
-                              Libdl.dlsym(handle, :quadra_jl_laplace))
-        finalizer(close, model)
+                              Libdl.dlsym(handle, :quadra_jl_laplace),
+                              ReentrantLock(), 0)
+        finalizer(finalize_compiled, model)
         return model
     catch
         handle == C_NULL || Libdl.dlclose(handle)
@@ -71,8 +73,9 @@ end
 
 Base.isopen(model::CompiledModel) = model.handle != C_NULL
 function Base.close(model::CompiledModel)
-    lock(ENGINE_LOCK) do
+    lock(model.gate) do
         if isopen(model)
+            model.dependents == 0 || throw(ArgumentError("close dependent LaplaceModel objects before closing this model"))
             Libdl.dlclose(model.handle)
             model.handle = C_NULL
             model.evaluate_ptr = C_NULL
@@ -84,12 +87,30 @@ function Base.close(model::CompiledModel)
     nothing
 end
 
+# Finalizers must not block on another task's model lock. Retry on a later GC.
+function finalize_compiled(model::CompiledModel)
+    if trylock(model.gate)
+        try
+            if model.dependents == 0
+                close(model)
+            else
+                finalizer(finalize_compiled, model)
+            end
+        finally
+            unlock(model.gate)
+        end
+    else
+        finalizer(finalize_compiled, model)
+    end
+    nothing
+end
+
 """
     evaluate(model, parameters; order=2)
 
 Return `(value, gradient, hessian)` using Quadra's native automatic differentiation.
 Unrequested derivatives are `nothing`. Parameters must be finite and match the
-model dimension. Native exceptions become Julia errors. Calls are serialized.
+model dimension. Native exceptions become Julia errors. Calls on one compiled model are serialized.
 """
 function evaluate(model::CompiledModel, parameters::AbstractVector{<:Real}; order::Integer=2)
     order in 0:2 || throw(ArgumentError("order must be 0, 1, or 2"))
@@ -100,7 +121,7 @@ function evaluate(model::CompiledModel, parameters::AbstractVector{<:Real}; orde
     v = Ref{Cdouble}(0)
     g = order >= 1 ? Vector{Float64}(undef, n) : Float64[]
     h = order == 2 ? Matrix{Float64}(undef, n, n) : Matrix{Float64}(undef, 0, 0)
-    lock(ENGINE_LOCK) do
+    lock(model.gate) do
         isopen(model) || throw(ArgumentError("model is closed"))
         GC.@preserve model begin
             status = ccall(model.evaluate_ptr, Cint,
@@ -150,11 +171,11 @@ function laplace(model::CompiledModel, parameters::AbstractVector{<:Real};
     0 < max_iterations <= typemax(Cint) || throw(ArgumentError("max_iterations must fit a positive Cint"))
     tol = Float64(tolerance)
     isfinite(tol) && tol > 0 || throw(ArgumentError("tolerance must be positive and finite"))
-    indices = Cint.(random .- 1)
+    indices = [Cint(i-1) for i in random]
     metrics = zeros(4)
     mode = zeros(length(random))
     iterations = Ref{Cint}(0)
-    lock(ENGINE_LOCK) do
+    lock(model.gate) do
         isopen(model) || throw(ArgumentError("model is closed"))
         GC.@preserve model begin
             status = ccall(model.laplace_ptr, Cint,
@@ -171,5 +192,8 @@ function laplace(model::CompiledModel, parameters::AbstractVector{<:Real};
     return (value=metrics[1], random_mode=mode, joint_value=metrics[2],
             logdet=metrics[3], gradient_norm=metrics[4], iterations=Int(iterations[]))
 end
+
+include("laplace_runtime.jl")
+include("fit.jl")
 
 end

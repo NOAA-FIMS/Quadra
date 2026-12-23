@@ -19,6 +19,11 @@ The Julia bridge defines `EIGEN_MPL2_ONLY` for native compilation, as described
 by Eigen's `COPYING.README`. The vendored Eigen source tree still contains
 separately licensed files; their notices must remain with redistributed source.
 Julia standard-library dependencies are distributed under Julia's own notices.
+Function-based fitting also uses the registered Julia packages ForwardDiff and
+Optim, resolved through Julia's package manager. Their licenses are distributed
+with those installed packages; they are not vendored or relicensed here. The
+optional plotting environment similarly uses Plots and its dependencies under
+their respective licenses.
 
 ## Other repository material
 
