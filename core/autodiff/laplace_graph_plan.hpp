@@ -278,42 +278,52 @@ inline bool PropagateRandomHessianFrozen(had::ADGraph &graph,
   auto topology = graph.sharedSoTopology;
   try {
     std::call_once(topology->random_destination_once, [&]() {
-      topology->random_destination_e1.assign(topology->nodes.size(),
-                                             no_destination);
-      topology->random_destination_e2.assign(topology->nodes.size(),
-                                             no_destination);
-      const auto set_destination = [&](std::vector<std::uint32_t> &destinations,
-                                       std::size_t source_slot,
-                                       had::VertexId target,
-                                       had::VertexId key) {
-        if (!plan.random_active(target) || !plan.random_active(key))
-          return;
-        if (target == key) {
-          destinations[source_slot] = diagonal_destination;
-          return;
-        }
-        const std::size_t destination = graph.FindSharedSoSlot(
-            std::max(target, key), std::min(target, key));
-        if (destination >= diagonal_destination)
-          throw std::out_of_range("frozen random-Hessian destination absent");
-        destinations[source_slot] = static_cast<std::uint32_t>(destination);
-      };
-      for (had::VertexId id : plan.random_reverse_order()) {
-        const had::ADVertex &vertex = graph.vertices[id];
-        if (vertex.e1.to == id)
-          continue;
-        const std::size_t begin = topology->offsets[id];
-        const std::size_t end = topology->offsets[id + 1];
-        for (std::size_t slot = begin; slot < end; ++slot) {
-          const had::VertexId key = topology->nodes[slot].key;
-          set_destination(topology->random_destination_e1, slot, vertex.e1.to,
-                          key);
-          if (vertex.e2.to != id)
-            set_destination(topology->random_destination_e2, slot, vertex.e2.to,
+      // MinGW pthread_once cannot reliably retry after an exception.
+      // Publish unsupported topology normally, then thaw outside call_once.
+      try {
+        topology->random_destination_e1.assign(topology->nodes.size(),
+                                               no_destination);
+        topology->random_destination_e2.assign(topology->nodes.size(),
+                                               no_destination);
+        const auto set_destination =
+            [&](std::vector<std::uint32_t> &destinations,
+                std::size_t source_slot, had::VertexId target,
+                had::VertexId key) {
+              if (!plan.random_active(target) || !plan.random_active(key))
+                return;
+              if (target == key) {
+                destinations[source_slot] = diagonal_destination;
+                return;
+              }
+              const std::size_t destination = graph.FindSharedSoSlot(
+                  std::max(target, key), std::min(target, key));
+              if (destination >= diagonal_destination)
+                throw std::out_of_range(
+                    "frozen random-Hessian destination absent");
+              destinations[source_slot] =
+                  static_cast<std::uint32_t>(destination);
+            };
+        for (had::VertexId id : plan.random_reverse_order()) {
+          const had::ADVertex &vertex = graph.vertices[id];
+          if (vertex.e1.to == id)
+            continue;
+          const std::size_t begin = topology->offsets[id];
+          const std::size_t end = topology->offsets[id + 1];
+          for (std::size_t slot = begin; slot < end; ++slot) {
+            const had::VertexId key = topology->nodes[slot].key;
+            set_destination(topology->random_destination_e1, slot, vertex.e1.to,
                             key);
+            if (vertex.e2.to != id)
+              set_destination(topology->random_destination_e2, slot,
+                              vertex.e2.to, key);
+          }
         }
+      } catch (const std::out_of_range &) {
+        topology->random_destination_unavailable = true;
       }
     });
+    if (topology->random_destination_unavailable)
+      throw std::out_of_range("frozen random-Hessian destination is absent");
   } catch (const std::out_of_range &) {
     graph.ThawSharedHessianTopology();
     return false;
@@ -567,47 +577,57 @@ inline bool PropagateMixedHessianFrozen(had::ADGraph &graph,
   auto topology = graph.sharedSoTopology;
   try {
     std::call_once(topology->mixed_destination_once, [&]() {
-      topology->mixed_destination_e1.assign(topology->nodes.size(),
-                                            no_destination);
-      topology->mixed_destination_e2.assign(topology->nodes.size(),
-                                            no_destination);
-      const auto keep_edge = [&plan](had::VertexId a, had::VertexId b) {
-        return plan.laplace_active(a) && plan.laplace_active(b) &&
-               (plan.random_active(a) || plan.random_active(b));
-      };
-      const auto set_destination = [&](std::vector<std::uint32_t> &destinations,
-                                       std::size_t source_slot,
-                                       had::VertexId target,
-                                       had::VertexId key) {
-        if (!plan.laplace_active(target) || !keep_edge(target, key))
-          return;
-        if (target == key) {
-          destinations[source_slot] = diagonal_destination;
-          return;
-        }
-        const std::size_t destination = graph.FindSharedSoSlot(
-            std::max(target, key), std::min(target, key));
-        if (destination >= diagonal_destination)
-          throw std::out_of_range("frozen mixed-Hessian destination is absent");
-        destinations[source_slot] = static_cast<std::uint32_t>(destination);
-      };
+      // MinGW pthread_once cannot reliably retry after an exception.
+      // Publish unsupported topology normally, then thaw outside call_once.
+      try {
+        topology->mixed_destination_e1.assign(topology->nodes.size(),
+                                              no_destination);
+        topology->mixed_destination_e2.assign(topology->nodes.size(),
+                                              no_destination);
+        const auto keep_edge = [&plan](had::VertexId a, had::VertexId b) {
+          return plan.laplace_active(a) && plan.laplace_active(b) &&
+                 (plan.random_active(a) || plan.random_active(b));
+        };
+        const auto set_destination =
+            [&](std::vector<std::uint32_t> &destinations,
+                std::size_t source_slot, had::VertexId target,
+                had::VertexId key) {
+              if (!plan.laplace_active(target) || !keep_edge(target, key))
+                return;
+              if (target == key) {
+                destinations[source_slot] = diagonal_destination;
+                return;
+              }
+              const std::size_t destination = graph.FindSharedSoSlot(
+                  std::max(target, key), std::min(target, key));
+              if (destination >= diagonal_destination)
+                throw std::out_of_range(
+                    "frozen mixed-Hessian destination is absent");
+              destinations[source_slot] =
+                  static_cast<std::uint32_t>(destination);
+            };
 
-      for (had::VertexId id : plan.laplace_reverse_order()) {
-        const had::ADVertex &vertex = graph.vertices[id];
-        if (vertex.e1.to == id)
-          continue;
-        const std::size_t begin = topology->offsets[id];
-        const std::size_t end = topology->offsets[id + 1];
-        for (std::size_t slot = begin; slot < end; ++slot) {
-          const had::VertexId key = topology->nodes[slot].key;
-          set_destination(topology->mixed_destination_e1, slot, vertex.e1.to,
-                          key);
-          if (vertex.e2.to != id)
-            set_destination(topology->mixed_destination_e2, slot, vertex.e2.to,
+        for (had::VertexId id : plan.laplace_reverse_order()) {
+          const had::ADVertex &vertex = graph.vertices[id];
+          if (vertex.e1.to == id)
+            continue;
+          const std::size_t begin = topology->offsets[id];
+          const std::size_t end = topology->offsets[id + 1];
+          for (std::size_t slot = begin; slot < end; ++slot) {
+            const had::VertexId key = topology->nodes[slot].key;
+            set_destination(topology->mixed_destination_e1, slot, vertex.e1.to,
                             key);
+            if (vertex.e2.to != id)
+              set_destination(topology->mixed_destination_e2, slot,
+                              vertex.e2.to, key);
+          }
         }
+      } catch (const std::out_of_range &) {
+        topology->mixed_destination_unavailable = true;
       }
     });
+    if (topology->mixed_destination_unavailable)
+      throw std::out_of_range("frozen mixed-Hessian destination is absent");
   } catch (const std::out_of_range &) {
     // Preserve the general copy-on-write behavior if an unforeseen
     // parameter-dependent edge was not present when topology was frozen.
@@ -681,6 +701,11 @@ inline bool PropagateMixedHessianFrozen(had::ADGraph &graph,
       }
     }
 
+    // Creating an edge can thaw shared storage. Restart through the general
+    // sweep before another shared slot is read from the now-cleared buffer.
+    if (graph.sharedSoTopology != topology)
+      return false;
+
     const had::Real adjoint = vertex.w;
     if (adjoint != had::Real(0.0)) {
       if (vertex.soW != had::Real(0.0)) {
@@ -695,6 +720,8 @@ inline bool PropagateMixedHessianFrozen(had::ADGraph &graph,
           AddOffDiagonalHessian(graph, e1.to, e2.to, create);
         }
       }
+      if (graph.sharedSoTopology != topology)
+        return false;
       vertex.w = had::Real(0.0);
       if (e1_active)
         graph.vertices[e1.to].w += adjoint * e1.w;

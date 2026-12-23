@@ -1,0 +1,11 @@
+[deps]
+Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
+Quadra = "a6de9b82-84a7-49e5-99f8-e2df6a7c4f10"
+
+[sources]
+Quadra = {path = "../../.."}
+
+[compat]
+Plots = "1"
+Quadra = "0.1"
+julia = "1.10"

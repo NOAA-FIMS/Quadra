@@ -1,4 +1,7 @@
 # Build outputs
+__pycache__/
+*.pyc
+*.pyo
 *.o
 *.so
 *.dylib
@@ -7,6 +10,7 @@
 *.a
 
 # Local binaries
+tests/test_sparse_trace_adjoint
 tests/test_curvature_depends_on_theta
 tests/test_ar1_random_walk
 tests/test_big_catch_at_age_derived
@@ -88,3 +92,22 @@ tests/test_third_order_comparisons
 # Julia package resolution and local preferences
 /Manifest.toml
 /LocalPreferences.toml
+
+# Optional Julia plotting environment
+/julia/examples/population/Manifest.toml
+
+# Frozen mixed-Hessian regression binary
+/tests/test_frozen_mixed_topology
+
+# Optional external benchmark environment
+/julia/benchmarks/mixedmodels/Manifest.toml
+
+/tests/test_sparse_factor_reuse
+
+/tests/test_newton_primal_backtracking
+
+/tests/test_replayed_third_order
+
+/tests/test_random_effect_newton_roundoff
+
+/tests/test_trace_workspace_reuse

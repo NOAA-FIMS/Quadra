@@ -92,7 +92,8 @@ make
 
 # Julia package
 
-Quadra also provides an initial Julia package wrapping the C++ AD engine:
+Quadra also provides an experimental Julia package wrapping the C++ AD engine
+and its persistent native mixed-effects machinery:
 
 ```bash
 julia --project=. julia/examples/normal.jl
@@ -100,9 +101,15 @@ julia --project=. julia/examples/run_all.jl
 ```
 
 See [Quadra.jl usage and model interface](julia/README.md) for local installation,
-model compilation, data inputs, gradients, Hessians, and native Laplace evaluation.
-The [example suite](julia/examples/README.md) includes seven validated statistical
-models, fitting, uncertainty calculations, and state-space examples.
+model compilation, data inputs, joint derivatives, exact native Laplace gradients,
+mixed-effects fitting, and sparse random precision/solves.
+The [example suite](julia/examples/README.md) includes validated statistical
+models, fitting, uncertainty calculations, and state-space examples. A
+[Julia population model](julia/examples/population/README.md) demonstrates
+`Quadra.fit` for Julia objectives, with ForwardDiff derivatives and an optional plot.
+The [recruitment-deviation example](julia/examples/population/RECRUITMENT.md)
+demonstrates compiled random-effects fitting. See [Julia performance evidence](julia/PERFORMANCE.md)
+for workload-specific measurements and limitations.
 See the [release preparation guide](julia/RELEASING.md) for installation checks,
 platform CI, and registration gates.
 

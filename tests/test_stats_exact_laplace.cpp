@@ -116,6 +116,37 @@ int main() {
 
   quadra::stats::ExactLaplaceEvaluator<ThetaDependentRandomModel> evaluator(
       model, {0.4}, {0.0}, model.parameters(), options);
+  const auto mixed_before = evaluator.mixed_evaluation_count();
+  const auto lean = evaluator.evaluate_objective({0.2}, {0.0}, false);
+  const auto other = evaluator.evaluate_objective({0.7}, {0.0}, false);
+  if (lean.mixed_hessian_m.size() != 0 ||
+      !lean.gradient_fixed_joint_m.empty() ||
+      evaluator.mixed_evaluation_count() != mixed_before) {
+    std::cerr << "value-only trials performed mixed derivative work\n";
+    return 1;
+  }
+  // Complete an older trial after evaluating another point: the tape must
+  // be restored and validated at the accepted point, without another mode
+  // solve.
+  const auto completed = evaluator.evaluate_from_objective(lean);
+  const double lean_expected =
+      0.2 + 0.5 * std::exp(0.2) / (1.0 + std::exp(0.2));
+  if (!completed.success ||
+      std::abs(completed.gradient[0] - lean_expected) > 1e-10 ||
+      evaluator.mixed_evaluation_count() != mixed_before + 1 ||
+      completed.objective.laplace_objective_m != lean.laplace_objective_m ||
+      completed.objective.u_hat_m != lean.u_hat_m) {
+    std::cerr << "deferred mixed derivative completion failed\n";
+    return 1;
+  }
+  const auto full_trial = evaluator.evaluate_objective({0.7}, {0.0});
+  if (full_trial.mixed_hessian_m.rows() != 1 ||
+      full_trial.gradient_fixed_joint_m.size() != 1 ||
+      std::abs(full_trial.laplace_objective_m - other.laplace_objective_m) >
+          1e-12) {
+    std::cerr << "public objective derivative default changed\n";
+    return 1;
+  }
   const auto result = evaluator.evaluate({0.4}, {0.0});
 
   const double expected = 0.4 + 0.5 * std::exp(0.4) / (1.0 + std::exp(0.4));

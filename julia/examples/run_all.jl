@@ -4,9 +4,10 @@ using Test
 
 const EXAMPLE_NAMES = ["normal_fit", "linear_regression", "poisson_regression",
                        "logistic_regression", "random_intercept", "local_level",
-                       "poisson_random_effect"]
+                       "poisson_random_effect", "population_fit", "recruitment_deviations"]
 for name in EXAMPLE_NAMES
-    include(joinpath(@__DIR__, "suite", name * ".jl"))
+    directory = name == "population_fit" ? (@__DIR__) : joinpath(@__DIR__, "suite")
+    include(joinpath(directory, name * ".jl"))
 end
 
 function run_examples(names=EXAMPLE_NAMES)

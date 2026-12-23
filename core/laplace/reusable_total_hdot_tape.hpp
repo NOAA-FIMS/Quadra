@@ -1,6 +1,7 @@
 #pragma once
 
 #include "had_quadra_replay_reuse_lazy_implicit_hdot_provider.hpp"
+#include "topology_probe.hpp"
 
 #include <Eigen/Dense>
 #include <Eigen/Sparse>
@@ -71,21 +72,24 @@ public:
   compute_trace_terms(const Eigen::VectorXd &theta, const Eigen::VectorXd &uhat,
                       UDirectionProvider &&u_direction_provider,
                       SelectedInverseAccessor &&selected_inverse) {
-    using Clock = std::chrono::steady_clock;
-    last_timings_ = {};
-    DirectionProvider directions(
-        std::forward<UDirectionProvider>(u_direction_provider));
-    ensure_topology_current(theta, uhat);
-    provider_->set_u_direction_provider(directions);
-    const auto start = Clock::now();
-    const auto contraction = provider_->compute_trace_contraction(
+    return compute_trace_terms_reused(
+        theta, uhat, std::forward<UDirectionProvider>(u_direction_provider),
+        std::forward<SelectedInverseAccessor>(selected_inverse));
+  }
+
+  template <class UDirectionProvider, class SelectedInverseAccessor>
+  const std::vector<double> &
+  compute_trace_terms_reused(const Eigen::VectorXd &theta,
+                             const Eigen::VectorXd &uhat,
+                             UDirectionProvider &&u_direction_provider,
+                             SelectedInverseAccessor &&selected_inverse) {
+    const auto &contraction = compute_trace_contraction_reused(
         theta, uhat, std::forward<SelectedInverseAccessor>(selected_inverse));
-    last_timings_.reverse_ms =
-        std::chrono::duration<double, std::milli>(Clock::now() - start).count();
-    std::vector<double> traces(static_cast<std::size_t>(theta_dim_), 0.0);
+    auto &traces = trace_terms_;
+    traces.assign(static_cast<std::size_t>(theta_dim_), 0.0);
     for (int j : active_directions_) {
       double value = contraction.input_gradient[j];
-      const Eigen::VectorXd u_direction = directions(j);
+      const auto &u_direction = u_direction_provider(j);
       value += contraction.input_gradient.tail(random_dim_).dot(u_direction);
       // The restricted reverse contraction is seeded with 0.5 * H^{-1}
       // because its native workspace returns the log-determinant gradient
@@ -94,6 +98,34 @@ public:
       traces[static_cast<std::size_t>(j)] = 2.0 * value;
     }
     return traces;
+  }
+
+  // Expose the existing partial reverse contraction through the same topology
+  // validation used by directional Hdot and structured trace calls.
+  template <class SelectedInverseAccessor>
+  const ReverseHessianTraceResult &compute_trace_contraction_reused(
+      const Eigen::VectorXd &theta, const Eigen::VectorXd &uhat,
+      SelectedInverseAccessor &&selected_inverse,
+      std::size_t memory_cap_bytes = 64U * 1024U * 1024U) {
+    using Clock = std::chrono::steady_clock;
+    last_timings_ = {};
+    const auto validation = Clock::now();
+    ensure_topology_current(theta, uhat);
+    last_timings_.validation_ms =
+        std::chrono::duration<double, std::milli>(Clock::now() - validation)
+            .count();
+    const auto start = Clock::now();
+    const auto &result = provider_->compute_trace_contraction_reused(
+        theta, uhat, std::forward<SelectedInverseAccessor>(selected_inverse),
+        memory_cap_bytes);
+    last_timings_.reverse_ms =
+        std::chrono::duration<double, std::milli>(Clock::now() - start).count();
+    return result;
+  }
+
+  std::size_t trace_workspace_bytes() const {
+    return provider_->trace_workspace_bytes() +
+           trace_terms_.capacity() * sizeof(double);
   }
 
   std::size_t rebuild_count() const { return rebuild_count_; }
@@ -119,6 +151,7 @@ public:
   }
 
 private:
+  std::vector<double> trace_terms_;
   CombinedObjectiveFn objective_fn_;
   int theta_dim_;
   int random_dim_;
@@ -170,8 +203,7 @@ private:
       return;
     Eigen::VectorXd probe = uhat;
     for (int i = 0; i < probe.size(); ++i)
-      probe[i] += 0.137 * static_cast<double>(i + 1) /
-                  static_cast<double>(probe.size() + 1);
+      probe[i] += topology_probe_offset(static_cast<std::size_t>(i));
     if (!provider_->replay_matches(theta, probe)) {
       build_provider(theta, uhat, nullptr);
       ++rebuild_count_;

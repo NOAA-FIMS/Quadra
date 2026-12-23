@@ -18,6 +18,17 @@ mktempdir(prefix="quadra-install-") do temporary
         source = joinpath(SOURCE_ROOT, entry)
         isfile(source) && cp(source, joinpath(package, entry))
     end
+    # Force-adding the fixture is needed for Eigen/Core on case-insensitive
+    # filesystems; exclude generated local caches from that disposable copy.
+    for (directory, subdirectories, files) in walkdir(package; topdown=false)
+        for file in files
+            (endswith(file, ".pyc") || endswith(file, ".pyo") || file == ".DS_Store") &&
+                rm(joinpath(directory,file))
+        end
+        for subdirectory in subdirectories
+            subdirectory == "__pycache__" && rm(joinpath(directory,subdirectory);recursive=true)
+        end
+    end
     metadata = TOML.parsefile(joinpath(package, "Project.toml"))
     @assert metadata["name"] == "Quadra"
     @assert metadata["uuid"] == "a6de9b82-84a7-49e5-99f8-e2df6a7c4f10"
@@ -55,6 +66,6 @@ mktempdir(prefix="quadra-install-") do temporary
     isolated_depot = depot * separator
     cmd = `$(Base.julia_cmd()) --startup-file=no $driver`
     child = run(ignorestatus(addenv(cmd, "JULIA_DEPOT_PATH" => isolated_depot,
-                                   "JULIA_PKG_OFFLINE" => "true")))
+                                   "JULIA_PKG_OFFLINE" => get(ENV, "JULIA_PKG_OFFLINE", "false"))))
     success(child) || error("Quadra clean installation failed; see subprocess output above")
 end

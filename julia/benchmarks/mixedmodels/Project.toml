@@ -1,0 +1,8 @@
+[deps]
+MixedModels = "ff71e718-51f3-5ec2-a782-8ffcbfa3c316"
+Quadra = "a6de9b82-84a7-49e5-99f8-e2df6a7c4f10"
+
+[compat]
+MixedModels = "5"
+Quadra = "0.1"
+julia = "1.10"

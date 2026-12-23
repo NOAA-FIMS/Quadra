@@ -143,21 +143,39 @@ public:
     had::g_ADGraph = nullptr;
   }
 
+  // Owning result retained for existing callers.
   template <class SelectedInverseAccessor>
   ReverseHessianTraceResult compute_trace_contraction(
       const Eigen::VectorXd &theta, const Eigen::VectorXd &uhat,
       SelectedInverseAccessor selected_inverse,
       std::size_t memory_cap_bytes = 64U * 1024U * 1024U) const {
+    return compute_trace_contraction_reused(
+        theta, uhat, std::move(selected_inverse), memory_cap_bytes);
+  }
+
+  // Borrowed result and scratch are private to this provider/worker.
+  template <class SelectedInverseAccessor>
+  const ReverseHessianTraceResult &compute_trace_contraction_reused(
+      const Eigen::VectorXd &theta, const Eigen::VectorXd &uhat,
+      SelectedInverseAccessor selected_inverse,
+      std::size_t memory_cap_bytes = 64U * 1024U * 1024U) const {
     ensure_replayed(theta, uhat);
-    std::vector<had::AReal> fixed(
-        x_.begin(), x_.begin() + static_cast<std::ptrdiff_t>(theta_dim_));
-    std::vector<had::AReal> random(
-        x_.begin() + static_cast<std::ptrdiff_t>(theta_dim_), x_.end());
-    ReverseHessianTraceResult result = reverse_hessian_trace_contraction(
-        *graph_, graph_plan_, fixed, random, pattern_,
-        std::move(selected_inverse), memory_cap_bytes);
+    if (fixed_inputs_.size() != static_cast<std::size_t>(theta_dim_) ||
+        random_inputs_.size() != static_cast<std::size_t>(random_dim_)) {
+      fixed_inputs_.assign(x_.begin(), x_.begin() + theta_dim_);
+      random_inputs_.assign(x_.begin() + theta_dim_, x_.end());
+    }
+    const auto &result = reverse_hessian_trace_contraction(
+        *graph_, graph_plan_, fixed_inputs_, random_inputs_, pattern_,
+        std::move(selected_inverse), trace_workspace_, memory_cap_bytes);
     had::g_ADGraph = nullptr;
     return result;
+  }
+
+  std::size_t trace_workspace_bytes() const {
+    return trace_workspace_.reserved_bytes() +
+           (fixed_inputs_.capacity() + random_inputs_.capacity()) *
+               sizeof(had::AReal);
   }
 
   const std::vector<int> &active_directions() const {
@@ -182,7 +200,8 @@ public:
     const double direct = combined_objective_(values);
     const double replayed = y_.val;
     const double scale = 1.0 + std::max(std::abs(direct), std::abs(replayed));
-    return std::abs(direct - replayed) <= relative_tolerance * scale;
+    return std::isfinite(direct) && std::isfinite(replayed) &&
+           std::abs(direct - replayed) <= relative_tolerance * scale;
   }
 
   had::ADGraphMemoryStatistics graph_memory_statistics() const {
@@ -208,6 +227,8 @@ private:
   mutable std::unique_ptr<had::ADGraph> graph_;
   mutable std::vector<had::AReal> x_;
   mutable had::AReal y_;
+  mutable std::vector<had::AReal> fixed_inputs_, random_inputs_;
+  mutable ReverseHessianTraceWorkspace trace_workspace_;
   mutable int tape_build_count_ = 0;
   mutable LaplaceGraphPlan graph_plan_;
 

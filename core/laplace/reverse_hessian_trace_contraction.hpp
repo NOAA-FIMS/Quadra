@@ -7,6 +7,7 @@
 #include <limits>
 #include <mutex>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 
 #include "../autodiff/laplace_graph_plan.hpp"
@@ -99,22 +100,43 @@ inline void log_trace_record(std::vector<TraceReverseRecord> &records,
 
 } // namespace detail
 
+// Mutable scratch belongs to one evaluator/worker. Borrowed results remain
+// valid until its next contraction. Topology and point-dependent values are
+// never cached here; all accumulators are reset on every call.
+struct ReverseHessianTraceWorkspace {
+  std::vector<detail::TraceReverseRecord> records;
+  std::vector<double> adjoint_bar, e1_bar, e2_bar, second_bar, primal_bar;
+  ReverseHessianTraceResult result;
+
+  std::size_t reserved_bytes() const {
+    return records.capacity() * sizeof(detail::TraceReverseRecord) +
+           (adjoint_bar.capacity() + e1_bar.capacity() + e2_bar.capacity() +
+            second_bar.capacity() + primal_bar.capacity()) *
+               sizeof(double) +
+           static_cast<std::size_t>(result.input_gradient.size()) *
+               sizeof(double);
+  }
+  void release() { *this = ReverseHessianTraceWorkspace{}; }
+};
+
 // Reverse differentiate the random-restricted edge-pushing Hessian sweep.
 //
 // selected_inverse(row, col) returns H_uu^{-1} in random-effect coordinates.
 // The returned input gradient is ordered [fixed, random].
 template <class SelectedInverseAccessor>
-ReverseHessianTraceResult reverse_hessian_trace_contraction(
+const ReverseHessianTraceResult &reverse_hessian_trace_contraction(
     had::ADGraph &graph, const LaplaceGraphPlan &plan,
     const std::vector<had::AReal> &fixed, const std::vector<had::AReal> &random,
     const RandomHessianPattern &pattern,
     SelectedInverseAccessor selected_inverse,
+    ReverseHessianTraceWorkspace &workspace,
     std::size_t memory_cap_bytes = 64U * 1024U * 1024U) {
   had::g_ADGraph = &graph;
   ResetHessianSweepPreserveStorage(graph, plan.random_reverse_order());
   graph.vertices[plan.objective()].w = had::Real(1.0);
 
-  std::vector<detail::TraceReverseRecord> records;
+  auto &records = workspace.records;
+  records.clear();
   std::size_t record_upper_bound = 0;
   for (had::VertexId id : plan.random_reverse_order()) {
     const had::ADVertex &vertex = graph.vertices[id];
@@ -141,44 +163,52 @@ ReverseHessianTraceResult reverse_hessian_trace_contraction(
   if (frozen_direct) {
     try {
       std::call_once(topology->trace_destination_once, [&]() {
-        topology->trace_destination_e1.assign(topology->nodes.size(),
-                                              no_destination);
-        topology->trace_destination_e2.assign(topology->nodes.size(),
-                                              no_destination);
-        const auto set_destination =
-            [&](std::vector<std::uint32_t> &destinations,
-                std::size_t source_slot, had::VertexId target,
-                had::VertexId key) {
-              if (!active(target) || !active(key))
-                return;
-              if (target == key) {
-                destinations[source_slot] = diagonal_destination;
-                return;
-              }
-              const std::size_t destination = graph.FindSharedSoSlot(
-                  std::max(target, key), std::min(target, key));
-              if (destination >= diagonal_destination)
-                throw std::out_of_range(
-                    "frozen trace-Hessian destination is absent");
-              destinations[source_slot] =
-                  static_cast<std::uint32_t>(destination);
-            };
-        for (had::VertexId id : plan.random_reverse_order()) {
-          const had::ADVertex &vertex = graph.vertices[id];
-          if (vertex.e1.to == id)
-            continue;
-          const std::size_t begin = topology->offsets[id];
-          const std::size_t end = topology->offsets[id + 1];
-          for (std::size_t slot = begin; slot < end; ++slot) {
-            const had::VertexId key = topology->nodes[slot].key;
-            set_destination(topology->trace_destination_e1, slot, vertex.e1.to,
-                            key);
-            if (vertex.e2.to != id)
-              set_destination(topology->trace_destination_e2, slot,
-                              vertex.e2.to, key);
+        // MinGW pthread_once cannot reliably retry after an exception.
+        // Publish unsupported topology normally, then thaw outside call_once.
+        try {
+          topology->trace_destination_e1.assign(topology->nodes.size(),
+                                                no_destination);
+          topology->trace_destination_e2.assign(topology->nodes.size(),
+                                                no_destination);
+          const auto set_destination =
+              [&](std::vector<std::uint32_t> &destinations,
+                  std::size_t source_slot, had::VertexId target,
+                  had::VertexId key) {
+                if (!active(target) || !active(key))
+                  return;
+                if (target == key) {
+                  destinations[source_slot] = diagonal_destination;
+                  return;
+                }
+                const std::size_t destination = graph.FindSharedSoSlot(
+                    std::max(target, key), std::min(target, key));
+                if (destination >= diagonal_destination)
+                  throw std::out_of_range(
+                      "frozen trace-Hessian destination is absent");
+                destinations[source_slot] =
+                    static_cast<std::uint32_t>(destination);
+              };
+          for (had::VertexId id : plan.random_reverse_order()) {
+            const had::ADVertex &vertex = graph.vertices[id];
+            if (vertex.e1.to == id)
+              continue;
+            const std::size_t begin = topology->offsets[id];
+            const std::size_t end = topology->offsets[id + 1];
+            for (std::size_t slot = begin; slot < end; ++slot) {
+              const had::VertexId key = topology->nodes[slot].key;
+              set_destination(topology->trace_destination_e1, slot,
+                              vertex.e1.to, key);
+              if (vertex.e2.to != id)
+                set_destination(topology->trace_destination_e2, slot,
+                                vertex.e2.to, key);
+            }
           }
+        } catch (const std::out_of_range &) {
+          topology->trace_destination_unavailable = true;
         }
       });
+      if (topology->trace_destination_unavailable)
+        throw std::out_of_range("frozen trace-Hessian destination is absent");
     } catch (const std::out_of_range &) {
       graph.ThawSharedHessianTopology();
       topology.reset();
@@ -326,10 +356,14 @@ ReverseHessianTraceResult reverse_hessian_trace_contraction(
                               random[static_cast<size_t>(b)].varId, seed);
   }
 
-  std::vector<double> adjoint_bar(graph.vertices.size(), 0.0);
-  std::vector<double> e1_bar(graph.vertices.size(), 0.0);
-  std::vector<double> e2_bar(graph.vertices.size(), 0.0);
-  std::vector<double> second_bar(graph.vertices.size(), 0.0);
+  auto &adjoint_bar = workspace.adjoint_bar;
+  adjoint_bar.assign(graph.vertices.size(), 0.0);
+  auto &e1_bar = workspace.e1_bar;
+  e1_bar.assign(graph.vertices.size(), 0.0);
+  auto &e2_bar = workspace.e2_bar;
+  e2_bar.assign(graph.vertices.size(), 0.0);
+  auto &second_bar = workspace.second_bar;
+  second_bar.assign(graph.vertices.size(), 0.0);
 
   for (auto it = records.rbegin(); it != records.rend(); ++it) {
     const auto &record = *it;
@@ -449,7 +483,8 @@ ReverseHessianTraceResult reverse_hessian_trace_contraction(
     }
   }
 
-  std::vector<double> primal_bar(graph.vertices.size(), 0.0);
+  auto &primal_bar = workspace.primal_bar;
+  primal_bar.assign(graph.vertices.size(), 0.0);
   for (had::VertexId id = 1;
        id < static_cast<had::VertexId>(graph.vertices.size()); ++id) {
     const auto &vertex = graph.vertices[id];
@@ -479,7 +514,7 @@ ReverseHessianTraceResult reverse_hessian_trace_contraction(
       primal_bar[static_cast<size_t>(vertex.e2.to)] += bar * vertex.e2.w;
   }
 
-  ReverseHessianTraceResult result;
+  auto &result = workspace.result;
   result.input_gradient.resize(
       static_cast<Eigen::Index>(fixed.size() + random.size()));
   for (size_t j = 0; j < fixed.size(); ++j)
@@ -491,6 +526,21 @@ ReverseHessianTraceResult reverse_hessian_trace_contraction(
   result.operation_count = records.size();
   result.operation_bytes = records.size() * sizeof(detail::TraceReverseRecord);
   return result;
+}
+
+// Preserve the original owning-result API for callers without a workspace.
+template <class SelectedInverseAccessor>
+ReverseHessianTraceResult reverse_hessian_trace_contraction(
+    had::ADGraph &graph, const LaplaceGraphPlan &plan,
+    const std::vector<had::AReal> &fixed, const std::vector<had::AReal> &random,
+    const RandomHessianPattern &pattern,
+    SelectedInverseAccessor selected_inverse,
+    std::size_t memory_cap_bytes = 64U * 1024U * 1024U) {
+  ReverseHessianTraceWorkspace workspace;
+  (void)reverse_hessian_trace_contraction(graph, plan, fixed, random, pattern,
+                                          std::move(selected_inverse),
+                                          workspace, memory_cap_bytes);
+  return std::move(workspace.result);
 }
 
 } // namespace laplace

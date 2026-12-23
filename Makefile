@@ -19,6 +19,12 @@ endif
 CXXFLAGS ?= $(QUADRA_CXXFLAGS) $(QUADRA_INCLUDE_FLAGS)
 
 TESTS = \
+	tests/test_sparse_trace_adjoint \
+	tests/test_trace_workspace_reuse \
+	tests/test_replayed_third_order \
+	tests/test_newton_primal_backtracking \
+	tests/test_sparse_factor_reuse \
+	tests/test_frozen_mixed_topology \
 	tests/test_curvature_depends_on_theta \
 	tests/test_poisson_random_effect \
 	tests/test_ar1_random_walk \

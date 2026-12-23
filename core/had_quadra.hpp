@@ -360,12 +360,15 @@ struct SharedHessianTopology {
   std::vector<BTNodeIndex> roots;
   std::vector<SharedHessianTopologyNode> nodes;
   mutable std::once_flag random_destination_once;
+  mutable bool random_destination_unavailable = false;
   mutable std::vector<std::uint32_t> random_destination_e1;
   mutable std::vector<std::uint32_t> random_destination_e2;
   mutable std::once_flag mixed_destination_once;
+  mutable bool mixed_destination_unavailable = false;
   mutable std::vector<std::uint32_t> mixed_destination_e1;
   mutable std::vector<std::uint32_t> mixed_destination_e2;
   mutable std::once_flag trace_destination_once;
+  mutable bool trace_destination_unavailable = false;
   mutable std::vector<std::uint32_t> trace_destination_e1;
   mutable std::vector<std::uint32_t> trace_destination_e2;
 
@@ -505,12 +508,16 @@ struct ADGraph {
         v.soW = Real(2.0) * v.constant /
                 (vertices[v.left].primal * vertices[v.left].primal *
                  vertices[v.left].primal);
+        v.toW = -Real(6.0) * v.constant /
+                (vertices[v.left].primal * vertices[v.left].primal *
+                 vertices[v.left].primal * vertices[v.left].primal);
         break;
 
       case OpCode::Exp:
         v.primal = std::exp(vertices[v.left].primal);
         v.e1.w = v.primal;
         v.soW = v.primal;
+        v.toW = v.primal;
         break;
 
       case OpCode::Log:
@@ -518,12 +525,16 @@ struct ADGraph {
         v.e1.w = Real(1.0) / vertices[v.left].primal;
         v.soW =
             -Real(1.0) / (vertices[v.left].primal * vertices[v.left].primal);
+        v.toW = Real(2.0) / (vertices[v.left].primal * vertices[v.left].primal *
+                             vertices[v.left].primal);
         break;
 
       case OpCode::Sqrt:
         v.primal = std::sqrt(vertices[v.left].primal);
         v.e1.w = Real(0.5) / v.primal;
         v.soW = -Real(0.25) / (vertices[v.left].primal * v.primal);
+        v.toW = Real(0.375) /
+                (vertices[v.left].primal * vertices[v.left].primal * v.primal);
         break;
 
       case OpCode::Negate:

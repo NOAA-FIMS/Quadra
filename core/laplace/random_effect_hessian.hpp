@@ -117,6 +117,22 @@ public:
 
   double construction_plan_ms() const { return construction_plan_ms_; }
 
+  // Primal-only replay for topology guards: never propagate a Hessian merely
+  // to compare the objective at a probe point.
+  double EvaluateValue(const std::vector<double> &fixed,
+                       const std::vector<double> &random) {
+    if (fixed.size() != fixed_ad_.size() || random.size() != random_ad_.size())
+      throw std::invalid_argument(
+          "RandomEffectHessianWorkspace parameter length mismatch");
+    had::g_ADGraph = &tape_.graph;
+    for (size_t i = 0; i < fixed.size(); ++i)
+      set_value(fixed_ad_[i], fixed[i]);
+    for (size_t i = 0; i < random.size(); ++i)
+      set_value(random_ad_[i], random[i]);
+    tape_.forward();
+    return value_of(objective_);
+  }
+
   RandomEffectHessianResult Evaluate(const std::vector<double> &fixed,
                                      const std::vector<double> &random,
                                      double drop_tol = 0.0) {

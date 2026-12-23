@@ -34,6 +34,9 @@ struct LaplaceObjectiveResult {
 
   int n_random_m = 0;
   int newton_iterations_m = 0;
+  int newton_hessian_evaluations_m = 0;
+  int newton_value_evaluations_m = 0;
+  int newton_rejected_value_trials_m = 0;
 
   bool converged_m = false;
   bool logdet_ok_m = false;

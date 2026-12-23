@@ -1,5 +1,6 @@
 #include "core/autodiff.hpp"
 #include "core/laplace/laplace_objective.hpp"
+#include "include/quadra/stats/laplace.hpp"
 #include "model.hpp"
 #include <exception>
 #include <string>
@@ -37,7 +38,7 @@ struct LaplaceModelAdapter {
 };
 } // namespace
 
-QUADRA_EXPORT int quadra_jl_abi_version() noexcept { return 1; }
+QUADRA_EXPORT int quadra_jl_abi_version() noexcept { return 7; }
 
 QUADRA_EXPORT const char *quadra_jl_error() { return last_error.c_str(); }
 
@@ -132,3 +133,5 @@ QUADRA_EXPORT int quadra_jl_laplace(const double *p, int n, const double *data,
   }
   return 1;
 }
+
+#include "runtime.hpp"

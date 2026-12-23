@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <numeric>
 #include <stdexcept>
 #include <unordered_map>
 #include <utility>
@@ -142,29 +143,82 @@ private:
 //   - selected inverse columns
 //   - sparse trace contraction trace(H^{-1} Hdot)
 //   - logdet from D
+// Caller-owned scratch keeps independent solves independent of each other's
+// storage. It may be reused across factor sizes and numeric refactorizations.
+class SparseHuuSolveWorkspace {
+public:
+  std::size_t reserved_bytes() const {
+    return static_cast<std::size_t>(factor_order_.size()) * sizeof(double);
+  }
+
+private:
+  Eigen::VectorXd factor_order_;
+  friend class SparseHuuFactorization;
+};
+
 class SparseHuuFactorization {
 public:
-  explicit SparseHuuFactorization(const Eigen::SparseMatrix<double> &Huu)
-      : Huu_(Huu), n_(static_cast<int>(Huu.rows())) {
-    if (Huu.rows() != Huu.cols()) {
-      throw std::invalid_argument(
-          "SparseHuuFactorization: Huu must be square.");
-    }
-    if (n_ <= 0) {
-      throw std::invalid_argument(
-          "SparseHuuFactorization: Huu must be nonempty.");
-    }
+  explicit SparseHuuFactorization(const Eigen::SparseMatrix<double> &Huu) {
+    refactorize(Huu);
+  }
 
-    factor_.compute(Huu_);
-    if (factor_.info() != Eigen::Success) {
+  // Reuse ordering and symbolic analysis only when the compressed pattern
+  // matches exactly. Numeric factors and selected inverses always refresh.
+  void refactorize(const Eigen::SparseMatrix<double> &Huu) {
+    if (Huu.rows() != Huu.cols() || Huu.rows() <= 0)
+      throw std::invalid_argument(
+          "SparseHuuFactorization: Huu must be nonempty and square.");
+    Eigen::SparseMatrix<double> compressed;
+    const Eigen::SparseMatrix<double> *input = &Huu;
+    if (!Huu.isCompressed()) {
+      compressed = Huu;
+      compressed.makeCompressed();
+      input = &compressed;
+    }
+    const auto &matrix = *input;
+    const bool same = symbolic_ready_ && Huu_.rows() == matrix.rows() &&
+                      Huu_.nonZeros() == matrix.nonZeros() &&
+                      std::equal(Huu_.outerIndexPtr(),
+                                 Huu_.outerIndexPtr() + Huu_.outerSize() + 1,
+                                 matrix.outerIndexPtr()) &&
+                      (Huu_.nonZeros() == 0 ||
+                       std::equal(Huu_.innerIndexPtr(),
+                                  Huu_.innerIndexPtr() + Huu_.nonZeros(),
+                                  matrix.innerIndexPtr()));
+    Huu_ = matrix;
+    n_ = static_cast<int>(matrix.rows());
+    ready_ = false;
+    has_tridiagonal_selected_inverse_ = false;
+    if (!same) {
+      symbolic_ready_ = false;
+      factor_.analyzePattern(Huu_);
+      ++symbolic_analyses_;
+      if (factor_.info() != Eigen::Success)
+        throw std::runtime_error(
+            "SparseHuuFactorization: symbolic analysis failed.");
+      symbolic_ready_ = true;
+    }
+    factor_.factorize(Huu_);
+    ++numeric_factorizations_;
+    if (factor_.info() != Eigen::Success)
       throw std::runtime_error(
           "SparseHuuFactorization: SimplicialLDLT factorization failed.");
-    }
-
+    // Eigen's vectorD() returns an owned copy in supported Eigen versions.
+    // Refresh once per numeric factorization, rather than once per solve.
+    factor_diagonal_ = factor_.vectorD();
+    ready_ = true;
     initialize_tridiagonal_selected_inverse();
   }
 
+  std::size_t symbolic_analysis_count() const { return symbolic_analyses_; }
+  std::size_t numeric_factorization_count() const {
+    return numeric_factorizations_;
+  }
+
   Eigen::VectorXd solve(const Eigen::VectorXd &rhs) const {
+    if (!ready_)
+      throw std::runtime_error(
+          "SparseHuuFactorization: no valid numeric factor.");
     if (rhs.size() != n_) {
       throw std::invalid_argument(
           "SparseHuuFactorization::solve: rhs has wrong length.");
@@ -178,6 +232,9 @@ public:
   }
 
   Eigen::MatrixXd solve(const Eigen::MatrixXd &rhs) const {
+    if (!ready_)
+      throw std::runtime_error(
+          "SparseHuuFactorization: no valid numeric factor.");
     if (rhs.rows() != n_) {
       throw std::invalid_argument(
           "SparseHuuFactorization::solve: rhs has wrong row count.");
@@ -187,6 +244,33 @@ public:
       throw std::runtime_error("SparseHuuFactorization::solve failed.");
     }
     return out;
+  }
+
+  // Output must already have n rows. RHS may alias output, including matrix
+  // columns. Keeping factor-order data separate also avoids Eigen's temporary
+  // visited-mask allocation for its final in-place permutation.
+  void solve_into(const Eigen::Ref<const Eigen::VectorXd> &rhs,
+                  Eigen::Ref<Eigen::VectorXd> out,
+                  SparseHuuSolveWorkspace &workspace) const {
+    if (!ready_)
+      throw std::runtime_error(
+          "SparseHuuFactorization: no valid numeric factor.");
+    if (rhs.size() != n_ || out.size() != n_)
+      throw std::invalid_argument(
+          "SparseHuuFactorization::solve_into: wrong dimensions.");
+    auto &work = workspace.factor_order_;
+    work.resize(n_);
+    if (factor_.permutationP().size() > 0)
+      work.noalias() = factor_.permutationP() * rhs;
+    else
+      work = rhs;
+    factor_.matrixL().solveInPlace(work);
+    work.array() /= factor_diagonal_.array();
+    factor_.matrixU().solveInPlace(work);
+    if (factor_.permutationPinv().size() > 0)
+      out.noalias() = factor_.permutationPinv() * work;
+    else
+      out = work;
   }
 
   Eigen::MatrixXd solve_columns(const std::vector<int> &columns) const {
@@ -307,6 +391,8 @@ public:
 
     double trace = 0.0;
     Eigen::VectorXd rhs = Eigen::VectorXd::Zero(n_);
+    Eigen::VectorXd inverse_column(n_);
+    SparseHuuSolveWorkspace workspace;
     for (int col = 0; col < Hdot.outerSize(); ++col) {
       bool has_nonzero = false;
       for (Eigen::SparseMatrix<double>::InnerIterator it(Hdot, col); it; ++it) {
@@ -317,7 +403,7 @@ public:
         continue;
 
       rhs[col] = 1.0;
-      const Eigen::VectorXd inverse_column = solve(rhs);
+      solve_into(rhs, inverse_column, workspace);
       rhs[col] = 0.0;
       for (Eigen::SparseMatrix<double>::InnerIterator it(Hdot, col); it; ++it)
         trace += it.value() * inverse_column[it.row()];
@@ -327,49 +413,78 @@ public:
 
   std::vector<double> traces_inverse_times_streaming(
       const std::vector<Eigen::SparseMatrix<double>> &derivatives) const {
-    for (const auto &derivative : derivatives) {
-      if (derivative.rows() != n_ || derivative.cols() != n_) {
+    std::vector<int> active(derivatives.size());
+    std::iota(active.begin(), active.end(), 0);
+    return traces_inverse_times_streaming(derivatives, active);
+  }
+
+  // Reuse each solved inverse column across all active directions, including
+  // when the selected-inverse fill is too large or misses a derivative entry.
+  std::vector<double> traces_inverse_times_streaming(
+      const std::vector<Eigen::SparseMatrix<double>> &derivatives,
+      const std::vector<int> &active) const {
+    for (int j : active) {
+      if (j < 0 || static_cast<std::size_t>(j) >= derivatives.size() ||
+          derivatives[j].rows() != n_ || derivatives[j].cols() != n_)
         throw std::invalid_argument(
-            "traces_inverse_times_streaming: derivative has wrong dimensions.");
-      }
+            "traces_inverse_times_streaming: invalid derivative/direction");
     }
     std::vector<double> traces(derivatives.size(), 0.0);
+    if (active.empty())
+      return traces;
     Eigen::VectorXd rhs = Eigen::VectorXd::Zero(n_);
+    Eigen::VectorXd inverse_column(n_);
+    SparseHuuSolveWorkspace workspace;
     for (int col = 0; col < n_; ++col) {
       bool needed = false;
-      for (const auto &derivative : derivatives) {
-        if (col < derivative.outerSize() &&
-            derivative.innerVector(col).nonZeros() > 0) {
+      for (int j : active)
+        if (derivatives[j].innerVector(col).nonZeros() > 0) {
           needed = true;
           break;
         }
-      }
       if (!needed)
         continue;
       rhs[col] = 1.0;
-      const Eigen::VectorXd inverse_column = solve(rhs);
+      solve_into(rhs, inverse_column, workspace);
       rhs[col] = 0.0;
-      for (size_t j = 0; j < derivatives.size(); ++j) {
-        if (col >= derivatives[j].outerSize())
-          continue;
-        for (Eigen::SparseMatrix<double>::InnerIterator it(derivatives[j], col);
-             it; ++it)
-          traces[j] += it.value() * inverse_column[it.row()];
-      }
+      for (int j : active)
+        for (Eigen::SparseMatrix<double>::InnerIterator entry(derivatives[j],
+                                                              col);
+             entry; ++entry)
+          traces[j] += entry.value() * inverse_column[entry.row()];
     }
     return traces;
   }
 
+  // Conservative strategy estimate, not an allocator-exact memory promise.
+  // Include selected hash entries/buckets, L copy, input permutation and
+  // scratch.
+  std::size_t selected_inverse_estimated_bytes() const {
+    if (!ready_)
+      throw std::runtime_error(
+          "SparseHuuFactorization: no valid numeric factor.");
+    const auto entries = static_cast<std::size_t>(
+                             factor_.matrixL().nestedExpression().nonZeros()) +
+                         static_cast<std::size_t>(n_);
+    return 96U * entries + 16U * static_cast<std::size_t>(n_);
+  }
+
   TakahashiSelectedInverse selected_inverse() const {
+    if (!ready_)
+      throw std::runtime_error(
+          "SparseHuuFactorization: no valid numeric factor.");
     Eigen::SparseMatrix<double> unit_lower = factor_.matrixL();
-    return TakahashiSelectedInverse(unit_lower, factor_.vectorD(),
+    return TakahashiSelectedInverse(unit_lower, factor_diagonal_,
                                     factor_.permutationP());
   }
 
   double logdet() const {
+    if (!ready_)
+      throw std::runtime_error(
+          "SparseHuuFactorization: no valid numeric factor.");
     // SimplicialLDLT has vectorD() in Eigen. The determinant of LDLT is
     // product(D), ignoring permutation sign for SPD matrices.
-    const auto D = factor_.vectorD();
+    const auto &D = factor_diagonal_;
 
     double out = 0.0;
     for (int i = 0; i < D.size(); ++i) {
@@ -411,6 +526,7 @@ public:
   const Eigen::SparseMatrix<double> &matrix() const { return Huu_; }
 
 private:
+  friend class SparseInverseColumnAccessor;
   void initialize_tridiagonal_selected_inverse() {
     for (int outer = 0; outer < Huu_.outerSize(); ++outer) {
       for (Eigen::SparseMatrix<double>::InnerIterator it(Huu_, outer); it;
@@ -457,11 +573,70 @@ private:
   }
 
   Eigen::SparseMatrix<double> Huu_;
-  int n_;
+  int n_ = 0;
+  bool symbolic_ready_ = false;
+  bool ready_ = false;
+  std::size_t symbolic_analyses_ = 0, numeric_factorizations_ = 0;
   Eigen::SimplicialLDLT<Eigen::SparseMatrix<double>> factor_;
+  Eigen::VectorXd factor_diagonal_;
   bool has_tridiagonal_selected_inverse_ = false;
   Eigen::VectorXd inverse_diagonal_;
   Eigen::VectorXd inverse_first_off_diagonal_;
+};
+
+// On-demand view of inverse entries using the same unit-column solves as the
+// streaming trace methods. Retain only one column, irrespective of factor fill.
+// A numerical refresh invalidates the cached column, including failed
+// refreshes.
+class SparseInverseColumnAccessor {
+public:
+  explicit SparseInverseColumnAccessor(const SparseHuuFactorization &factor)
+      : factor_(factor) {}
+  SparseInverseColumnAccessor(const SparseInverseColumnAccessor &) = delete;
+  SparseInverseColumnAccessor &
+  operator=(const SparseInverseColumnAccessor &) = delete;
+
+  double value(int row, int col) {
+    if (!factor_.ready_)
+      throw std::runtime_error(
+          "inverse column accessor: no valid numeric factor");
+    const int n = factor_.rows();
+    if (row < 0 || col < 0 || row >= n || col >= n)
+      throw std::out_of_range("inverse column accessor index out of range");
+    if (generation_ != factor_.numeric_factorization_count() ||
+        rhs_.size() != n) {
+      rhs_ = Eigen::VectorXd::Zero(n);
+      column_.resize(n);
+      cached_column_ = -1;
+      generation_ = factor_.numeric_factorization_count();
+    }
+    if (col != cached_column_) {
+      rhs_[col] = 1.;
+      try {
+        factor_.solve_into(rhs_, column_, workspace_);
+      } catch (...) {
+        rhs_[col] = 0.;
+        throw;
+      }
+      rhs_[col] = 0.;
+      cached_column_ = col;
+      ++column_solves_;
+    }
+    return column_[row];
+  }
+  std::size_t column_solve_count() const { return column_solves_; }
+  std::size_t reserved_bytes() const {
+    return static_cast<std::size_t>(rhs_.size() + column_.size()) *
+               sizeof(double) +
+           workspace_.reserved_bytes();
+  }
+
+private:
+  const SparseHuuFactorization &factor_;
+  Eigen::VectorXd rhs_, column_;
+  SparseHuuSolveWorkspace workspace_;
+  std::size_t generation_ = 0, column_solves_ = 0;
+  int cached_column_ = -1;
 };
 
 inline Eigen::SparseMatrix<double> dense_to_sparse(const Eigen::MatrixXd &H,
