@@ -47,6 +47,12 @@ jobs:
         run: |
           julia --startup-file=no -e 'using InteractiveUtils; versioninfo()'
           c++ --version
+      - name: Check Windows frozen-topology recovery
+        if: runner.os == 'Windows'
+        timeout-minutes: 2
+        run: |
+          g++ -std=c++17 -O2 -static -pthread -I. -Iexternal/eigen -Iexternal/had -Iexternal/LBFGSpp/include tests/test_frozen_mixed_topology.cpp -o "$RUNNER_TEMP/quadra-frozen-topology.exe"
+          "$RUNNER_TEMP/quadra-frozen-topology.exe"
       - name: Install from an isolated source copy and test
         env:
           JULIA_NUM_THREADS: '2'

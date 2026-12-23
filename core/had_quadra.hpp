@@ -360,12 +360,15 @@ struct SharedHessianTopology {
   std::vector<BTNodeIndex> roots;
   std::vector<SharedHessianTopologyNode> nodes;
   mutable std::once_flag random_destination_once;
+  mutable bool random_destination_unavailable = false;
   mutable std::vector<std::uint32_t> random_destination_e1;
   mutable std::vector<std::uint32_t> random_destination_e2;
   mutable std::once_flag mixed_destination_once;
+  mutable bool mixed_destination_unavailable = false;
   mutable std::vector<std::uint32_t> mixed_destination_e1;
   mutable std::vector<std::uint32_t> mixed_destination_e2;
   mutable std::once_flag trace_destination_once;
+  mutable bool trace_destination_unavailable = false;
   mutable std::vector<std::uint32_t> trace_destination_e1;
   mutable std::vector<std::uint32_t> trace_destination_e2;
 

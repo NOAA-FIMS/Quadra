@@ -163,44 +163,52 @@ const ReverseHessianTraceResult &reverse_hessian_trace_contraction(
   if (frozen_direct) {
     try {
       std::call_once(topology->trace_destination_once, [&]() {
-        topology->trace_destination_e1.assign(topology->nodes.size(),
-                                              no_destination);
-        topology->trace_destination_e2.assign(topology->nodes.size(),
-                                              no_destination);
-        const auto set_destination =
-            [&](std::vector<std::uint32_t> &destinations,
-                std::size_t source_slot, had::VertexId target,
-                had::VertexId key) {
-              if (!active(target) || !active(key))
-                return;
-              if (target == key) {
-                destinations[source_slot] = diagonal_destination;
-                return;
-              }
-              const std::size_t destination = graph.FindSharedSoSlot(
-                  std::max(target, key), std::min(target, key));
-              if (destination >= diagonal_destination)
-                throw std::out_of_range(
-                    "frozen trace-Hessian destination is absent");
-              destinations[source_slot] =
-                  static_cast<std::uint32_t>(destination);
-            };
-        for (had::VertexId id : plan.random_reverse_order()) {
-          const had::ADVertex &vertex = graph.vertices[id];
-          if (vertex.e1.to == id)
-            continue;
-          const std::size_t begin = topology->offsets[id];
-          const std::size_t end = topology->offsets[id + 1];
-          for (std::size_t slot = begin; slot < end; ++slot) {
-            const had::VertexId key = topology->nodes[slot].key;
-            set_destination(topology->trace_destination_e1, slot, vertex.e1.to,
-                            key);
-            if (vertex.e2.to != id)
-              set_destination(topology->trace_destination_e2, slot,
-                              vertex.e2.to, key);
+        // MinGW pthread_once cannot reliably retry after an exception.
+        // Publish unsupported topology normally, then thaw outside call_once.
+        try {
+          topology->trace_destination_e1.assign(topology->nodes.size(),
+                                                no_destination);
+          topology->trace_destination_e2.assign(topology->nodes.size(),
+                                                no_destination);
+          const auto set_destination =
+              [&](std::vector<std::uint32_t> &destinations,
+                  std::size_t source_slot, had::VertexId target,
+                  had::VertexId key) {
+                if (!active(target) || !active(key))
+                  return;
+                if (target == key) {
+                  destinations[source_slot] = diagonal_destination;
+                  return;
+                }
+                const std::size_t destination = graph.FindSharedSoSlot(
+                    std::max(target, key), std::min(target, key));
+                if (destination >= diagonal_destination)
+                  throw std::out_of_range(
+                      "frozen trace-Hessian destination is absent");
+                destinations[source_slot] =
+                    static_cast<std::uint32_t>(destination);
+              };
+          for (had::VertexId id : plan.random_reverse_order()) {
+            const had::ADVertex &vertex = graph.vertices[id];
+            if (vertex.e1.to == id)
+              continue;
+            const std::size_t begin = topology->offsets[id];
+            const std::size_t end = topology->offsets[id + 1];
+            for (std::size_t slot = begin; slot < end; ++slot) {
+              const had::VertexId key = topology->nodes[slot].key;
+              set_destination(topology->trace_destination_e1, slot,
+                              vertex.e1.to, key);
+              if (vertex.e2.to != id)
+                set_destination(topology->trace_destination_e2, slot,
+                                vertex.e2.to, key);
+            }
           }
+        } catch (const std::out_of_range &) {
+          topology->trace_destination_unavailable = true;
         }
       });
+      if (topology->trace_destination_unavailable)
+        throw std::out_of_range("frozen trace-Hessian destination is absent");
     } catch (const std::out_of_range &) {
       graph.ThawSharedHessianTopology();
       topology.reset();

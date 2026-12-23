@@ -136,10 +136,13 @@ end
             model=compile_model(header;nparameters=n+2,data=vcat(Float64(n),Float64(lag),y),cache_dir=cache)
             runtime=nothing
             try
+                Sys.iswindows() && @info "Gaussian chain: constructing runtime" n lag
                 runtime=LaplaceModel(model,vcat(p,zeros(n));random=3:n+2)
                 f=θ->chain_reference(θ,y,lag)
+                Sys.iswindows() && @info "Gaussian chain: constructing quadratic runtime" n lag
                 fast=LaplaceModel(model,vcat(p,fill(0.3,n));random=3:n+2,quadratic_random=true)
                 try
+                    Sys.iswindows() && @info "Gaussian chain: quadratic value and gradient" n lag
                     @test value(fast,p) ≈ f(p) atol=1e-8
                     @test gradient(fast,p) ≈ runtime_fd_gradient(f,p) atol=2e-6
                     mode=random_mode(fast)
@@ -148,6 +151,7 @@ end
                 finally
                     close(fast)
                 end
+                Sys.iswindows() && @info "Gaussian chain: general value and gradient" n lag
                 @test value(runtime,p) ≈ f(p) atol=1e-8
                 @test gradient(runtime,p) ≈ runtime_fd_gradient(f,p) atol=2e-6
                 d=diagnostics(runtime)

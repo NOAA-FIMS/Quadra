@@ -35,9 +35,15 @@ int main() {
   workspace.Evaluate(fixed, random);
   // Deliberately freeze a random-only topology: mixed creation edges can be
   // absent. The mixed sweep must thaw/restart safely instead of reading freed
-  // shared values. A second freeze then retains the complete mixed topology.
+  // shared values. Reuse the same incomplete shared topology across copies:
+  // a failed initializer must publish its fallback without poisoning once_flag.
+  workspace.FreezeHessianTopology();
+  auto *graph = had::g_ADGraph;
+  const auto frozen = graph->sharedSoTopology;
+  const auto frozen_values = graph->sharedSoValues;
   for (int repetition = 0; repetition < 3; ++repetition) {
-    workspace.FreezeHessianTopology();
+    graph->sharedSoTopology = frozen;
+    graph->sharedSoValues = frozen_values;
     const auto result =
         workspace.EvaluateFixedGradientMixedHessian(fixed, random);
     for (int group = 0; group < 2; ++group) {
