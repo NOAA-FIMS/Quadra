@@ -29,8 +29,11 @@ function build_library(source, cxx, flags, build, cache_dir)
     includes = [ROOT, joinpath(ROOT, "external", "eigen"),
                 joinpath(ROOT, "external", "had"),
                 joinpath(ROOT, "external", "LBFGSpp", "include"), build]
+    # Julia may already have loaded a different MinGW runtime on Windows.
+    # Include winpthreads as well as GCC/C++ runtimes in the model DLL so its
+    # imports cannot bind to an incompatible DLL bundled with Julia.
     shared = Sys.isapple() ? ["-dynamiclib", "-fPIC"] :
-             Sys.iswindows() ? ["-shared", "-static-libgcc", "-static-libstdc++"] : ["-shared", "-fPIC"]
+             Sys.iswindows() ? ["-shared", "-static", "-static-libgcc", "-static-libstdc++", "-pthread"] : ["-shared", "-fPIC"]
     base = [compiler, "-std=c++17", "-O2", "-fvisibility=hidden",
             "-DEIGEN_MPL2_ONLY", (Sys.iswindows() ? String[] : ["-pthread"])..., shared...,
             ["-I" * p for p in includes]..., String.(flags)...]
