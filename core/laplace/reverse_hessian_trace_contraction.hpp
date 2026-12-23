@@ -7,8 +7,8 @@
 #include <limits>
 #include <mutex>
 #include <stdexcept>
-#include <vector>
 #include <utility>
+#include <vector>
 
 #include "../autodiff/laplace_graph_plan.hpp"
 #include "../had_quadra.hpp"
@@ -110,9 +110,11 @@ struct ReverseHessianTraceWorkspace {
 
   std::size_t reserved_bytes() const {
     return records.capacity() * sizeof(detail::TraceReverseRecord) +
-        (adjoint_bar.capacity() + e1_bar.capacity() + e2_bar.capacity() +
-         second_bar.capacity() + primal_bar.capacity()) * sizeof(double) +
-        static_cast<std::size_t>(result.input_gradient.size()) * sizeof(double);
+           (adjoint_bar.capacity() + e1_bar.capacity() + e2_bar.capacity() +
+            second_bar.capacity() + primal_bar.capacity()) *
+               sizeof(double) +
+           static_cast<std::size_t>(result.input_gradient.size()) *
+               sizeof(double);
   }
   void release() { *this = ReverseHessianTraceWorkspace{}; }
 };
@@ -523,11 +525,13 @@ template <class SelectedInverseAccessor>
 ReverseHessianTraceResult reverse_hessian_trace_contraction(
     had::ADGraph &graph, const LaplaceGraphPlan &plan,
     const std::vector<had::AReal> &fixed, const std::vector<had::AReal> &random,
-    const RandomHessianPattern &pattern, SelectedInverseAccessor selected_inverse,
+    const RandomHessianPattern &pattern,
+    SelectedInverseAccessor selected_inverse,
     std::size_t memory_cap_bytes = 64U * 1024U * 1024U) {
   ReverseHessianTraceWorkspace workspace;
   (void)reverse_hessian_trace_contraction(graph, plan, fixed, random, pattern,
-      std::move(selected_inverse), workspace, memory_cap_bytes);
+                                          std::move(selected_inverse),
+                                          workspace, memory_cap_bytes);
   return std::move(workspace.result);
 }
 

@@ -126,10 +126,13 @@ int main() {
     return 1;
   }
   // Complete an older trial after evaluating another point: the tape must
-  // be restored and validated at the accepted point, without another mode solve.
+  // be restored and validated at the accepted point, without another mode
+  // solve.
   const auto completed = evaluator.evaluate_from_objective(lean);
-  const double lean_expected = 0.2 + 0.5 * std::exp(0.2) / (1.0 + std::exp(0.2));
-  if (!completed.success || std::abs(completed.gradient[0] - lean_expected) > 1e-10 ||
+  const double lean_expected =
+      0.2 + 0.5 * std::exp(0.2) / (1.0 + std::exp(0.2));
+  if (!completed.success ||
+      std::abs(completed.gradient[0] - lean_expected) > 1e-10 ||
       evaluator.mixed_evaluation_count() != mixed_before + 1 ||
       completed.objective.laplace_objective_m != lean.laplace_objective_m ||
       completed.objective.u_hat_m != lean.u_hat_m) {
@@ -139,7 +142,8 @@ int main() {
   const auto full_trial = evaluator.evaluate_objective({0.7}, {0.0});
   if (full_trial.mixed_hessian_m.rows() != 1 ||
       full_trial.gradient_fixed_joint_m.size() != 1 ||
-      std::abs(full_trial.laplace_objective_m - other.laplace_objective_m) > 1e-12) {
+      std::abs(full_trial.laplace_objective_m - other.laplace_objective_m) >
+          1e-12) {
     std::cerr << "public objective derivative default changed\n";
     return 1;
   }

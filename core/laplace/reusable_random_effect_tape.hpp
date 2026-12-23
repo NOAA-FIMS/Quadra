@@ -40,9 +40,11 @@ public:
 
   // Scalar model evaluation is independent of the AD tape and its branch
   // topology. Accepted candidates still pass through the guarded Hessian path.
-  double value(const std::vector<double> &fixed, const std::vector<double> &random) const {
+  double value(const std::vector<double> &fixed,
+               const std::vector<double> &random) const {
     if (fixed.size() != fixed_size_ || random.size() != random_size_)
-      throw std::invalid_argument("ReusableRandomEffectTape::value: dimensions changed");
+      throw std::invalid_argument(
+          "ReusableRandomEffectTape::value: dimensions changed");
     return direct_value(fixed, random);
   }
 
@@ -50,7 +52,8 @@ public:
   evaluate_fixed_mixed(const std::vector<double> &fixed,
                        const std::vector<double> &random) {
     auto result = workspace_->EvaluateFixedGradientMixedHessian(fixed, random);
-    if (topology_probe_validated_) (void)workspace_->FreezeHessianTopology();
+    if (topology_probe_validated_)
+      (void)workspace_->FreezeHessianTopology();
     return result;
   }
 
@@ -99,8 +102,9 @@ private:
     const double direct = direct_value(fixed, random);
     const double scale =
         1.0 + std::max(std::abs(direct), std::abs(result.objective_value_m));
-    bool stale = (std::isfinite(direct) && !std::isfinite(result.objective_value_m)) ||
-                 std::abs(direct - result.objective_value_m) > 1e-11 * scale;
+    bool stale =
+        (std::isfinite(direct) && !std::isfinite(result.objective_value_m)) ||
+        std::abs(direct - result.objective_value_m) > 1e-11 * scale;
 
     if (allow_rebuild && !stale && !topology_probe_validated_) {
       std::vector<double> probe = random;
@@ -110,8 +114,7 @@ private:
       const double replay_probe = workspace_->EvaluateValue(fixed, probe);
       const double direct_probe = direct_value(fixed, probe);
       const double probe_scale =
-          1.0 + std::max(std::abs(direct_probe),
-                         std::abs(replay_probe));
+          1.0 + std::max(std::abs(direct_probe), std::abs(replay_probe));
       stale = (std::isfinite(direct_probe) && !std::isfinite(replay_probe)) ||
               std::abs(direct_probe - replay_probe) > 1e-11 * probe_scale;
       topology_probe_validated_ = !stale;

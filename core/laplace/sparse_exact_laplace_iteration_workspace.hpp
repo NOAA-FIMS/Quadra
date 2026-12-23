@@ -12,8 +12,8 @@
 #include <vector>
 
 #include "had_quadra_replay_reuse_lazy_implicit_hdot_provider.hpp"
-#include "sparse_huu_factorization.hpp"
 #include "laplace_trace_adjoint.hpp"
+#include "sparse_huu_factorization.hpp"
 
 namespace quadra {
 namespace laplace {

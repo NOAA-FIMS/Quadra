@@ -122,10 +122,13 @@ public:
   double EvaluateValue(const std::vector<double> &fixed,
                        const std::vector<double> &random) {
     if (fixed.size() != fixed_ad_.size() || random.size() != random_ad_.size())
-      throw std::invalid_argument("RandomEffectHessianWorkspace parameter length mismatch");
+      throw std::invalid_argument(
+          "RandomEffectHessianWorkspace parameter length mismatch");
     had::g_ADGraph = &tape_.graph;
-    for (size_t i = 0; i < fixed.size(); ++i) set_value(fixed_ad_[i], fixed[i]);
-    for (size_t i = 0; i < random.size(); ++i) set_value(random_ad_[i], random[i]);
+    for (size_t i = 0; i < fixed.size(); ++i)
+      set_value(fixed_ad_[i], fixed[i]);
+    for (size_t i = 0; i < random.size(); ++i)
+      set_value(random_ad_[i], random[i]);
     tape_.forward();
     return value_of(objective_);
   }

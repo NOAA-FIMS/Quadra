@@ -254,15 +254,15 @@ JuliaLaplaceRuntime &runtime_cast(void *p) {
 }
 } // namespace
 
-QUADRA_EXPORT int quadra_jl_runtime_create(const double *p, int n,
-                                           const double *data, int nd,
-                                           const int *indices, int nr,
-                                           int constant, int iterations,
-                                           double tolerance, int workers, int quadratic, int primal,
-                                           void **out) noexcept {
+QUADRA_EXPORT int
+quadra_jl_runtime_create(const double *p, int n, const double *data, int nd,
+                         const int *indices, int nr, int constant,
+                         int iterations, double tolerance, int workers,
+                         int quadratic, int primal, void **out) noexcept {
   return runtime_call([&] {
     *out = new JuliaLaplaceRuntime(p, n, data, nd, indices, nr, constant,
-                                   iterations, tolerance, workers, quadratic, primal);
+                                   iterations, tolerance, workers, quadratic,
+                                   primal);
   });
 }
 QUADRA_EXPORT void quadra_jl_runtime_destroy(void *p) noexcept {
@@ -317,18 +317,25 @@ QUADRA_EXPORT int quadra_jl_runtime_diagnostics(void *p, std::int64_t *counts,
         o.backend_m.bandwidth,
         o.newton_iterations_m,
         r.rebuilds,
-        r.previous_symbolic + static_cast<std::int64_t>(r.exact->gradient_symbolic_analysis_count()),
-        r.previous_numeric + static_cast<std::int64_t>(r.exact->gradient_numeric_factorization_count()),
-        r.previous_mixed + static_cast<std::int64_t>(r.exact->mixed_evaluation_count()),
-        r.inner_hessians, r.inner_values, r.inner_rejections,
+        r.previous_symbolic + static_cast<std::int64_t>(
+                                  r.exact->gradient_symbolic_analysis_count()),
+        r.previous_numeric +
+            static_cast<std::int64_t>(
+                r.exact->gradient_numeric_factorization_count()),
+        r.previous_mixed +
+            static_cast<std::int64_t>(r.exact->mixed_evaluation_count()),
+        r.inner_hessians,
+        r.inner_values,
+        r.inner_rejections,
         static_cast<std::int64_t>(r.exact->trace_workspace_bytes())};
     std::copy(std::begin(c), std::end(c), counts);
     double v[] = {o.mode_solve_ms_m,  o.logdet_ms_m,
                   t.factorization_ms, t.mode_sensitivity_ms,
                   t.hdot_ms,          t.trace_ms,
                   t.total_ms,         o.gradient_norm_random_m,
-                  r.objective_ms, r.gradient_ms, r.factorization_ms,
-                  r.sensitivity_ms, r.hdot_ms, r.trace_ms};
+                  r.objective_ms,     r.gradient_ms,
+                  r.factorization_ms, r.sensitivity_ms,
+                  r.hdot_ms,          r.trace_ms};
     std::copy(std::begin(v), std::end(v), times);
   });
 }

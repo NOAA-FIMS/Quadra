@@ -149,8 +149,8 @@ public:
       const Eigen::VectorXd &theta, const Eigen::VectorXd &uhat,
       SelectedInverseAccessor selected_inverse,
       std::size_t memory_cap_bytes = 64U * 1024U * 1024U) const {
-    return compute_trace_contraction_reused(theta, uhat,
-        std::move(selected_inverse), memory_cap_bytes);
+    return compute_trace_contraction_reused(
+        theta, uhat, std::move(selected_inverse), memory_cap_bytes);
   }
 
   // Borrowed result and scratch are private to this provider/worker.
@@ -162,8 +162,8 @@ public:
     ensure_replayed(theta, uhat);
     if (fixed_inputs_.size() != static_cast<std::size_t>(theta_dim_) ||
         random_inputs_.size() != static_cast<std::size_t>(random_dim_)) {
-      fixed_inputs_.assign(x_.begin(), x_.begin()+theta_dim_);
-      random_inputs_.assign(x_.begin()+theta_dim_, x_.end());
+      fixed_inputs_.assign(x_.begin(), x_.begin() + theta_dim_);
+      random_inputs_.assign(x_.begin() + theta_dim_, x_.end());
     }
     const auto &result = reverse_hessian_trace_contraction(
         *graph_, graph_plan_, fixed_inputs_, random_inputs_, pattern_,
@@ -174,7 +174,8 @@ public:
 
   std::size_t trace_workspace_bytes() const {
     return trace_workspace_.reserved_bytes() +
-        (fixed_inputs_.capacity() + random_inputs_.capacity()) * sizeof(had::AReal);
+           (fixed_inputs_.capacity() + random_inputs_.capacity()) *
+               sizeof(had::AReal);
   }
 
   const std::vector<int> &active_directions() const {

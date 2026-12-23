@@ -2,10 +2,10 @@
 
 #include <cmath>
 #include <cstddef>
-#include <type_traits>
 #include <limits>
 #include <stdexcept>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 #include <Eigen/SparseCholesky>
@@ -177,7 +177,8 @@ template <class HessianEvaluator, class ValueEvaluator = std::nullptr_t>
 inline RandomEffectNewtonResult optimize_random_effects_newton_with_evaluator(
     const std::vector<double> &fixed, const std::vector<double> &random_initial,
     const ParameterPartition &partition,
-    const RandomEffectNewtonOptions &options, HessianEvaluator &&evaluate_hessian,
+    const RandomEffectNewtonOptions &options,
+    HessianEvaluator &&evaluate_hessian,
     ValueEvaluator &&evaluate_value = nullptr) {
   if (partition.random_indices_m.empty()) {
     throw std::invalid_argument(
@@ -271,20 +272,24 @@ inline RandomEffectNewtonResult optimize_random_effects_newton_with_evaluator(
 
       if (!damping_scale_computed) {
         // Gershgorin gives a conservative positive-definite shift. Compute it
-        // only after the undamped solve fails, so ordinary SPD steps pay no cost.
+        // only after the undamped solve fails, so ordinary SPD steps pay no
+        // cost.
         Eigen::VectorXd off_diagonal = Eigen::VectorXd::Zero(g.size());
-        for (int col=0; col<eval.hessian_random_m.outerSize(); ++col)
-          for (Eigen::SparseMatrix<double>::InnerIterator entry(eval.hessian_random_m,col); entry; ++entry)
-            if (entry.row()!=entry.col()) off_diagonal[entry.row()]+=std::abs(entry.value());
-        double lower=std::numeric_limits<double>::infinity(), scale=1.0;
-        for (int i=0;i<g.size();++i) {
-          const double diagonal=eval.hessian_random_m.coeff(i,i);
-          lower=std::min(lower,diagonal-off_diagonal[i]);
-          scale=std::max(scale,std::abs(diagonal)+off_diagonal[i]);
+        for (int col = 0; col < eval.hessian_random_m.outerSize(); ++col)
+          for (Eigen::SparseMatrix<double>::InnerIterator entry(
+                   eval.hessian_random_m, col);
+               entry; ++entry)
+            if (entry.row() != entry.col())
+              off_diagonal[entry.row()] += std::abs(entry.value());
+        double lower = std::numeric_limits<double>::infinity(), scale = 1.0;
+        for (int i = 0; i < g.size(); ++i) {
+          const double diagonal = eval.hessian_random_m.coeff(i, i);
+          lower = std::min(lower, diagonal - off_diagonal[i]);
+          scale = std::max(scale, std::abs(diagonal) + off_diagonal[i]);
         }
         if (std::isfinite(lower) && std::isfinite(scale))
-          lambda_initial=std::max(lambda_initial,0.01*scale-lower);
-        damping_scale_computed=true;
+          lambda_initial = std::max(lambda_initial, 0.01 * scale - lower);
+        damping_scale_computed = true;
       }
       lambda = (lambda == 0.0) ? lambda_initial : lambda * lambda_growth;
 
@@ -330,14 +335,16 @@ inline RandomEffectNewtonResult optimize_random_effects_newton_with_evaluator(
     bool rejected_trial = false;
     auto accept_trial = [&](const std::vector<double> &point, double slope) {
       const double armijo_rhs = eval.objective_value_m +
-          options.sufficient_decrease_m * alpha * slope;
+                                options.sufficient_decrease_m * alpha * slope;
       if constexpr (!std::is_same<typename std::decay<ValueEvaluator>::type,
                                   std::nullptr_t>::value) {
-        if (options.primal_backtracking_m && options.use_backtracking_m && rejected_trial) {
+        if (options.primal_backtracking_m && options.use_backtracking_m &&
+            rejected_trial) {
           const double value = evaluate_value(point);
           ++result.value_evaluations_m;
           if (!std::isfinite(value) ||
-              (value > armijo_rhs && value > eval.objective_value_m + objective_roundoff)) {
+              (value > armijo_rhs &&
+               value > eval.objective_value_m + objective_roundoff)) {
             ++result.rejected_value_trials_m;
             return false;
           }
@@ -345,11 +352,13 @@ inline RandomEffectNewtonResult optimize_random_effects_newton_with_evaluator(
       }
       candidate_eval = evaluate(point);
       const bool ok = !options.use_backtracking_m ||
-          candidate_eval.objective_value_m <= armijo_rhs ||
-          (std::isfinite(candidate_eval.objective_value_m) &&
-           candidate_eval.objective_value_m <= eval.objective_value_m + objective_roundoff &&
-           candidate_eval.gradient_norm_m < eval.gradient_norm_m);
-      if (!ok) rejected_trial = true;
+                      candidate_eval.objective_value_m <= armijo_rhs ||
+                      (std::isfinite(candidate_eval.objective_value_m) &&
+                       candidate_eval.objective_value_m <=
+                           eval.objective_value_m + objective_roundoff &&
+                       candidate_eval.gradient_norm_m < eval.gradient_norm_m);
+      if (!ok)
+        rejected_trial = true;
       return ok;
     };
 

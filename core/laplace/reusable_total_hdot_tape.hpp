@@ -72,16 +72,17 @@ public:
   compute_trace_terms(const Eigen::VectorXd &theta, const Eigen::VectorXd &uhat,
                       UDirectionProvider &&u_direction_provider,
                       SelectedInverseAccessor &&selected_inverse) {
-    return compute_trace_terms_reused(theta, uhat,
-        std::forward<UDirectionProvider>(u_direction_provider),
+    return compute_trace_terms_reused(
+        theta, uhat, std::forward<UDirectionProvider>(u_direction_provider),
         std::forward<SelectedInverseAccessor>(selected_inverse));
   }
 
   template <class UDirectionProvider, class SelectedInverseAccessor>
   const std::vector<double> &
-  compute_trace_terms_reused(const Eigen::VectorXd &theta, const Eigen::VectorXd &uhat,
-                            UDirectionProvider &&u_direction_provider,
-                            SelectedInverseAccessor &&selected_inverse) {
+  compute_trace_terms_reused(const Eigen::VectorXd &theta,
+                             const Eigen::VectorXd &uhat,
+                             UDirectionProvider &&u_direction_provider,
+                             SelectedInverseAccessor &&selected_inverse) {
     const auto &contraction = compute_trace_contraction_reused(
         theta, uhat, std::forward<SelectedInverseAccessor>(selected_inverse));
     auto &traces = trace_terms_;
@@ -101,26 +102,31 @@ public:
 
   // Expose the existing partial reverse contraction through the same topology
   // validation used by directional Hdot and structured trace calls.
-  template<class SelectedInverseAccessor>
+  template <class SelectedInverseAccessor>
   const ReverseHessianTraceResult &compute_trace_contraction_reused(
       const Eigen::VectorXd &theta, const Eigen::VectorXd &uhat,
       SelectedInverseAccessor &&selected_inverse,
-      std::size_t memory_cap_bytes=64U*1024U*1024U) {
-    using Clock=std::chrono::steady_clock;
-    last_timings_={};
-    const auto validation=Clock::now();
-    ensure_topology_current(theta,uhat);
-    last_timings_.validation_ms=
-        std::chrono::duration<double,std::milli>(Clock::now()-validation).count();
-    const auto start=Clock::now();
-    const auto &result=provider_->compute_trace_contraction_reused(
-        theta,uhat,std::forward<SelectedInverseAccessor>(selected_inverse),memory_cap_bytes);
-    last_timings_.reverse_ms=
-        std::chrono::duration<double,std::milli>(Clock::now()-start).count();
+      std::size_t memory_cap_bytes = 64U * 1024U * 1024U) {
+    using Clock = std::chrono::steady_clock;
+    last_timings_ = {};
+    const auto validation = Clock::now();
+    ensure_topology_current(theta, uhat);
+    last_timings_.validation_ms =
+        std::chrono::duration<double, std::milli>(Clock::now() - validation)
+            .count();
+    const auto start = Clock::now();
+    const auto &result = provider_->compute_trace_contraction_reused(
+        theta, uhat, std::forward<SelectedInverseAccessor>(selected_inverse),
+        memory_cap_bytes);
+    last_timings_.reverse_ms =
+        std::chrono::duration<double, std::milli>(Clock::now() - start).count();
     return result;
   }
 
-  std::size_t trace_workspace_bytes() const { return provider_->trace_workspace_bytes() + trace_terms_.capacity()*sizeof(double); }
+  std::size_t trace_workspace_bytes() const {
+    return provider_->trace_workspace_bytes() +
+           trace_terms_.capacity() * sizeof(double);
+  }
 
   std::size_t rebuild_count() const { return rebuild_count_; }
   std::size_t shared_topology_owner_count() const {

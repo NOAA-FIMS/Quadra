@@ -506,8 +506,8 @@ struct ADGraph {
                 (vertices[v.left].primal * vertices[v.left].primal *
                  vertices[v.left].primal);
         v.toW = -Real(6.0) * v.constant /
-            (vertices[v.left].primal * vertices[v.left].primal *
-             vertices[v.left].primal * vertices[v.left].primal);
+                (vertices[v.left].primal * vertices[v.left].primal *
+                 vertices[v.left].primal * vertices[v.left].primal);
         break;
 
       case OpCode::Exp:
@@ -522,8 +522,8 @@ struct ADGraph {
         v.e1.w = Real(1.0) / vertices[v.left].primal;
         v.soW =
             -Real(1.0) / (vertices[v.left].primal * vertices[v.left].primal);
-        v.toW = Real(2.0) /
-            (vertices[v.left].primal * vertices[v.left].primal * vertices[v.left].primal);
+        v.toW = Real(2.0) / (vertices[v.left].primal * vertices[v.left].primal *
+                             vertices[v.left].primal);
         break;
 
       case OpCode::Sqrt:
@@ -531,7 +531,7 @@ struct ADGraph {
         v.e1.w = Real(0.5) / v.primal;
         v.soW = -Real(0.25) / (vertices[v.left].primal * v.primal);
         v.toW = Real(0.375) /
-            (vertices[v.left].primal * vertices[v.left].primal * v.primal);
+                (vertices[v.left].primal * vertices[v.left].primal * v.primal);
         break;
 
       case OpCode::Negate:
