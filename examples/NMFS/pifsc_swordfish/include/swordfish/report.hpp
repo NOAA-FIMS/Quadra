@@ -43,6 +43,48 @@ inline void write_reference_points(const InputData &data,
   if (!out)
     throw std::runtime_error("Failed writing model reference points");
 }
+/// Canonical historical reporting quantities, shared by CSV reporting and
+/// uncertainty propagation. Values retain the CSV column order and native
+/// units.
+struct AnnualAssessmentRow {
+  int year;
+  std::array<double, 6> values;
+};
+inline std::vector<AnnualAssessmentRow>
+annual_assessment_rows(const InputData &data, const ParameterValues<double> &p,
+                       const PopulationRun<double> &run,
+                       FixedBiology *fixed = nullptr) {
+  std::vector<AnnualAssessmentRow> rows;
+  for (int year = data.dimensions.first_year; year <= data.dimensions.last_year;
+       ++year) {
+    const auto &start = population_row(run, data, year, 1);
+    const auto &end = population_row(run, data, year, 4);
+    double natural_end = 0, actual_end = 0, catch_biomass = 0;
+    for (int sex = 0; sex < 2; ++sex)
+      for (int age = 1; age <= 10; ++age) {
+        const int j = cell(sex, age);
+        natural_end +=
+            start.beginning[j] * std::exp(-data.biology.natural_mortality[j]);
+        actual_end += end.removals.survivors[j];
+      }
+    const auto curves = length_selectivity(data, p, year);
+    for (int s = 1; s <= 4; ++s) {
+      const auto &row = population_row(run, data, year, s);
+      const auto biology = seasonal_biology(data, p, curves, s, fixed);
+      for (int f = 0; f < nfishing; ++f)
+        for (int j = 0; j < 32; ++j)
+          catch_biomass += row.removals.catch_numbers[f][j] *
+                           biology.selected_biomass[f][j] /
+                           biology.selectivity[f][j];
+    }
+    rows.push_back({year,
+                    {start.biomass, start.summary_biomass,
+                     population_row(run, data, year, 2).ssb,
+                     population_row(run, data, year, 3).recruits,
+                     std::log(natural_end / actual_end), catch_biomass}});
+  }
+  return rows;
+}
 /// Write historical annual/seasonal trajectories, fitted indices, length
 /// diagnostics, likelihood components and management reference points to the
 /// supplied output folder. Release publication is performed by the isolated
@@ -87,33 +129,11 @@ inline void write_fitted_outputs(const InputData &data,
             "recruitment_thousands,annual_F_SS3_units4_ages1_10,dead_catch_"
             "tonnes\n"
          << std::setprecision(15);
-  for (int year = data.dimensions.first_year; year <= data.dimensions.last_year;
-       ++year) {
-    const auto &start = population_row(run, data, year, 1);
-    const auto &end = population_row(run, data, year, 4);
-    double natural_end = 0, actual_end = 0, catch_biomass = 0;
-    for (int sex = 0; sex < 2; ++sex)
-      for (int age = 1; age <= 10; ++age) {
-        const int j = cell(sex, age);
-        natural_end +=
-            start.beginning[j] * std::exp(-data.biology.natural_mortality[j]);
-        actual_end += end.removals.survivors[j];
-      }
-    const auto curves = length_selectivity(data, p, year);
-    for (int s = 1; s <= 4; ++s) {
-      const auto &row = population_row(run, data, year, s);
-      const auto biology = seasonal_biology(data, p, curves, s);
-      for (int f = 0; f < nfishing; ++f)
-        for (int j = 0; j < 32; ++j)
-          catch_biomass += row.removals.catch_numbers[f][j] *
-                           biology.selected_biomass[f][j] /
-                           biology.selectivity[f][j];
-    }
-    annual << year << ',' << start.biomass << ',' << start.summary_biomass
-           << ',' << population_row(run, data, year, 2).ssb << ','
-           << population_row(run, data, year, 3).recruits << ','
-           << std::log(natural_end / actual_end) << ',' << catch_biomass
-           << '\n';
+  for (const auto &row : annual_assessment_rows(data, p, run)) {
+    annual << row.year;
+    for (double value : row.values)
+      annual << ',' << value;
+    annual << '\n';
   }
   indices << "year,season,fleet,observed,expected,log_q,se,log_residual,nll,"
              "lambda\n"

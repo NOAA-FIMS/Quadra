@@ -96,6 +96,13 @@ tests/test_third_order_comparisons
 # Optional Julia plotting environment
 /julia/examples/population/Manifest.toml
 
+# Optional swordfish report environment
+/.venv-swordfish-report/
+/output/swordfish-julia/
+/output/pdf/quadra_julia_swordfish_assessment.pdf
+/output/pdf/quadra_julia_swordfish_uncertainty.pdf
+/output/handoff/
+
 # Frozen mixed-Hessian regression binary
 /tests/test_frozen_mixed_topology
 

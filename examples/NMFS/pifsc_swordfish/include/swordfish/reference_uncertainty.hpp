@@ -80,13 +80,21 @@ inline void write_uncertainty_matrix(const std::filesystem::path &path,
   if (!out)
     throw std::runtime_error("Cannot write uncertainty matrix");
 }
+/// Fresh in-memory curvature/Jacobians for downstream derived quantities.
+/// Returning these avoids a second Hessian calculation or a covariance-file
+/// round trip when historical confidence bands accompany reference points.
+struct ReferencePointUncertaintyResult {
+  LocalCurvature curvature;
+  std::vector<ReferenceEstimate> estimates;
+  Eigen::MatrixXd coarse_jacobian, fine_jacobian;
+};
 /// Calculate fresh curvature and propagate J V J-transpose for this fitted
 /// model. The caller must have verified convergence. Every estimate uses the
 /// same native parameter/deviation decoding and profiled Q as the fit. Hessian
 /// and Jacobian checks at 1e-4 and 5e-5 reject numerical instability. Outputs
 /// are conditional local parameter intervals; no forecast process, bootstrap or
 /// model uncertainty.
-inline void write_reference_point_uncertainty(
+inline ReferencePointUncertaintyResult write_reference_point_uncertainty(
     SwordfishModel &model, const std::vector<double> &x,
     const std::filesystem::path &folder, std::ostream &progress) {
   const int n = x.size();
@@ -206,5 +214,6 @@ inline void write_reference_point_uncertainty(
     throw std::runtime_error("Cannot write reference uncertainty status");
   progress << "Reference-point uncertainty validated; intervals written."
            << std::endl;
+  return {curvature, estimates, std::move(jacobian[0]), std::move(jacobian[1])};
 }
 } // namespace swordfish

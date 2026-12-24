@@ -248,6 +248,11 @@ recruitment deviations. Scripts include
 fitting, derivative checks, uncertainty calculations, and comparisons against
 independent reference results.
 
+For a full assessment with designed PDF/HTML reports and reusable charts, see
+the optional repository-only [PIFSC swordfish example](examples/swordfish/README.md).
+It wraps the existing seasonal C++ model and preserves its joint penalized
+likelihood; local native JSON input and Python rendering tools are required.
+
 `laplace(model, full_parameters; random=indices)` integrates the selected random
 effects using the native engine. Indices are one-based; all other parameters
 stay fixed. It returns a marginal objective and conditional modes, with solver

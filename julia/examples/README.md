@@ -7,6 +7,11 @@ of [TMB's example collection](https://kaskr.github.io/adcomp/Introduction.html).
 The suite runs independently of R or TMB and does not claim TMB API compatibility
 or benchmark parity.
 
+The optional [PIFSC swordfish assessment](swordfish/README.md) wraps the full
+seasonal C++ model and creates PDF/HTML reports with SVG charts. It requires
+the repository's assessment headers and local native input, so it is run
+separately from this lightweight suite.
+
 ## Run it
 
 From the Quadra repository root:
